@@ -1297,6 +1297,11 @@
             gap: 10px;
         }
 
+        .quiz-domain-filter { display: grid; gap: 8px; margin-bottom: 18px; }
+        .quiz-domain-filter label { font-weight: 700; }
+        .quiz-domain-filter .calc-select { max-width: 100%; min-width: 0; }
+        .quiz-domain-filter p { color: var(--text-secondary); font-size: calc(var(--reading-font-size, 1rem) * 0.85); }
+
         /* Prevent long formulas or inline code from overflowing mobile screens */
         .markdown-body { overflow-wrap: break-word; word-break: break-word; }
         .markdown-body :not(pre) > code { word-break: break-word; }

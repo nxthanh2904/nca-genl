@@ -1,0 +1,179 @@
+// English translations of Section 3 in NCA_GENL_Exam_Guide_and_Tips.md.
+// Answer keys and Vietnamese explanations are read from the Markdown via DOCS_DATA.
+const QUICK_PRACTICE_EN = {
+    1: {
+        prompt: 'During distributed LLM training across 32 DGX H100 servers, which technology allows a GPU on server A to transfer data directly to or from GPU VRAM on server B over InfiniBand/RoCE without staging the data in CPU system RAM?',
+        options: ['GPUDirect Storage (GDS)', 'GPUDirect RDMA', 'CUDA Pinned Memory Pooling', 'NVIDIA Multi-Instance GPU (MIG)']
+    },
+    2: {
+        prompt: 'A single LLM layer is too large to fit in one GPU. An engineer splits the weight matrices within that layer across GPUs connected by NVLink/NVSwitch in the same server. Which parallelism strategy is this?',
+        options: ['Distributed Data Parallelism (DDP)', 'Pipeline Parallelism (Inter-layer)', 'Tensor Parallelism (Intra-layer)', 'Independent Sequence Parallelism without weight partitioning']
+    },
+    3: {
+        prompt: 'A data scientist has unlabeled customer data with 800 continuous numerical features and wants to reduce it to 20 orthogonal components while retaining as much variance as possible. Which technique should be used?',
+        options: ['K-Means Clustering', 'DBSCAN', 'L2 Ridge Regularization', 'Principal Component Analysis (PCA)']
+    },
+    4: {
+        prompt: 'Which statement most accurately distinguishes Bagging (such as Random Forest) from Boosting (such as XGBoost / Gradient Boosting)?',
+        options: ['Bagging trains independent trees in parallel on bootstrap samples to reduce variance; Boosting trains trees sequentially to correct preceding residual errors and reduce bias.', 'Bagging trains trees sequentially to reduce bias; Boosting trains independent trees in parallel to reduce variance.', 'Bagging only supports binary classification; Boosting only supports unlabeled dimensionality reduction.', 'Bagging eliminates the need for validation; Boosting can never overfit, even with an unlimited number of trees.']
+    },
+    5: {
+        prompt: 'Why do Transformers use GPU parallel matrix computation more effectively than RNNs/LSTMs when training on long text sequences?',
+        options: ['Transformers discard all token position information and do not require backpropagation.', 'During training, self-attention replaces the RNN dependency on the previous hidden state, allowing simultaneous computation across all known token positions.', 'Standard self-attention has only linear computational complexity O(N) in sequence length N.', 'Transformers generate all output tokens in one forward pass during both training and autoregressive inference.']
+    },
+    6: {
+        prompt: 'What is the fundamental difference between Word2Vec CBOW (Continuous Bag of Words) and Skip-gram?',
+        options: ['CBOW creates context-dependent vectors like BERT, whereas Skip-gram creates static vectors.', 'CBOW predicts surrounding context from the center word; Skip-gram predicts the center word from surrounding context.', 'CBOW predicts the center word from surrounding context; Skip-gram predicts surrounding context from the center word.', 'CBOW applies SVD to a global co-occurrence matrix; Skip-gram only counts TF-IDF frequencies.']
+    },
+    7: {
+        prompt: 'In scaled dot-product self-attention, how are attention weights computed before multiplication by the Value matrix V?',
+        options: ['Compute Q times the transpose of V, divide by sequence length T, then apply ReLU.', 'Add Q and K, normalize with BatchNorm, then apply Sigmoid.', 'Compute K times the transpose of V, divide by the square root of the number of layers, then apply Tanh.', 'Compute Q times the transpose of K, divide by the square root of the key dimension, add a mask if needed, then apply Softmax.']
+    },
+    8: {
+        prompt: 'Why do modern Transformers typically use LayerNorm or RMSNorm instead of BatchNorm?',
+        options: ['They normalize across feature dimensions for each token independently, without relying on batch statistics, supporting variable sequence lengths and autoregressive inference.', 'They automatically prune 50% of network weights like 2:4 pruning.', 'BatchNorm can only run on CPUs and has no CUDA GPU kernels.', 'They completely eliminate the need for residual connections in deep networks.']
+    },
+    9: {
+        prompt: 'What happens during reverse diffusion when a latent diffusion model such as Stable Diffusion generates an image from text?',
+        options: ['The VAE encoder progressively adds Gaussian noise to an original image in pixel space until it becomes white noise.', 'A discriminator competes with a generator in a single step to classify real and fake images.', 'A denoising network (U-Net or DiT) iteratively removes noise from a random latent tensor, conditioned on text through cross-attention, before a VAE decoder produces the image.', 'An autoregressive model predicts RGB pixels one by one from the top left to the bottom right using a causal mask.']
+    },
+    10: {
+        prompt: 'An e-commerce company needs an assistant to answer questions about inventory and promotions that change hourly, cite original sources, and avoid constantly retraining model weights. Which architecture fits best?',
+        options: ['Continually pretrain the LLM on the entire SQL database every hour.', 'Use DPO to memorize inventory tables in model weights.', 'Use Retrieval-Augmented Generation (RAG) with vector/hybrid search to retrieve current information and insert it into the prompt with source metadata.', 'Distill a 70B model into an 8B model every day.']
+    },
+    11: {
+        prompt: 'What is the core difference between ONNX and NVIDIA TensorRT in deep learning deployment?',
+        options: ['ONNX is a proprietary Hopper-only kernel compiler; TensorRT is a tabular storage format replacing Parquet.', 'ONNX is an open intermediate computational graph format for interoperability; TensorRT is an NVIDIA GPU inference optimization SDK/compiler using techniques such as layer fusion, kernel tuning, and quantization.', 'ONNX supports only scikit-learn decision trees; TensorRT is used only for pretraining.', 'A compiled TensorRT engine can run directly on any GPU architecture without rebuilding.']
+    },
+    12: {
+        prompt: 'Which statement correctly describes NVIDIA Triton Inference Server in production?',
+        options: ['It is a distributed training library replacing Megatron-LM and supports only FTP.', 'It only serves TensorRT GPU models and rejects ONNX, PyTorch, and CPU Python backends.', 'It requires a separate physical server for every model and cannot chain models into ensembles.', 'It serves multiple supported frameworks/backends on GPUs and CPUs, exposes HTTP/REST and gRPC interfaces, and improves throughput with dynamic batching and concurrent model execution.']
+    },
+    13: {
+        prompt: 'A development team wants to self-host an LLM on Kubernetes without packaging its inference runtime or building its API layer from scratch. Which NVIDIA offering supplies optimized model containers with OpenAI-compatible REST endpoints for supported models?',
+        options: ['NVIDIA NIM (NVIDIA Inference Microservices)', 'NVIDIA NeMo Curator', 'NVIDIA Base Command Manager', 'NVIDIA NCCL']
+    },
+    14: {
+        prompt: 'When serving concurrent LLM users with TensorRT-LLM, which technique removes completed sequences and admits queued requests at each iteration without waiting for longer sequences in the same batch to finish?',
+        options: ['Static request-level batching', 'In-Flight Batching (Continuous / Iteration-level Batching)', 'Post-Training Quantization (PTQ)', 'Gradient Accumulation']
+    },
+    15: {
+        prompt: 'Which component automates deployment and lifecycle management of the NVIDIA GPU software stack on Kubernetes, including drivers, Container Toolkit, Device Plugin, MIG Manager, and DCGM monitoring exporter?',
+        options: ['Only the nvidia-smi utility on a personal workstation', 'The RAPIDS cuDF DataFrame library', 'NVIDIA Garak security testing', 'NVIDIA GPU Operator']
+    },
+    16: {
+        prompt: 'Engineers want to quickly prototype an application that extracts people, organizations, locations, and monetary amounts from contracts, obtain early user feedback, and iterate. Which development approach and NLP task fit best?',
+        options: ['Rigid sequential Waterfall and Machine Translation', 'Big Design Up Front (BDUF) and unlabeled K-Means clustering', 'Rapid Application Development (RAD) and Named Entity Recognition (NER)', 'End-of-project black-box testing and LDA topic modeling']
+    },
+    17: {
+        prompt: 'A team evaluates abstractive summaries of long reports and wants to measure both lexical coverage and semantic similarity using contextual token representations. Which pair of metrics fits best?',
+        options: ['ROUGE (ROUGE-1, ROUGE-2, ROUGE-L) and BERTScore (precision, recall, F1 on contextual token embeddings)', 'Mean Squared Error (MSE) and R-squared', 'Silhouette Score and Davies-Bouldin Index', 'Word Error Rate (WER) and Intersection over Union (IoU)']
+    },
+    18: {
+        prompt: 'An engineer uses an LLM to translate natural-language questions into SQL, with application-level SQL syntax validation. Which decoding setting best reduces random variation between calls?',
+        options: ['Set Temperature to 1.6 and Top-K to 200 to encourage creative SQL.', 'Keep Temperature at 1.0 and disable self-attention in the final layers.', 'Set Repetition Penalty to 5.0 to prohibit repeated SQL keywords such as SELECT, FROM, and WHERE.', 'Set Temperature to 0 or near 0 (greedy decoding) to favor the highest-probability token at each step.']
+    },
+    19: {
+        prompt: 'Which sampling method adapts the number of candidate tokens at each step by keeping the smallest set, sorted by descending probability, whose cumulative probability reaches a threshold such as P = 0.90?',
+        options: ['Top-K sampling with fixed K', 'Beam search with fixed beam width', 'Top-P (Nucleus) sampling', 'Temperature scaling without truncating the distribution']
+    },
+    20: {
+        prompt: 'Why does LoRA fine-tuning of a 70B LLM greatly reduce memory needed for gradients and AdamW optimizer states compared with full fine-tuning?',
+        options: ['LoRA quantizes all gradients to 1 bit and does not use backpropagation.', 'LoRA freezes base weights W0 and trains only low-rank update matrices at target layers, so the frozen weights require no trainable gradients or optimizer states.', 'LoRA deletes all Transformer feed-forward layers during fine-tuning.', 'LoRA automatically stores every optimizer state on network NFS disks without using system or GPU memory.']
+    },
+    21: {
+        prompt: 'An engineer applies post-training quantization (PTQ) to convert model weights from FP32 to INT8 for inference. Which statement best describes its effect?',
+        options: ['Quantized weight storage falls by roughly 4 times (4 bytes to 1 byte per parameter); supported INT8 kernels can improve throughput, with accuracy impact depending on calibration and the model.', 'PTQ requires retraining the entire model from scratch for weeks using fake-quantization nodes.', 'Converting FP32 to INT8 increases numerical dynamic range by 4 times.', 'PTQ removes three quarters of Transformer layers while keeping each parameter at 32 bits.']
+    },
+    22: {
+        prompt: 'After supervised fine-tuning, what technical advantage does Direct Preference Optimization (DPO) offer over traditional RLHF using PPO for human-preference alignment?',
+        options: ['DPO needs no chosen/rejected response pairs.', 'DPO requires four full models (Actor, Critic, Reward, Reference) simultaneously and therefore more GPUs than PPO.', 'DPO replaces both pretraining and supervised fine-tuning.', 'DPO reformulates a KL-constrained reward optimization objective as a direct loss on prompt/chosen/rejected pairs, avoiding a separate reward model and the PPO reinforcement learning loop.']
+    },
+    23: {
+        prompt: 'A first-stage X-ray disease screening dataset contains 98% healthy cases and 2% disease cases. The goal is to minimize missed patients (false negatives) within acceptable false-alarm limits. Which metric should be prioritized over accuracy?',
+        options: ['Maximize specificity and monitor only MSE.', 'Optimize precision to 100% by setting a 0.99 threshold regardless of missed patients.', 'Prioritize recall (sensitivity = TP / (TP + FN)), while monitoring PR-AUC / F1 to manage false positives sent for follow-up.', 'Use the arithmetic mean of accuracy and Pearson correlation.']
+    },
+    24: {
+        prompt: 'A data science team uses Pandas for DataFrames, scikit-learn for classical ML, and NetworkX for graph analysis on CPUs. Which RAPIDS libraries correspond to these three tools for GPU acceleration, in that order?',
+        options: ['cuDF, cuML, and cuGraph', 'cuPy, TensorRT, and Triton', 'cuIO, NeMo Curator, and NCCL', 'cuBLAS, cuDNN, and cuVS']
+    },
+    25: {
+        prompt: 'Before training or RAG indexing, an engineer must detect and redact structured strings such as email addresses, 12-digit identity numbers, phone numbers, and simple HTML tag patterns across millions of documents with minimal computation. Which method best fits this pattern-matching step?',
+        options: ['Call a 70B decoder-only LLM with chain-of-thought for each line.', 'Use regular expressions (Regex) to match defined character patterns.', 'Apply PCA to a word-frequency table.', 'Use stemming to remove suffixes from all digits and email addresses.']
+    },
+    26: {
+        prompt: 'After an economic shock, a bank sees little change in applicant demographics P(X), but customers with the same income and credit score now default more often. What is this change in P(Y | X) called?',
+        options: ['Pure covariate shift / data drift affecting only P(X)', 'Catastrophic forgetting during fine-tuning', 'Internal covariate shift between hidden layers in a forward pass', 'Concept drift: a change in the real relationship between inputs X and target Y']
+    },
+    27: {
+        prompt: 'A healthcare organization uses cloud GPUs and needs to protect the confidentiality and integrity of medical data and model weights during computation (data in use) against unauthorized host OS or hypervisor access under a defined threat model. Which NVIDIA hardware technology fits?',
+        options: ['NVIDIA Confidential Computing with a hardware-based TEE on supported Hopper/Blackwell GPUs', 'Default NVIDIA MIG without memory encryption', 'NVIDIA GPUDirect Storage (GDS)', 'Differential privacy that only adds noise to the final text response']
+    },
+    28: {
+        prompt: 'In NeMo Guardrails, why can an embedding classifier comparing inputs with canonical forms be preferable to rigid keyword matching or a large LLM call for every off-topic check?',
+        options: ['It requires no numerical vector conversion and uses no memory.', 'Embeddings capture semantic similarity despite synonyms or paraphrases and can offer low latency and lower cost than a large LLM call.', 'It automatically updates the main LLM weights after each blocked question.', 'It prevents all hardware vulnerabilities in GPU drivers.']
+    },
+    29: {
+        prompt: 'An enterprise assistant reads incoming email to summarize it. An attacker sends an external email with hidden instructions to locate financial reports and forward them outside the company. The assistant follows those instructions. What attack occurred?',
+        options: ['Direct prompt injection typed by the user into chat', 'Training data poisoning during pretraining', 'Indirect prompt injection through external content retrieved into context', 'Model inversion to recover training data from gradients']
+    },
+    30: {
+        prompt: 'Match these trustworthy AI requirements to the correct solutions: (1) Explain feature contributions and track data provenance; (2) Reduce bias against underrepresented demographic groups; (3) Proactively probe LLM vulnerabilities with automated adversarial tests before production.',
+        options: ['(1) Post-training quantization; (2) Layer normalization; (3) Dynamic batching.', '(1) Data augmentation; (2) Automated red teaming; (3) SHAP / LIME.', '(1) NeMo Curator deduplication; (2) Early stopping; (3) PagedAttention.', '(1) SHAP / LIME and data lineage; (2) Diverse datasets, re-weighting, and counterfactual augmentation; (3) Automated red teaming such as NVIDIA Garak.']
+    }
+};
+
+// Vietnamese explanations for nca-genl-practice-01.json, keyed by stable source ID.
+// These translations are used only in instant practice; the timed exam stays English.
+const PRACTICE_01_EXPLANATIONS_VI = {
+    'GENL-P01-001': 'Đây là học có giám sát vì mỗi tin nhắn có nhãn ý định do con người gán. Học tăng cường dùng phần thưởng; học không giám sát tìm cấu trúc không cần nhãn; học tự giám sát tạo mục tiêu từ chính dữ liệu.',
+    'GENL-P01-002': 'K-means nhóm các khách hàng tương đồng mà không cần nhãn có sẵn. Phân loại có giám sát và Logistic Regression cần nhãn; Linear Regression dự đoán giá trị liên tục.',
+    'GENL-P01-003': 'Dự đoán token tiếp theo là học tự giám sát: văn bản tự cung cấp token mục tiêu. Không có nhãn do người gán hay vòng tương tác nhận thưởng; đây cũng không phải phân cụm.',
+    'GENL-P01-004': 'Causal attention mask chặn truy cập token tương lai khi huấn luyện decoder. Embedding biểu diễn token, LayerNorm chuẩn hóa kích hoạt, còn phép chiếu đầu ra tạo logits từ vựng.',
+    'GENL-P01-005': 'Embedding có thể đặt các văn bản gần nghĩa gần nhau trong không gian vector, vượt qua giới hạn khớp từ khóa. Chúng không đảm bảo khôi phục nguyên văn hay vector giống hệt cho mọi câu diễn đạt lại; vẫn cần độ đo tương đồng.',
+    'GENL-P01-006': 'RAG truy xuất chính sách mới và đưa vào prompt lúc suy luận, không cần cập nhật trọng số. Tăng số epoch, kích thước từ vựng hay temperature không tự cung cấp chính sách mới.',
+    'GENL-P01-007': 'Đưa ba ví dụ có nhãn vào ngữ cảnh là few-shot prompting. Zero-shot không có ví dụ; fine-tuning cập nhật tham số; distillation huấn luyện mô hình học sinh từ mô hình giáo viên.',
+    'GENL-P01-008': 'LoRA đóng băng phần lớn mô hình nền và chỉ học các ma trận cập nhật hạng thấp, giảm số tham số cần huấn luyện. Chunking là chia tài liệu; greedy decoding là cách chọn token, không phải cách thích nghi trọng số.',
+    'GENL-P01-009': 'K-fold đánh giá qua nhiều cách chia train/validation, giảm phụ thuộc vào một lần chia. Mỗi fold vẫn phải huấn luyện, không đảm bảo hết overfitting, và tập test cuối cùng phải được giữ riêng.',
+    'GENL-P01-010': 'Decoder-only Transformer với causal self-attention sinh token tiếp theo dựa trên các token trước. Encoder hai chiều phù hợp biểu diễn/đọc hiểu; K-means và PCA không phải kiến trúc sinh văn bản tự hồi quy.',
+    'GENL-P01-011': 'Token ID là mã rời rạc chỉ mục từ vựng; phép tra bảng embedding ánh xạ mã này sang vector số thực. Embedding không phải chuỗi văn bản gốc và ID không phải phân phối xác suất.',
+    'GENL-P01-012': 'Schema với bốn trường cụ thể và ví dụ JSON hợp lệ giúp mô hình hiểu định dạng mong muốn. Tăng batch size không sửa prompt; bỏ tên trường hoặc tăng temperature làm giảm khả năng tuân thủ. Khi triển khai vẫn cần kiểm tra schema.',
+    'GENL-P01-013': 'Giảm temperature thường làm phân phối tập trung hơn vào token có điểm cao. Thao tác này không mở rộng cửa sổ ngữ cảnh, không cập nhật trọng số và không bảo đảm đúng sự thật.',
+    'GENL-P01-014': 'Cross-entropy cho token tiếp theo phạt mô hình khi gán xác suất thấp cho token thực tế. BLEU là độ đo đánh giá, không phải hàm mất mát token khả vi tiêu chuẩn; MAE trên ID và Silhouette không phù hợp mục tiêu này.',
+    'GENL-P01-015': 'Retriever đã tìm đúng nguồn, nên cần kiểm tra prompt sinh và khả năng bám sát bằng chứng của generator. Đổi embedding, tăng số chiều hoặc xóa chỉ mục không trực tiếp giải quyết việc bỏ qua nguồn đã truy xuất.',
+    'GENL-P01-016': 'cuDF cung cấp thao tác DataFrame trên GPU. spaCy xử lý NLP; TensorRT tối ưu suy luận; cuML cung cấp thuật toán học máy, không phải giao diện DataFrame chính.',
+    'GENL-P01-017': 'cuML cung cấp các thuật toán ML tăng tốc GPU, gồm các tác vụ phân cụm tương thích. cuDF xử lý bảng, Triton phục vụ suy luận, ONNX là định dạng trao đổi mô hình.',
+    'GENL-P01-018': 'ONNX biểu diễn mô hình theo đồ thị chuẩn, giúp runtime và engine tương thích nhập mô hình được hỗ trợ. Hai lợi ích là khả năng tương tác và tính di động; không bảo đảm cùng tốc độ trên mọi thiết bị, xóa mọi sai số số học hay tự thu thập nhãn.',
+    'GENL-P01-019': 'Operator fusion gộp các phép toán tương thích, giảm lưu tensor trung gian và chi phí thực thi. Gán nhãn sở thích và bỏ mẫu ngẫu nhiên liên quan dữ liệu/huấn luyện; tăng dropout khi suy luận không phải tối ưu này.',
+    'GENL-P01-020': 'Triton Inference Server phục vụ mô hình qua nhiều backend được hỗ trợ trong một dịch vụ suy luận. NumPy là thư viện mảng; cuDF và cuML chủ yếu phục vụ xử lý dữ liệu và học máy.',
+    'GENL-P01-021': 'NVIDIA NIM đóng gói mô hình được hỗ trợ cùng ngăn xếp suy luận để triển khai dịch vụ. spaCy, cuGraph và cuDF lần lượt phục vụ NLP, phân tích đồ thị và xử lý bảng.',
+    'GENL-P01-022': 'spaCy cung cấp các thành phần pipeline NLP như tách token, gán nhãn ngôn ngữ và nhận diện thực thể. Matplotlib vẽ biểu đồ; cuDF xử lý bảng; NumPy tính toán mảng.',
+    'GENL-P01-023': 'Cần liên kết embedding với nội dung tài liệu hoặc metadata nguồn: vector giúp tìm bản ghi liên quan, metadata giúp dẫn nguồn. Chỉ lưu mức sử dụng GPU, từ vựng hay training loss không đáp ứng truy xuất có nguồn.',
+    'GENL-P01-024': 'Mô hình embedding mới tạo không gian vector khác, nên phải nhúng lại tài liệu và truy vấn bằng các mô hình tương thích, rồi đánh giá chất lượng trên truy vấn đại diện. Thêm số 0, giữ nguyên vector cũ hoặc đổi temperature không bảo đảm tương thích.',
+    'GENL-P01-025': 'Time to first token, độ trễ yêu cầu và tỷ lệ lỗi phản ánh khả năng phản hồi và độ tin cậy của dịch vụ. Số mẫu huấn luyện, số file mã nguồn hay kích thước từ vựng không trực tiếp đo trải nghiệm tương tác.',
+    'GENL-P01-026': 'Batch lớn có thể tăng hiệu suất sử dụng GPU và thông lượng nhưng tăng thời gian chờ gom lô hoặc bộ nhớ. Không có bảo đảm bộ nhớ giảm, độ chính xác tăng gấp đôi hay thông lượng và độ trễ luôn cùng cải thiện.',
+    'GENL-P01-027': 'Thử lại có giới hạn, giãn thời gian chờ (backoff) và timeout giúp xử lý lỗi tạm thời mà tránh bão retry. Lặp vô hạn không chờ gây tải thêm; huấn luyện lại hoặc báo thành công dù lỗi không phù hợp.',
+    'GENL-P01-028': 'Tập test giữ riêng chỉ dùng cho đánh giá cuối sau khi chọn siêu tham số. Train dùng để học, validation dùng để lựa chọn; dùng test trong lựa chọn làm sai lệch ước lượng chất lượng cuối.',
+    'GENL-P01-029': 'Training loss giảm nhưng validation loss tăng là dấu hiệu overfitting: mô hình khớp tập train tốt hơn nhưng tổng quát hóa kém hơn. Underfitting thường có lỗi cao ở cả hai tập; dấu hiệu này không tự chứng minh data leakage.',
+    'GENL-P01-030': 'Early stopping dựa trên chỉ số validation giúp dừng ở thời điểm tổng quát hóa tốt. Chọn theo training loss thấp nhất hoặc bỏ giám sát dễ học quá mức; dùng test cho mọi quyết định checkpoint gây rò rỉ thông tin đánh giá.',
+    'GENL-P01-031': 'Mỗi epoch có 2.400 / 200 = 12 batch. Ba epoch, mỗi batch một lần cập nhật, cho 12 × 3 = 36 lần cập nhật. 7.200 là số lượt mẫu được xử lý; 12 chỉ là số cập nhật trong một epoch.',
+    'GENL-P01-032': 'Ablation so sánh có và không có reranker trong khi giữ các điều kiện khác cố định giúp đo đóng góp của thành phần đó. Đổi embedding cùng lúc hoặc dùng tập câu hỏi khác nhau tạo yếu tố nhiễu; training loss của generator không đo riêng tác dụng reranker.',
+    'GENL-P01-033': 'Phân người dùng đủ điều kiện ngẫu nhiên vào các phiên bản chạy đồng thời giúp giảm nhiễu do thời gian và khác biệt nhóm. Chạy hai tháng khác nhau, chỉ chọn câu trả lời tốt hoặc chỉ cấp bản mới cho chuyên gia đều làm so sánh lệch.',
+    'GENL-P01-034': 'Với cùng văn bản đánh giá và tokenizer, perplexity thấp hơn thường cho thấy mô hình gán xác suất cao hơn cho các token quan sát được. Nó không bảo đảm đúng sự thật, ít VRAM hay đầu ra đa dạng hơn ở mọi cấu hình giải mã.',
+    'GENL-P01-035': 'Người đánh giá dùng rubric định trước có thể xem xét độ trung thành ngữ nghĩa và tính mạch lạc của bản tóm tắt. Nhiệt độ GPU, số epoch hay số ký tự riêng lẻ không phản ánh đầy đủ các tiêu chí này.',
+    'GENL-P01-036': 'So sánh phản hồi theo sở thích con người cung cấp tín hiệu alignment để huấn luyện reward model hoặc tối ưu sở thích trực tiếp. Nó không tạo kernel GPU, thay tokenization hay bảo đảm loại bỏ mọi thiên vị.',
+    'GENL-P01-037': 'Cần đánh giá chất lượng, độ trễ và bộ nhớ trên tải đại diện, đồng thời giữ cùng prompt và cấu hình giải mã khi so chất lượng. Lượng tử hóa có thể ảnh hưởng chất lượng lẫn tài nguyên; chỉ xem kích thước file hoặc đổi tác vụ giữa hai bản không đủ.',
+    'GENL-P01-038': 'Ghi phiên bản dữ liệu, cấu hình, seed và checkpoint giúp tái lập điều kiện so sánh. Chỉ giữ điểm cao nhất, ghi đè checkpoint hay đổi seed không ghi lại làm mất thông tin thực nghiệm.',
+    'GENL-P01-039': 'Median là giá trị ở giữa sau khi sắp xếp nên ít nhạy với vài yêu cầu cực chậm hơn mean. Maximum và range phụ thuộc trực tiếp vào các giá trị cực trị.',
+    'GENL-P01-040': 'Scatter plot biểu diễn từng cặp độ dài prompt và độ trễ, giúp quan sát quan hệ giữa hai biến số. Histogram chỉ cho phân phối một biến; biểu đồ tròn và bảng trung bình đơn lẻ không thể hiện đầy đủ các cặp quan sát.',
+    'GENL-P01-041': 'Tính median trên tập train rồi dùng giá trị đó điền cho validation. Tính trên toàn bộ dữ liệu trước khi chia hoặc dùng thống kê/nhãn validation, test sẽ làm rò rỉ thông tin vào tiền xử lý.',
+    'GENL-P01-042': 'Dự đoán tất cả an toàn đạt accuracy 99% do mất cân bằng, nhưng recall của lớp nội dung bị cấm bằng 0. Accuracy tổng che giấu việc bỏ sót toàn bộ lớp thiểu số; vẫn tính được accuracy cho phân loại.',
+    'GENL-P01-043': 'Theo diễn giải phân vị thực nghiệm thông thường, p95 = 800 ms nghĩa là khoảng 95% yêu cầu hoàn tất trong 800 ms. Không có nghĩa mean bằng 800 ms, mọi yêu cầu mất 800 ms hay chỉ đo đúng 95 yêu cầu.',
+    'GENL-P01-044': 'Precision = TP / (TP + FP) = 80 / 100 = 0,80. Đây là tỷ lệ vi phạm thật trong các phản hồi bị gắn cờ; không cần biết recall để tính precision khi đã có các số này.',
+    'GENL-P01-045': 'Tương quan dương cho phép nói prompt dài hơn thường đi cùng độ trễ cao hơn trong mẫu này. Nó không chứng minh prompt là nguyên nhân duy nhất, chiều nhân quả ngược hay quy luật đúng trong mọi triển khai.',
+    'GENL-P01-046': 'Cần kiểm tra quyền và căn cứ sử dụng dữ liệu, đồng thời giảm thiểu hoặc che thông tin cá nhân không cần thiết trước fine-tuning. Công khai bản ghi thô, mặc định giữ mọi dữ liệu nhạy cảm hoặc xem truy cập công khai là đồng ý đều không phù hợp.',
+    'GENL-P01-047': 'Bắt đầu bằng phân tích lỗi riêng theo nhóm và mức độ đại diện trong dữ liệu để tìm nguồn chênh lệch. Chỉ báo cáo accuracy gộp che giấu vấn đề; tăng temperature hay xóa toàn bộ nhóm không giải quyết đúng nguyên nhân.',
+    'GENL-P01-048': 'Nội dung truy xuất phải được coi là dữ liệu không đáng tin; kiểm soát truy cập ở ngoài mô hình và giới hạn quyền công cụ theo nguyên tắc tối thiểu. Độ tương đồng embedding không bảo đảm an toàn; tăng cửa sổ ngữ cảnh không ngăn lệnh độc hại.',
+    'GENL-P01-049': 'Dẫn nguồn và từ chối kết luận khi thiếu bằng chứng giúp người dùng kiểm chứng phát biểu. Tăng ngẫu nhiên, luôn trả lời tự tin hay giấu nguồn đều không tăng khả năng xác minh.',
+    'GENL-P01-050': 'Guardrails áp dụng chính sách đầu vào/đầu ra như một lớp trong hệ thống an toàn rộng hơn. Chúng giảm rủi ro nhưng không bảo đảm mọi phản hồi an toàn, không thay thế phân quyền backend và vẫn cần đánh giá, giám sát.'
+};

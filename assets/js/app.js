@@ -984,6 +984,37 @@
         };
 
         function parseMockQuestions(mode = 'exam50_en') {
+            if (mode === 'practice_all_en' || mode === 'set50_en') {
+                const bilingual = parseMockQuestions('set50').map((q, idx) => {
+                    const item = EXAM_50_BILINGUAL[idx];
+                    return {
+                        ...q,
+                        source: 'Blueprint',
+                        prompt: item.q_en,
+                        options: ['A', 'B', 'C', 'D'].map(letter => ({ letter, text: item.options_en[letter] }))
+                    };
+                });
+                const quick = parseMockQuestions('set30').map(q => {
+                    const num = Number(q.title.match(/^Câu\s+(\d+)/)[1]);
+                    const translation = QUICK_PRACTICE_EN[num];
+                    return {
+                        ...q,
+                        source: 'Quick Practice',
+                        prompt: translation.prompt,
+                        options: translation.options.map((text, idx) => ({ letter: 'ABCD'[idx], text }))
+                    };
+                });
+                const practice = parseMockQuestions('practice01').map((q, idx) => ({
+                    ...q,
+                    source: 'Practice Exam 01',
+                    explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${PRACTICE_01_EXPLANATIONS_VI[PRACTICE_01_DATA[idx].id]}`
+                }));
+                return [...bilingual, ...quick, ...practice].map((q, idx) => ({
+                    ...q,
+                    num: idx + 1,
+                    title: `Question ${idx + 1} (${q.source})`
+                }));
+            }
             if (mode === 'practice01') {
                 return PRACTICE_01_DATA.map((item, idx) => ({
                     num: idx + 1,
@@ -997,14 +1028,14 @@
                 }));
             }
             if ((mode === 'exam50_en' || mode === 'exam50_vi' || mode === 'set50') && EXAM_50_BILINGUAL.length > 0) {
-                const isEn = (mode === 'exam50_en');
+                const isEn = mode === 'exam50_en';
                 return EXAM_50_BILINGUAL.map(item => {
                     const optsObj = isEn ? item.options_en : item.options_vi;
                     const options = ['A', 'B', 'C', 'D'].map(letter => ({
                         letter,
                         text: optsObj[letter] || ''
                     }));
-                    const explanation = isEn
+                    const explanation = mode === 'exam50_en'
                         ? `<strong>Correct Answer: ${item.ans}</strong><br/>• ${item.exp_en}`
                         : `<strong>Đáp án đúng: ${item.ans}</strong><br/>• <strong>Tại sao ${item.ans} đúng:</strong> ${item.why_correct_vi}<br/>• <strong>Tại sao các phương án nhiễu sai:</strong> ${item.why_wrong_vi}`;
                     return {
@@ -1694,9 +1725,27 @@
         }
 
         // View 5: Interactive 60-Min Timed Exam (English & Vietnamese) + Instant Practice Modes
+        const QUIZ_DOMAINS = [
+            { id: 'core', label: 'Core Machine Learning & AI Knowledge' },
+            { id: 'software', label: 'Software Development' },
+            { id: 'experimentation', label: 'Experimentation' },
+            { id: 'data', label: 'Data Analysis & Visualization' },
+            { id: 'trustworthy', label: 'Trustworthy AI' },
+            { id: 'other', label: 'Khác' }
+        ];
+
+        function getQuizDomainId(domain = '') {
+            // Sources use both "and" / "&", mixed case, and PHẦN / MIỀN prefixes.
+            const normalize = text => text.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
+            const normalized = normalize(domain);
+            return QUIZ_DOMAINS.find(item => item.id !== 'other' && normalized.includes(normalize(item.label)))?.id || 'other';
+        }
+
         let quizState = {
             mode: 'exam50_en',
+            domainFilter: 'all',
             answered: {},
+            pendingAnswers: {},
             flagged: {},
             submitted: false,
             score: 0,
@@ -1710,7 +1759,7 @@
         }
 
         function isEnglishQuizMode() {
-            return quizState.mode === 'exam50_en' || quizState.mode === 'practice01';
+            return quizState.mode === 'exam50_en' || quizState.mode === 'practice01' || quizState.mode === 'practice_all_en' || quizState.mode === 'set50_en';
         }
 
         function formatTimer(sec) {
@@ -1745,11 +1794,13 @@
             if (btn) btn.textContent = quizState.timerRunning ? (isEn ? '⏸️ Pause Timer' : '⏸️ Tạm dừng') : (isEn ? '▶️ Start 60m Timer' : '▶️ Bắt đầu giờ');
         };
 
-        window.switchQuizMode = function(newMode) {
+        window.switchQuizMode = function(newMode, domainFilter = 'all') {
             if (quizState.timerId) clearInterval(quizState.timerId);
             quizState = {
                 mode: newMode,
+                domainFilter,
                 answered: {},
+                pendingAnswers: {},
                 flagged: {},
                 submitted: false,
                 score: 0,
@@ -1759,6 +1810,13 @@
             };
             renderQuizView();
             document.getElementById('mainScroll').scrollTop = 0;
+        };
+
+        window.setQuizDomainFilter = async function(domainId) {
+            if (isStrictExamMode(quizState.mode)) return;
+            quizState.domainFilter = QUIZ_DOMAINS.some(item => item.id === domainId) ? domainId : 'all';
+            await renderQuizView();
+            document.getElementById('quizDomainFilter')?.focus({ preventScroll: true });
         };
 
         window.toggleFlagQuestion = function(qIdx) {
@@ -1801,6 +1859,15 @@
             const strictMode = isStrictExamMode(quizState.mode);
             const isEn = isEnglishQuizMode();
             const revealAnswers = !strictMode || quizState.submitted;
+            const allEnglishPractice = quizState.mode === 'practice_all_en' || quizState.mode === 'set50_en';
+            const visibleQuestions = questions.map((q, idx) => ({ q, idx })).filter(({ q }) =>
+                strictMode || quizState.domainFilter === 'all' || getQuizDomainId(q.domain) === quizState.domainFilter
+            );
+            const domainCounts = {};
+            questions.forEach(q => {
+                const domainId = getQuizDomainId(q.domain);
+                domainCounts[domainId] = (domainCounts[domainId] || 0) + 1;
+            });
 
             const total = questions.length;
             const answeredCount = Object.keys(quizState.answered).length;
@@ -1809,6 +1876,8 @@
                 exam50_en: '🇬🇧 Official English Timed Mock Exam (50 Questions • 60 Minutes • Submit to Reveal Score)',
                 exam50_vi: '🇻🇳 Thi Thử Định Giờ Tiếng Việt (50 Câu • 60 Phút • Chỉ Hiện Đáp Án Khi Nộp Bài)',
                 set50: '📘 Luyện Đề 50 Câu Chuẩn Blueprint (Hiện Đáp Án & Giải Thích Ngay)',
+                practice_all_en: `🇬🇧 Luyện Toàn Bộ ${total} Câu Tiếng Anh (Giải Thích Tiếng Việt Ngay)`,
+                set50_en: `🇬🇧 Luyện Toàn Bộ ${total} Câu Tiếng Anh (Giải Thích Tiếng Việt Ngay)`,
                 set30: '⚡ Bộ 30 Câu Hỏi Luyện Tập Nhanh (Short Practice Test)',
                 all80: '🔥 Tổng Hợp Toàn Bộ 80 Câu Hỏi Thực Chiến (50 + 30 Câu)'
             };
@@ -1871,7 +1940,7 @@
                 `;
             }
 
-            // Build Question Navigator Palette for 50-question modes
+            // Build the navigator from every question in the selected bank.
             const paletteHtml = `
                 <div class="q-palette">
                     <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size: calc(var(--reading-font-size, 1rem) * 0.8); color:var(--text-secondary); flex-wrap:wrap; gap:8px;">
@@ -1882,7 +1951,7 @@
                                 : (isEn ? '🟩 Correct • 🟥 Incorrect / Unanswered' : '🟩 Trả lời đúng • 🟥 Trả lời sai')}
                         </span>
                     </div>
-                    ${questions.map((q, idx) => {
+                    ${visibleQuestions.map(({ q, idx }) => {
                         const chosen = quizState.answered[idx];
                         let cls = '';
                         if (revealAnswers && chosen) {
@@ -1899,20 +1968,23 @@
             container.innerHTML = `
                 <div class="module-hero">
                     <div>
-                        <span class="brand-badge">${quizState.mode === 'practice01' ? 'INDEPENDENT PRACTICE MATERIAL • NOT OFFICIAL NVIDIA EXAM QUESTIONS' : 'INTERACTIVE MOCK EXAM • 5 OFFICIAL DOMAINS • BALANCED ANSWER KEY (A:12 / B:12 / C:13 / D:13)'}</span>
+                        <span class="brand-badge">${quizState.mode === 'practice01' || allEnglishPractice ? 'INDEPENDENT PRACTICE MATERIAL • NOT OFFICIAL NVIDIA EXAM QUESTIONS' : 'INTERACTIVE MOCK EXAM • 5 OFFICIAL DOMAINS • BALANCED ANSWER KEY (A:12 / B:12 / C:13 / D:13)'}</span>
                         <h2 style="font-size: calc(var(--reading-font-size, 1rem) * 1.38); font-weight:800; margin-top:6px;">🎯 ${modeTitle}</h2>
                         <p style="color:var(--text-secondary); margin-top:4px; font-size: calc(var(--reading-font-size, 1rem) * 0.9);">
                             ${strictMode
                                 ? (isEn
                                     ? 'Exam Simulation Mode: Select your answers (you can change choices anytime and flag items for review). Correct answers and detailed explanations are revealed ONLY after you click <strong>Submit Exam</strong>.'
                                     : 'Chế độ Phòng Thi Thật: Chọn hoặc đổi đáp án thoải mái, kết quả đúng/sai và lời giải chi tiết được ẩn hoàn toàn và CHỈ hiển thị sau khi bạn bấm <strong>Nộp Bài & Chấm Điểm</strong>.')
-                                : 'Chế độ Luyện Tập Phản Xạ: Chọn đáp án A/B/C/D để xem ngay lập tức phân tích chi tiết tại sao đáp án đó đúng và tại sao các phương án nhiễu sai.'}
+                                : (allEnglishPractice
+                                    ? 'Toàn bộ câu hỏi từ bộ Blueprint, bộ luyện nhanh và Practice Exam 01, không giới hạn 50 câu. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án chấm ngay khi chọn; câu nhiều đáp án cần chọn đủ rồi bấm <strong>Kiểm tra đáp án</strong>. Đồng hồ là tùy chọn, không tự nộp bài.'
+                                    : 'Chế độ Luyện Tập Phản Xạ: Chọn đáp án A/B/C/D để xem ngay lập tức phân tích chi tiết tại sao đáp án đó đúng và tại sao các phương án nhiễu sai.')}
                         </p>
                         <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
                             <button class="complete-btn ${quizState.mode === 'practice01' ? 'completed' : ''}" onclick="switchQuizMode('practice01')">📗 Practice Exam 01 (50Q • 60m • EN)</button>
                             <button class="complete-btn ${quizState.mode === 'exam50_en' ? 'completed' : ''}" onclick="switchQuizMode('exam50_en')">🇬🇧 English Timed Exam (50Q • 60m)</button>
                             <button class="complete-btn ${quizState.mode === 'exam50_vi' ? 'completed' : ''}" onclick="switchQuizMode('exam50_vi')">🇻🇳 Thi Thử 60 Phút TV (Nộp bài mới hiện điểm)</button>
                             <button class="complete-btn ${quizState.mode === 'set50' ? 'completed' : ''}" onclick="switchQuizMode('set50')">📘 Luyện 50 Câu (Hiện giải thích ngay)</button>
+                            <button class="complete-btn ${allEnglishPractice ? 'completed' : ''}" onclick="switchQuizMode('practice_all_en')">🇬🇧 Luyện Tất Cả Câu Tiếng Anh (Giải thích TV ngay)</button>
                             <button class="complete-btn ${quizState.mode === 'set30' ? 'completed' : ''}" onclick="switchQuizMode('set30')">⚡ Bộ 30 Câu Luyện Nhanh</button>
                             <button class="complete-btn ${quizState.mode === 'all80' ? 'completed' : ''}" onclick="switchQuizMode('all80')">🔥 Tất Cả 80 Câu</button>
                         </div>
@@ -1929,7 +2001,7 @@
                             <div style="background:var(--bg-tertiary); padding:8px 14px; border-radius:8px; border:1px solid var(--border-color); font-weight:700;">
                                 ${strictMode && !quizState.submitted
                                     ? `${isEn ? 'Answered' : 'Đã làm'}: <span id="quizScoreText" style="color:var(--accent-blue)">${answeredCount} / ${total}</span>`
-                                    : `${isEn ? 'Score' : 'Điểm'}: <span id="quizScoreText" style="color:var(--nv-green-light)">${quizState.score} / ${strictMode ? total : answeredCount}</span> (${total} Qs)`}
+                                    : `${strictMode ? (isEn ? 'Score' : 'Điểm') : (isEn ? 'Overall Score' : 'Điểm toàn bộ')}: <span id="quizScoreText" style="color:var(--nv-green-light)">${quizState.score} / ${strictMode ? total : answeredCount}</span> (${total} Qs)`}
                             </div>
                             ${strictMode && !quizState.submitted
                                 ? `<button class="complete-btn completed" onclick="submitStrictExam()">📤 ${isEn ? 'Submit Exam & Grade' : 'Nộp Bài & Chấm Điểm'}</button>`
@@ -1940,11 +2012,25 @@
                 </div>
 
                 ${scoreReportHtml}
+                ${!strictMode ? `
+                    <div class="quiz-domain-filter">
+                        <label for="quizDomainFilter">Lọc theo nhóm kiến thức</label>
+                        <select class="calc-select" id="quizDomainFilter" onchange="setQuizDomainFilter(this.value)">
+                            <option value="all" ${quizState.domainFilter === 'all' ? 'selected' : ''}>Tất cả nhóm (${total} câu)</option>
+                            ${QUIZ_DOMAINS.filter(item => item.id !== 'other' || domainCounts.other).map(item => `
+                                <option value="${item.id}" ${quizState.domainFilter === item.id ? 'selected' : ''}>${item.label} (${domainCounts[item.id] || 0} câu)</option>
+                            `).join('')}
+                        </select>
+                        <p id="quizFilterSummary" aria-live="polite">Hiển thị ${visibleQuestions.length} / ${total} câu. Điểm toàn bộ và câu đã trả lời được giữ khi đổi nhóm.</p>
+                    </div>
+                ` : ''}
                 ${paletteHtml}
 
                 <div id="quizQuestionsContainer">
-                    ${questions.map((q, qIdx) => {
+                    ${visibleQuestions.length === 0 ? '<p>Không có câu hỏi trong nhóm này. Hãy chọn nhóm khác hoặc Tất cả nhóm.</p>' : ''}
+                    ${visibleQuestions.map(({ q, idx: qIdx }) => {
                         const chosen = quizState.answered[qIdx];
+                        const selected = chosen || quizState.pendingAnswers[qIdx];
                         const isFlagged = !!quizState.flagged[qIdx];
                         return `
                             <div class="quiz-card" id="qcard-${qIdx}">
@@ -1960,6 +2046,7 @@
                                     ` : ''}
                                 </div>
                                 <div style="font-size: calc(var(--reading-font-size, 1rem) * 0.98); font-weight:600; color:var(--text-primary); margin-bottom:14px;">${marked.parseInline(q.prompt)}</div>
+                                ${!strictMode && q.multiple ? '<p style="color:var(--text-secondary); margin-bottom:10px;">Chọn tất cả đáp án đúng, rồi bấm <strong>Kiểm tra đáp án</strong>. Chỉ tính điểm khi chọn đúng toàn bộ.</p>' : ''}
                                 <div>
                                     ${q.options.map(opt => {
                                         let cls = '';
@@ -1973,14 +2060,16 @@
                                         } else if (chosen && chosen.split(',').includes(opt.letter)) {
                                             cls = 'selected';
                                         }
+                                        if (!chosen && selected && selected.split(',').includes(opt.letter)) cls = 'selected';
                                         return `
-                                            <button class="quiz-option ${cls}" data-letter="${opt.letter}" aria-pressed="${!!chosen && chosen.split(',').includes(opt.letter)}" onclick="answerQuizQuestion(${qIdx}, '${opt.letter}', '${q.answer}')">
+                                            <button class="quiz-option ${cls}" data-letter="${opt.letter}" aria-pressed="${!!selected && selected.split(',').includes(opt.letter)}" onclick="answerQuizQuestion(${qIdx}, '${opt.letter}', '${q.answer}')">
                                                 <strong style="color:var(--nv-green-light); min-width:24px;">${opt.letter}.</strong>
                                                 <span>${marked.parseInline(opt.text)}</span>
                                             </button>
                                         `;
                                     }).join('')}
                                 </div>
+                                ${!strictMode && q.multiple ? `<button class="complete-btn" id="qcheck-${qIdx}" onclick="checkPracticeAnswer(${qIdx})" ${chosen || !selected ? 'disabled' : ''}>${chosen ? 'Đã kiểm tra' : 'Kiểm tra đáp án'}</button>` : ''}
                                 <div class="quiz-explanation ${(revealAnswers && (chosen || quizState.submitted)) ? 'visible' : ''}" id="qexp-${qIdx}">
                                     ${marked.parseInline(q.explanation)}
                                 </div>
@@ -2036,7 +2125,35 @@
             }
 
             if (quizState.answered[qIdx]) return;
+            const question = parseMockQuestions(quizState.mode)[qIdx];
+            if (question.multiple) {
+                const letters = new Set((quizState.pendingAnswers[qIdx] || '').split(',').filter(Boolean));
+                if (letters.has(selectedLetter)) letters.delete(selectedLetter);
+                else letters.add(selectedLetter);
+                const selected = [...letters].sort().join(',');
+                quizState.pendingAnswers[qIdx] = selected;
+                document.getElementById(`qcard-${qIdx}`).querySelectorAll('.quiz-option').forEach(btn => {
+                    const active = letters.has(btn.getAttribute('data-letter'));
+                    btn.classList.toggle('selected', active);
+                    btn.setAttribute('aria-pressed', String(active));
+                });
+                document.getElementById(`qcheck-${qIdx}`).disabled = !selected;
+                return;
+            }
+            gradePracticeQuestion(qIdx, selectedLetter, correctLetter);
+        };
+
+        window.checkPracticeAnswer = function(qIdx) {
+            if (isStrictExamMode(quizState.mode) || quizState.answered[qIdx]) return;
+            const selected = quizState.pendingAnswers[qIdx];
+            const question = parseMockQuestions(quizState.mode)[qIdx];
+            if (!selected || !question.multiple) return;
+            gradePracticeQuestion(qIdx, selected, question.answer);
+        };
+
+        function gradePracticeQuestion(qIdx, selectedLetter, correctLetter) {
             quizState.answered[qIdx] = selectedLetter;
+            delete quizState.pendingAnswers[qIdx];
             if (selectedLetter === correctLetter) {
                 quizState.score++;
             }
@@ -2044,18 +2161,25 @@
             const buttons = card.querySelectorAll('.quiz-option');
             buttons.forEach(btn => {
                 const letter = btn.getAttribute('data-letter');
-                if (letter === correctLetter) btn.classList.add('correct');
-                else if (letter === selectedLetter && selectedLetter !== correctLetter) btn.classList.add('wrong');
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-pressed', String(selectedLetter.split(',').includes(letter)));
+                if (correctLetter.split(',').includes(letter)) btn.classList.add('correct');
+                else if (selectedLetter.split(',').includes(letter)) btn.classList.add('wrong');
             });
+            const checkBtn = document.getElementById(`qcheck-${qIdx}`);
+            if (checkBtn) {
+                checkBtn.disabled = true;
+                checkBtn.textContent = 'Đã kiểm tra';
+            }
             document.getElementById(`qexp-${qIdx}`).classList.add('visible');
             const navBtn = document.getElementById(`qnav-${qIdx}`);
             if (navBtn) navBtn.classList.add(selectedLetter === correctLetter ? 'graded-ok' : 'graded-bad');
             const answeredCount = Object.keys(quizState.answered).length;
             document.getElementById('quizScoreText').textContent = `${quizState.score} / ${answeredCount}`;
-        };
+        }
 
         window.resetQuiz = function() {
-            switchQuizMode(quizState.mode);
+            switchQuizMode(quizState.mode, quizState.domainFilter);
         };
 
         function switchView(viewName, shouldRender = true) {
