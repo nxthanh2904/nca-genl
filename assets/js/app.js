@@ -983,6 +983,21 @@
             }
         };
 
+        const PRACTICE_EXAMS = {
+            practice01: {
+                label: 'Practice Exam 01', icon: '📗', file: 'nca-genl-practice-01',
+                data: PRACTICE_01_DATA, explanationsVi: PRACTICE_01_EXPLANATIONS_VI, durationSeconds: 3600
+            },
+            practice02: {
+                label: 'Practice Exam 02', icon: '📙', file: 'nca-genl-practice-02',
+                data: PRACTICE_02_DATA, explanationsVi: PRACTICE_02_EXPLANATIONS_VI, durationSeconds: 1800
+            }
+        };
+
+        function getQuizDurationSeconds(mode) {
+            return PRACTICE_EXAMS[mode]?.durationSeconds || (mode === 'set30' ? 1800 : 3600);
+        }
+
         function parseMockQuestions(mode = 'exam50_en') {
             if (mode === 'practice_all_en' || mode === 'set50_en') {
                 const bilingual = parseMockQuestions('set50').map((q, idx) => {
@@ -1004,19 +1019,21 @@
                         options: translation.options.map((text, idx) => ({ letter: 'ABCD'[idx], text }))
                     };
                 });
-                const practice = parseMockQuestions('practice01').map((q, idx) => ({
-                    ...q,
-                    source: 'Practice Exam 01',
-                    explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${PRACTICE_01_EXPLANATIONS_VI[PRACTICE_01_DATA[idx].id]}`
-                }));
+                const practice = Object.entries(PRACTICE_EXAMS).flatMap(([examMode, exam]) =>
+                    parseMockQuestions(examMode).map((q, idx) => ({
+                        ...q,
+                        source: exam.label,
+                        explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${exam.explanationsVi[exam.data[idx].id]}`
+                    }))
+                );
                 return [...bilingual, ...quick, ...practice].map((q, idx) => ({
                     ...q,
                     num: idx + 1,
                     title: `Question ${idx + 1} (${q.source})`
                 }));
             }
-            if (mode === 'practice01') {
-                return PRACTICE_01_DATA.map((item, idx) => ({
+            if (PRACTICE_EXAMS[mode]) {
+                return PRACTICE_EXAMS[mode].data.map((item, idx) => ({
                     num: idx + 1,
                     title: `Question ${idx + 1} (${item.topic} · ${item.difficulty})`,
                     domain: item.domain,
@@ -1755,11 +1772,11 @@
         };
 
         function isStrictExamMode(mode) {
-            return mode === 'exam50_en' || mode === 'exam50_vi' || mode === 'practice01';
+            return mode === 'exam50_en' || mode === 'exam50_vi' || !!PRACTICE_EXAMS[mode];
         }
 
         function isEnglishQuizMode() {
-            return quizState.mode === 'exam50_en' || quizState.mode === 'practice01' || quizState.mode === 'practice_all_en' || quizState.mode === 'set50_en';
+            return quizState.mode === 'exam50_en' || !!PRACTICE_EXAMS[quizState.mode] || quizState.mode === 'practice_all_en' || quizState.mode === 'set50_en';
         }
 
         function formatTimer(sec) {
@@ -1791,7 +1808,7 @@
             }
             const btn = document.getElementById('quizTimerBtn');
             const isEn = isEnglishQuizMode();
-            if (btn) btn.textContent = quizState.timerRunning ? (isEn ? '⏸️ Pause Timer' : '⏸️ Tạm dừng') : (isEn ? '▶️ Start 60m Timer' : '▶️ Bắt đầu giờ');
+            if (btn) btn.textContent = quizState.timerRunning ? (isEn ? '⏸️ Pause Timer' : '⏸️ Tạm dừng') : (isEn ? `▶️ Start ${getQuizDurationSeconds(quizState.mode) / 60}m Timer` : '▶️ Bắt đầu giờ');
         };
 
         window.switchQuizMode = function(newMode, domainFilter = 'all') {
@@ -1804,7 +1821,7 @@
                 flagged: {},
                 submitted: false,
                 score: 0,
-                secondsLeft: newMode === 'set30' ? 1800 : 3600,
+                secondsLeft: getQuizDurationSeconds(newMode),
                 timerRunning: false,
                 timerId: null
             };
@@ -1860,6 +1877,8 @@
             const isEn = isEnglishQuizMode();
             const revealAnswers = !strictMode || quizState.submitted;
             const allEnglishPractice = quizState.mode === 'practice_all_en' || quizState.mode === 'set50_en';
+            const practiceExam = PRACTICE_EXAMS[quizState.mode];
+            const durationMinutes = getQuizDurationSeconds(quizState.mode) / 60;
             const visibleQuestions = questions.map((q, idx) => ({ q, idx })).filter(({ q }) =>
                 strictMode || quizState.domainFilter === 'all' || getQuizDomainId(q.domain) === quizState.domainFilter
             );
@@ -1872,7 +1891,9 @@
             const total = questions.length;
             const answeredCount = Object.keys(quizState.answered).length;
             const modeTitles = {
-                practice01: '📗 Practice Exam 01 (50 Questions • 60 Minutes • English)',
+                ...Object.fromEntries(Object.entries(PRACTICE_EXAMS).map(([mode, exam]) => [
+                    mode, `${exam.icon} ${exam.label} (${exam.data.length} Questions • ${exam.durationSeconds / 60} Minutes • English)`
+                ])),
                 exam50_en: '🇬🇧 Official English Timed Mock Exam (50 Questions • 60 Minutes • Submit to Reveal Score)',
                 exam50_vi: '🇻🇳 Thi Thử Định Giờ Tiếng Việt (50 Câu • 60 Phút • Chỉ Hiện Đáp Án Khi Nộp Bài)',
                 set50: '📘 Luyện Đề 50 Câu Chuẩn Blueprint (Hiện Đáp Án & Giải Thích Ngay)',
@@ -1888,7 +1909,7 @@
             if (strictMode && quizState.submitted) {
                 const pct = Math.round((quizState.score / total) * 100);
                 const passed = pct >= 70;
-                const timeUsedSec = 3600 - quizState.secondsLeft;
+                const timeUsedSec = getQuizDurationSeconds(quizState.mode) - quizState.secondsLeft;
                 const domainStats = {};
                 questions.forEach((q, idx) => {
                     const dom = q.domain || 'General';
@@ -1913,10 +1934,10 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:14px;">
                             <div>
                                 <span class="brand-badge">${passed ? '✅ PASSED (ĐẠT CHUẨN >= 70%)' : '⚠️ NEEDS REVIEW (CẦN ÔN TẬP THÊM < 70%)'}</span>
-                                <h3 style="font-size: calc(var(--reading-font-size, 1rem) * 1.35); margin-top:6px;">📊 ${isEn ? 'Mock Exam Score Report' : 'Báo Cáo Kết Quả Bài Thi Thử 50 Câu'}</h3>
+                                <h3 style="font-size: calc(var(--reading-font-size, 1rem) * 1.35); margin-top:6px;">📊 ${isEn ? 'Mock Exam Score Report' : `Báo Cáo Kết Quả Bài Thi Thử ${total} Câu`}</h3>
                                 <p style="color:var(--text-secondary); font-size: calc(var(--reading-font-size, 1rem) * 0.88);">
                                     ${isEn
-                                        ? `Answered: <strong>${answeredCount}/${total}</strong> • Time Elapsed: <strong>${formatTimer(timeUsedSec)}</strong> • ${quizState.mode === 'practice01' ? 'Multiple-answer questions require an exact match (no partial credit).' : 'Answer Key Distribution: <code>A:12 | B:12 | C:13 | D:13</code>'}`
+                                        ? `Answered: <strong>${answeredCount}/${total}</strong> • Time Elapsed: <strong>${formatTimer(timeUsedSec)}</strong> • ${practiceExam ? 'Multiple-answer questions require an exact match (no partial credit).' : 'Answer Key Distribution: <code>A:12 | B:12 | C:13 | D:13</code>'}`
                                         : `Đã trả lời: <strong>${answeredCount}/${total}</strong> câu • Thời gian làm bài: <strong>${formatTimer(timeUsedSec)}</strong> • Phân bố đáp án chuẩn: <code>A:12 | B:12 | C:13 | D:13</code>`}
                                 </p>
                             </div>
@@ -1968,7 +1989,7 @@
             container.innerHTML = `
                 <div class="module-hero">
                     <div>
-                        <span class="brand-badge">${quizState.mode === 'practice01' || allEnglishPractice ? 'INDEPENDENT PRACTICE MATERIAL • NOT OFFICIAL NVIDIA EXAM QUESTIONS' : 'INTERACTIVE MOCK EXAM • 5 OFFICIAL DOMAINS • BALANCED ANSWER KEY (A:12 / B:12 / C:13 / D:13)'}</span>
+                        <span class="brand-badge">${practiceExam || allEnglishPractice ? 'INDEPENDENT PRACTICE MATERIAL • NOT OFFICIAL NVIDIA EXAM QUESTIONS' : 'INTERACTIVE MOCK EXAM • 5 OFFICIAL DOMAINS • BALANCED ANSWER KEY (A:12 / B:12 / C:13 / D:13)'}</span>
                         <h2 style="font-size: calc(var(--reading-font-size, 1rem) * 1.38); font-weight:800; margin-top:6px;">🎯 ${modeTitle}</h2>
                         <p style="color:var(--text-secondary); margin-top:4px; font-size: calc(var(--reading-font-size, 1rem) * 0.9);">
                             ${strictMode
@@ -1976,11 +1997,13 @@
                                     ? 'Exam Simulation Mode: Select your answers (you can change choices anytime and flag items for review). Correct answers and detailed explanations are revealed ONLY after you click <strong>Submit Exam</strong>.'
                                     : 'Chế độ Phòng Thi Thật: Chọn hoặc đổi đáp án thoải mái, kết quả đúng/sai và lời giải chi tiết được ẩn hoàn toàn và CHỈ hiển thị sau khi bạn bấm <strong>Nộp Bài & Chấm Điểm</strong>.')
                                 : (allEnglishPractice
-                                    ? 'Toàn bộ câu hỏi từ bộ Blueprint, bộ luyện nhanh và Practice Exam 01, không giới hạn 50 câu. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án chấm ngay khi chọn; câu nhiều đáp án cần chọn đủ rồi bấm <strong>Kiểm tra đáp án</strong>. Đồng hồ là tùy chọn, không tự nộp bài.'
+                                    ? 'Toàn bộ câu hỏi từ bộ Blueprint, bộ luyện nhanh và các bộ Practice Exam, không giới hạn 50 câu. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án chấm ngay khi chọn; câu nhiều đáp án cần chọn đủ rồi bấm <strong>Kiểm tra đáp án</strong>. Đồng hồ là tùy chọn, không tự nộp bài.'
                                     : 'Chế độ Luyện Tập Phản Xạ: Chọn đáp án A/B/C/D để xem ngay lập tức phân tích chi tiết tại sao đáp án đó đúng và tại sao các phương án nhiễu sai.')}
                         </p>
                         <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-                            <button class="complete-btn ${quizState.mode === 'practice01' ? 'completed' : ''}" onclick="switchQuizMode('practice01')">📗 Practice Exam 01 (50Q • 60m • EN)</button>
+                            ${Object.entries(PRACTICE_EXAMS).map(([mode, exam]) => `
+                                <button class="complete-btn ${quizState.mode === mode ? 'completed' : ''}" onclick="switchQuizMode('${mode}')">${exam.icon} ${exam.label} (${exam.data.length}Q • ${exam.durationSeconds / 60}m • EN)</button>
+                            `).join('')}
                             <button class="complete-btn ${quizState.mode === 'exam50_en' ? 'completed' : ''}" onclick="switchQuizMode('exam50_en')">🇬🇧 English Timed Exam (50Q • 60m)</button>
                             <button class="complete-btn ${quizState.mode === 'exam50_vi' ? 'completed' : ''}" onclick="switchQuizMode('exam50_vi')">🇻🇳 Thi Thử 60 Phút TV (Nộp bài mới hiện điểm)</button>
                             <button class="complete-btn ${quizState.mode === 'set50' ? 'completed' : ''}" onclick="switchQuizMode('set50')">📘 Luyện 50 Câu (Hiện giải thích ngay)</button>
@@ -1988,14 +2011,14 @@
                             <button class="complete-btn ${quizState.mode === 'set30' ? 'completed' : ''}" onclick="switchQuizMode('set30')">⚡ Bộ 30 Câu Luyện Nhanh</button>
                             <button class="complete-btn ${quizState.mode === 'all80' ? 'completed' : ''}" onclick="switchQuizMode('all80')">🔥 Tất Cả 80 Câu</button>
                         </div>
-                        ${quizState.mode === 'practice01' ? '<p style="color:var(--text-secondary); margin-top:10px;">46 single-answer questions and 4 multiple-answer questions. For multiple-answer questions, select all correct options; no partial credit. <a href="nca-genl-practice-01.md" download>Download Markdown</a> · <a href="nca-genl-practice-01.json" download>Download JSON</a></p>' : ''}
+                        ${practiceExam ? `<p style="color:var(--text-secondary); margin-top:10px;">${practiceExam.data.filter(q => q.type === 'single').length} single-answer questions and ${practiceExam.data.filter(q => q.type === 'multiple').length} multiple-answer questions. For multiple-answer questions, select all correct options; no partial credit. <a href="${practiceExam.file}.md" download>Download Markdown</a> · <a href="${practiceExam.file}.json" download>Download JSON</a></p>` : ''}
                     </div>
                     <div class="quiz-hero-controls">
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                             <div style="background:var(--bg-tertiary); padding:8px 14px; border-radius:8px; border:1px solid var(--border-color); font-weight:700; font-family:'JetBrains Mono', monospace;">
                                 ⏱️ <span id="quizTimerDisplay" style="color:var(--text-primary)">${formatTimer(quizState.secondsLeft)}</span>
                             </div>
-                            <button class="complete-btn" id="quizTimerBtn" onclick="toggleQuizTimer()">${quizState.timerRunning ? (isEn ? '⏸️ Pause' : '⏸️ Tạm dừng') : (isEn ? '▶️ Start 60m Timer' : '▶️ Bắt đầu giờ')}</button>
+                            <button class="complete-btn" id="quizTimerBtn" onclick="toggleQuizTimer()">${quizState.timerRunning ? (isEn ? '⏸️ Pause' : '⏸️ Tạm dừng') : (isEn ? `▶️ Start ${durationMinutes}m Timer` : '▶️ Bắt đầu giờ')}</button>
                         </div>
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                             <div style="background:var(--bg-tertiary); padding:8px 14px; border-radius:8px; border:1px solid var(--border-color); font-weight:700;">
@@ -2081,7 +2104,7 @@
                 ${strictMode && !quizState.submitted ? `
                     <div style="display:flex; justify-content:center; margin-top:24px; margin-bottom:32px;">
                         <button class="complete-btn completed" style="padding:12px 28px; font-size: calc(var(--reading-font-size, 1rem) * 1);" onclick="submitStrictExam()">
-                            📤 ${isEn ? 'Submit All 50 Answers & View Score Breakdown' : 'Nộp Bài Thi 50 Câu & Xem Điểm Theo 5 Miền Kiến Thức'}
+                            📤 ${isEn ? `Submit All ${total} Answers & View Score Breakdown` : `Nộp Bài Thi ${total} Câu & Xem Điểm Theo 5 Miền Kiến Thức`}
                         </button>
                     </div>
                 ` : ''}
@@ -2094,7 +2117,7 @@
             const strictMode = isStrictExamMode(quizState.mode);
             if (strictMode) {
                 if (quizState.submitted) return;
-                // Automatically start the 60-minute timer on first answer selection in strict exam mode
+                // Automatically start this exam's timer on the first answer selection.
                 if (!quizState.timerRunning && Object.keys(quizState.answered).length === 0) {
                     toggleQuizTimer();
                 }

@@ -1,0 +1,882 @@
+[
+  {
+    "id": "GENL-P02-001",
+    "domain": "Data Analysis and Visualization",
+    "topic": "cuDF",
+    "question": "A pandas workflow spends most of its time joining tables and aggregating millions of rows. Which RAPIDS library provides GPU-accelerated DataFrame operations?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "cuGraph",
+        "explanation": "Provides graph algorithms."
+      },
+      {
+        "id": "B",
+        "text": "cuDF",
+        "explanation": "Accelerates DataFrame joins and aggregations."
+      },
+      {
+        "id": "C",
+        "text": "cuML",
+        "explanation": "Provides machine learning algorithms."
+      },
+      {
+        "id": "D",
+        "text": "Triton",
+        "explanation": "Serves inference requests."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Accelerates DataFrame joins and aggregations."
+  },
+  {
+    "id": "GENL-P02-002",
+    "domain": "Experimentation",
+    "topic": "Batching latency trade-off",
+    "question": "An inference server increases its maximum batching queue delay. What trade-off should the team measure?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Accuracy necessarily increases",
+        "explanation": "Batching does not inherently improve accuracy."
+      },
+      {
+        "id": "B",
+        "text": "Throughput may improve but waiting latency may increase",
+        "explanation": "Waiting can form larger batches but adds queue delay."
+      },
+      {
+        "id": "C",
+        "text": "Model weights become smaller automatically",
+        "explanation": "Batching does not compress weights."
+      },
+      {
+        "id": "D",
+        "text": "All requests become faster regardless of load",
+        "explanation": "Latency depends on workload and configuration."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Waiting can form larger batches but adds queue delay."
+  },
+  {
+    "id": "GENL-P02-003",
+    "domain": "Software Development",
+    "topic": "Hugging Face Transformers",
+    "question": "A developer wants to load a pretrained Transformer, tokenize a dataset, and fine-tune the model using a Python library. Which library is designed for these tasks?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pandas",
+        "explanation": "Pandas provides tabular data manipulation."
+      },
+      {
+        "id": "B",
+        "text": "Hugging Face Transformers",
+        "explanation": "Provides pretrained models, tokenizers and training utilities."
+      },
+      {
+        "id": "C",
+        "text": "cuGraph",
+        "explanation": "cuGraph provides graph analytics."
+      },
+      {
+        "id": "D",
+        "text": "TensorRT",
+        "explanation": "TensorRT is an inference optimization SDK."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Provides pretrained models, tokenizers and training utilities."
+  },
+  {
+    "id": "GENL-P02-004",
+    "domain": "Software Development",
+    "topic": "Triton dynamic batching",
+    "question": "A stateless inference service receives independent requests at irregular intervals. Which Triton capability combines compatible requests to improve GPU utilization?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Gradient accumulation",
+        "explanation": "Accumulates gradients during training."
+      },
+      {
+        "id": "B",
+        "text": "Weight pruning",
+        "explanation": "Removes model parameters or structures."
+      },
+      {
+        "id": "C",
+        "text": "Prompt tuning",
+        "explanation": "Learns prompt representations."
+      },
+      {
+        "id": "D",
+        "text": "Dynamic batching",
+        "explanation": "Forms batches from queued compatible inference requests."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Forms batches from queued compatible inference requests."
+  },
+  {
+    "id": "GENL-P02-005",
+    "domain": "Experimentation",
+    "topic": "RAG evaluation",
+    "question": "Which two measurements assess RAG quality rather than serving speed? (Select two.)",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "Context recall",
+        "explanation": "Measures coverage of required relevant evidence."
+      },
+      {
+        "id": "B",
+        "text": "Response relevancy",
+        "explanation": "Measures alignment with the query."
+      },
+      {
+        "id": "C",
+        "text": "Generator latency",
+        "explanation": "Measures execution time."
+      },
+      {
+        "id": "D",
+        "text": "GPU utilization",
+        "explanation": "Measures resource use."
+      },
+      {
+        "id": "E",
+        "text": "Request throughput",
+        "explanation": "Measures requests processed per unit time."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Measures coverage of required relevant evidence. Measures alignment with the query."
+  },
+  {
+    "id": "GENL-P02-006",
+    "domain": "Software Development",
+    "topic": "Pinned host memory",
+    "question": "A profiler shows substantial time spent transferring pageable host buffers to a discrete GPU. Which technique can improve suitable asynchronous host-to-device transfers?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase the tokenizer vocabulary",
+        "explanation": "Does not address transfer mechanics."
+      },
+      {
+        "id": "B",
+        "text": "Add more model layers",
+        "explanation": "Increases computation rather than improving transfers."
+      },
+      {
+        "id": "C",
+        "text": "Use pinned host memory",
+        "explanation": "Page-locked buffers can support efficient DMA and asynchronous copies."
+      },
+      {
+        "id": "D",
+        "text": "Increase sampling temperature",
+        "explanation": "Affects generated token selection."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Page-locked buffers can support efficient DMA and asynchronous copies."
+  },
+  {
+    "id": "GENL-P02-007",
+    "domain": "Software Development",
+    "topic": "CPU–GPU transfer bottleneck",
+    "question": "Two GPUs have different compute performance but use the same effective host-device link bandwidth. A workload is limited by host-to-device copies. Which two changes directly target this bottleneck? (Select two.)",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase the training epoch count",
+        "explanation": "Adds training passes."
+      },
+      {
+        "id": "B",
+        "text": "Upgrade compute cores alone while keeping the same link",
+        "explanation": "Compute capacity alone does not increase transfer bandwidth."
+      },
+      {
+        "id": "C",
+        "text": "Increase the number of generated tokens",
+        "explanation": "Adds generation work."
+      },
+      {
+        "id": "D",
+        "text": "Keep reusable intermediate tensors resident on the GPU",
+        "explanation": "Avoids redundant transfers."
+      },
+      {
+        "id": "E",
+        "text": "Use a faster supported host-device interconnect",
+        "explanation": "Can increase available transfer bandwidth."
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "Avoids redundant transfers. Can increase available transfer bandwidth."
+  },
+  {
+    "id": "GENL-P02-008",
+    "domain": "Trustworthy AI",
+    "topic": "Confidential computing",
+    "question": "A company encrypts stored files and network traffic but also wants to protect sensitive inputs while an AI workload processes them. Which technology addresses this additional requirement?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Model pruning",
+        "explanation": "Reduces model size or computation."
+      },
+      {
+        "id": "B",
+        "text": "Dynamic batching",
+        "explanation": "Groups inference requests."
+      },
+      {
+        "id": "C",
+        "text": "Data augmentation",
+        "explanation": "Creates training data variations."
+      },
+      {
+        "id": "D",
+        "text": "Confidential computing using a trusted execution environment",
+        "explanation": "Protects data in use within an isolated execution environment under its threat model."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Protects data in use within an isolated execution environment under its threat model."
+  },
+  {
+    "id": "GENL-P02-009",
+    "domain": "Trustworthy AI",
+    "topic": "RAG citations",
+    "question": "A compliance assistant must provide answers that auditors can verify against source documents. Which design best supports this requirement?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return answers with citations linked to retrieved passages",
+        "explanation": "Traceable sources allow auditors to inspect supporting evidence."
+      },
+      {
+        "id": "B",
+        "text": "Remove document identifiers before generation",
+        "explanation": "This makes source tracing harder."
+      },
+      {
+        "id": "C",
+        "text": "Increase maximum output length",
+        "explanation": "Longer output is not evidence of correctness."
+      },
+      {
+        "id": "D",
+        "text": "Use a higher temperature to produce detailed explanations",
+        "explanation": "Randomness does not establish provenance."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Traceable sources allow auditors to inspect supporting evidence."
+  },
+  {
+    "id": "GENL-P02-010",
+    "domain": "Experimentation",
+    "topic": "Response relevancy and faithfulness",
+    "question": "A RAG assistant answers the question directly but invents a policy exception not supported by any retrieved passage. Which metric most directly detects the unsupported claim?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Faithfulness to retrieved context",
+        "explanation": "Faithfulness evaluates whether claims are supported by the context."
+      },
+      {
+        "id": "B",
+        "text": "Response relevancy",
+        "explanation": "An answer can be relevant while unsupported."
+      },
+      {
+        "id": "C",
+        "text": "Retriever latency",
+        "explanation": "Latency measures time."
+      },
+      {
+        "id": "D",
+        "text": "Tokens per second",
+        "explanation": "This measures generation throughput."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Faithfulness evaluates whether claims are supported by the context."
+  },
+  {
+    "id": "GENL-P02-011",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Prompt learning",
+    "question": "Which two approaches can adapt model behavior while keeping the original pretrained weights frozen? (Select two.)",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "Full fine-tuning",
+        "explanation": "Updates the original model weights."
+      },
+      {
+        "id": "B",
+        "text": "LoRA with a frozen base model",
+        "explanation": "Trains low-rank adapter parameters rather than original weights."
+      },
+      {
+        "id": "C",
+        "text": "Replacing the pretrained model with random weights",
+        "explanation": "Discards learned knowledge."
+      },
+      {
+        "id": "D",
+        "text": "Soft prompt tuning",
+        "explanation": "Learns prompt embeddings while freezing base weights."
+      },
+      {
+        "id": "E",
+        "text": "Training from scratch",
+        "explanation": "Learns model weights from initialization."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Trains low-rank adapter parameters rather than original weights. Learns prompt embeddings while freezing base weights."
+  },
+  {
+    "id": "GENL-P02-012",
+    "domain": "Software Development",
+    "topic": "Chunking",
+    "question": "A retrieval system indexes entire 80-page manuals as single documents. Search results contain too much unrelated text. What change should be tried first?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Quantize the generator",
+        "explanation": "Quantization changes numerical precision, not chunk boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Split manuals into coherent, searchable passages",
+        "explanation": "Smaller meaningful chunks improve retrieval granularity."
+      },
+      {
+        "id": "C",
+        "text": "Remove all metadata and headings",
+        "explanation": "This can discard useful retrieval signals."
+      },
+      {
+        "id": "D",
+        "text": "Increase the generation temperature",
+        "explanation": "This affects sampling rather than retrieval granularity."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Smaller meaningful chunks improve retrieval granularity."
+  },
+  {
+    "id": "GENL-P02-013",
+    "domain": "Data Analysis and Visualization",
+    "topic": "RAPIDS pipeline",
+    "question": "Which two design choices can improve a large RAPIDS data science pipeline? (Select two.)",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use supported multi-GPU processing when appropriate",
+        "explanation": "Can distribute suitable workloads across GPUs."
+      },
+      {
+        "id": "B",
+        "text": "Keep compatible intermediate data on the GPU",
+        "explanation": "Avoids unnecessary host-device transfers."
+      },
+      {
+        "id": "C",
+        "text": "Increase CPU frequency as the sole optimization",
+        "explanation": "Does not exploit GPU processing."
+      },
+      {
+        "id": "D",
+        "text": "Copy every intermediate result to the CPU",
+        "explanation": "Adds transfer overhead."
+      },
+      {
+        "id": "E",
+        "text": "Disable GPU parallelism",
+        "explanation": "Removes a key acceleration mechanism."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Can distribute suitable workloads across GPUs. Avoids unnecessary host-device transfers."
+  },
+  {
+    "id": "GENL-P02-014",
+    "domain": "Software Development",
+    "topic": "RAG retrieval",
+    "question": "An internal assistant answers questions about policies updated every week. Which approach makes new policy content available without retraining the LLM?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase the temperature",
+        "explanation": "Sampling randomness does not update knowledge."
+      },
+      {
+        "id": "B",
+        "text": "Increase the number of attention heads",
+        "explanation": "Architecture changes do not expose new documents."
+      },
+      {
+        "id": "C",
+        "text": "Refresh the retrieval index and supply relevant passages at query time",
+        "explanation": "RAG makes updated external evidence available during generation."
+      },
+      {
+        "id": "D",
+        "text": "Freeze the document index and fine-tune once",
+        "explanation": "A frozen index cannot reflect subsequent changes."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "RAG makes updated external evidence available during generation."
+  },
+  {
+    "id": "GENL-P02-015",
+    "domain": "Software Development",
+    "topic": "NVIDIA NeMo",
+    "question": "A team needs to customize a pretrained language model using parameter-efficient fine-tuning. Which NVIDIA framework is most directly intended for this development task?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "NVIDIA TensorRT",
+        "explanation": "TensorRT focuses on inference optimization."
+      },
+      {
+        "id": "B",
+        "text": "NVIDIA NeMo",
+        "explanation": "NeMo supports model development and customization."
+      },
+      {
+        "id": "C",
+        "text": "NVIDIA cuDF",
+        "explanation": "cuDF handles DataFrame operations."
+      },
+      {
+        "id": "D",
+        "text": "NVIDIA Triton Inference Server",
+        "explanation": "Triton serves trained models."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "NeMo supports model development and customization."
+  },
+  {
+    "id": "GENL-P02-016",
+    "domain": "Data Analysis and Visualization",
+    "topic": "XGBoost",
+    "question": "A team wants to train gradient-boosted decision trees using supported GPU acceleration. Which tool is most appropriate?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "cuGraph",
+        "explanation": "Focuses on graph analytics."
+      },
+      {
+        "id": "B",
+        "text": "TensorRT",
+        "explanation": "Optimizes neural network inference."
+      },
+      {
+        "id": "C",
+        "text": "A text tokenizer",
+        "explanation": "Splits text into tokens."
+      },
+      {
+        "id": "D",
+        "text": "XGBoost",
+        "explanation": "Supports gradient-boosted trees with GPU acceleration."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Supports gradient-boosted trees with GPU acceleration."
+  },
+  {
+    "id": "GENL-P02-017",
+    "domain": "Software Development",
+    "topic": "Container reproducibility",
+    "question": "A training workflow works on one GPU server but fails on another because Python dependencies differ. Which action best improves environment consistency?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove GPU drivers from both hosts",
+        "explanation": "GPU workloads still need compatible drivers."
+      },
+      {
+        "id": "B",
+        "text": "Increase batch size on the second server",
+        "explanation": "Does not resolve dependency mismatches."
+      },
+      {
+        "id": "C",
+        "text": "Pin the container image version or digest and verify host compatibility",
+        "explanation": "A pinned image fixes packaged dependencies; host compatibility remains necessary."
+      },
+      {
+        "id": "D",
+        "text": "Use the same floating latest tag without recording versions",
+        "explanation": "The tag can change over time."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A pinned image fixes packaged dependencies; host compatibility remains necessary."
+  },
+  {
+    "id": "GENL-P02-018",
+    "domain": "Software Development",
+    "topic": "Triton versus TensorRT",
+    "question": "Which two statements correctly distinguish Triton Inference Server from TensorRT? (Select two.)",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "Triton is primarily a gradient-based training framework",
+        "explanation": "Triton is a serving system."
+      },
+      {
+        "id": "B",
+        "text": "TensorRT is a catalog of pretrained models",
+        "explanation": "NGC Catalog distributes model artifacts."
+      },
+      {
+        "id": "C",
+        "text": "Triton can expose models through inference APIs",
+        "explanation": "Triton supports production serving interfaces."
+      },
+      {
+        "id": "D",
+        "text": "Triton automatically quantizes every deployed model",
+        "explanation": "Serving does not imply automatic quantization."
+      },
+      {
+        "id": "E",
+        "text": "TensorRT optimizes supported models for efficient inference",
+        "explanation": "This is its primary purpose."
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "Triton supports production serving interfaces. This is its primary purpose."
+  },
+  {
+    "id": "GENL-P02-019",
+    "domain": "Trustworthy AI",
+    "topic": "NeMo Guardrails",
+    "question": "An enterprise chatbot should refuse requests outside an approved topic and apply predefined response policies. Which NVIDIA tool is designed for this purpose?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "NeMo Guardrails",
+        "explanation": "Supports programmable controls for LLM application behavior."
+      },
+      {
+        "id": "B",
+        "text": "NGC Catalog",
+        "explanation": "Distributes software artifacts."
+      },
+      {
+        "id": "C",
+        "text": "TensorRT",
+        "explanation": "Optimizes inference rather than conversation policy."
+      },
+      {
+        "id": "D",
+        "text": "cuDF",
+        "explanation": "Provides DataFrame processing."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Supports programmable controls for LLM application behavior."
+  },
+  {
+    "id": "GENL-P02-020",
+    "domain": "Software Development",
+    "topic": "Training versus inference",
+    "question": "A model has been fine-tuned using Hugging Face Transformers with PyTorch on NVIDIA GPUs. Which tool is most directly associated with optimizing a compatible model for inference rather than training?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "PyTorch autograd",
+        "explanation": "Computes gradients for training."
+      },
+      {
+        "id": "B",
+        "text": "An Adam optimizer",
+        "explanation": "Updates trainable parameters."
+      },
+      {
+        "id": "C",
+        "text": "A training data collator",
+        "explanation": "Prepares training batches."
+      },
+      {
+        "id": "D",
+        "text": "TensorRT",
+        "explanation": "Optimizes supported models for inference."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Optimizes supported models for inference."
+  },
+  {
+    "id": "GENL-P02-021",
+    "domain": "Software Development",
+    "topic": "NGC Catalog",
+    "question": "A developer needs a prebuilt GPU-optimized AI container instead of manually assembling libraries. Which NVIDIA resource is most relevant?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A model tokenizer",
+        "explanation": "Converts text into tokens."
+      },
+      {
+        "id": "B",
+        "text": "NGC Catalog",
+        "explanation": "Distributes GPU-optimized containers and other AI artifacts."
+      },
+      {
+        "id": "C",
+        "text": "cuML",
+        "explanation": "Implements classical ML algorithms."
+      },
+      {
+        "id": "D",
+        "text": "NeMo Guardrails",
+        "explanation": "Provides application guardrails."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Distributes GPU-optimized containers and other AI artifacts."
+  },
+  {
+    "id": "GENL-P02-022",
+    "domain": "Software Development",
+    "topic": "Memory pooling",
+    "question": "A GPU preprocessing pipeline repeatedly allocates and frees temporary device buffers. Which technique most directly reduces allocation overhead?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a larger language model",
+        "explanation": "Increases resource demand."
+      },
+      {
+        "id": "B",
+        "text": "Convert all arrays into Python strings",
+        "explanation": "Adds conversion overhead."
+      },
+      {
+        "id": "C",
+        "text": "Reuse allocations through a device memory pool",
+        "explanation": "Reuses allocated memory and reduces allocation overhead."
+      },
+      {
+        "id": "D",
+        "text": "Increase the CPU clock rate",
+        "explanation": "Does not directly eliminate device allocations."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Reuses allocated memory and reduces allocation overhead."
+  },
+  {
+    "id": "GENL-P02-023",
+    "domain": "Data Analysis and Visualization",
+    "topic": "cuML",
+    "question": "After preprocessing a dataset on a GPU, a data scientist wants to run GPU-accelerated K-means clustering. Which library is most appropriate?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "NeMo Guardrails",
+        "explanation": "Controls application behavior."
+      },
+      {
+        "id": "B",
+        "text": "NGC Catalog",
+        "explanation": "Distributes software artifacts."
+      },
+      {
+        "id": "C",
+        "text": "cuDF",
+        "explanation": "Prepares tabular data but is not the clustering library."
+      },
+      {
+        "id": "D",
+        "text": "cuML",
+        "explanation": "Provides GPU-accelerated classical ML including clustering."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Provides GPU-accelerated classical ML including clustering."
+  },
+  {
+    "id": "GENL-P02-024",
+    "domain": "Experimentation",
+    "topic": "Context precision",
+    "question": "A retriever returns ten passages, of which only two are relevant. Which metric directly measures the fraction of relevant retrieved passages?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Perplexity",
+        "explanation": "Perplexity evaluates token prediction likelihood."
+      },
+      {
+        "id": "B",
+        "text": "Time to first token",
+        "explanation": "TTFT measures response timing."
+      },
+      {
+        "id": "C",
+        "text": "Recall@10",
+        "explanation": "Recall measures coverage of relevant items, not their fraction among retrieved items."
+      },
+      {
+        "id": "D",
+        "text": "Precision@10",
+        "explanation": "Precision is relevant retrieved items divided by retrieved items."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Precision is relevant retrieved items divided by retrieved items."
+  },
+  {
+    "id": "GENL-P02-025",
+    "domain": "Experimentation",
+    "topic": "Inference benchmarking",
+    "question": "A team enables dynamic batching and observes higher requests per second but worse p95 latency. What is the best next step?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tune batch size and queue delay against the latency target",
+        "explanation": "Benchmarking the trade-off helps meet the service objective."
+      },
+      {
+        "id": "B",
+        "text": "Declare the change successful based only on throughput",
+        "explanation": "This ignores latency requirements."
+      },
+      {
+        "id": "C",
+        "text": "Increase the queue delay without measuring again",
+        "explanation": "Further delay may violate the target."
+      },
+      {
+        "id": "D",
+        "text": "Retrain the model to reduce classification loss",
+        "explanation": "Training loss does not directly address queue delay."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Benchmarking the trade-off helps meet the service objective."
+  }
+]
