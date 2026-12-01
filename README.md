@@ -7,17 +7,35 @@ Phù hợp với lập trình viên và người học AI muốn hiểu khái ni
 ## Bắt đầu học
 
 1. Đọc các module bên dưới theo thứ tự để xây dựng nền tảng; nếu đã có kiến thức, chọn chủ đề cần ôn.
-2. Làm câu hỏi trong [Cẩm nang ôn thi](./NCA_GENL_Exam_Guide_and_Tips.md), ghi lại lỗi sai và đọc lại phần chưa hiểu.
+2. Làm câu hỏi trong [Cẩm nang ôn thi](./docs/exams/NCA_GENL_Exam_Guide_and_Tips.md), ghi lại lỗi sai và đọc lại phần chưa hiểu.
 3. Mở [index.html](./index.html) bằng trình duyệt để học và thi thử tương tác. Cần Internet để tải thư viện và font hiển thị.
 
-Khi sao chép hoặc chia sẻ trang học, giữ `index.html` cùng thư mục `assets/` để tải được giao diện và dữ liệu.
+Khi sao chép hoặc chia sẻ trang học, giữ `index.html` cùng thư mục `assets/` và `docs/` để tải được giao diện, dữ liệu và các file đề luyện tập.
+
+## Cấu trúc thư mục
+
+```text
+NCA-GENL/
+├── README.md                 # Tổng quan và danh mục tài liệu
+├── AGENTS.md                 # Hướng dẫn bảo trì repository
+├── index.html                # Mở trang học trực tiếp
+├── docs/
+│   ├── modules/              # 11 module kiến thức
+│   ├── exams/                # Cẩm nang ôn thi, đề 01–03 (Markdown và JSON)
+│   └── reviews/              # Lịch sử rà soát tài liệu
+├── assets/
+│   ├── css/                  # Giao diện trang học
+│   └── js/                   # Logic, dữ liệu nhúng và bản dịch lời giải
+└── scripts/                  # Script đồng bộ dữ liệu
+```
 
 ### Bảo trì trang học
 
 - `index.html`: khung HTML và liên kết thư viện.
 - `assets/css/styles.css`: giao diện, theme và responsive.
 - `assets/js/docs-data.js`: nội dung Markdown và metadata tài liệu trong `DOCS_DATA`.
-- `assets/js/quiz-data.js`: flashcard và ngân hàng 50 câu hỏi song ngữ.
+- `assets/js/quiz-data.js`: flashcard, ngân hàng 50 câu hỏi song ngữ và dữ liệu các bộ Practice Exam.
+- `assets/js/practice-translations.js`: bản dịch câu hỏi luyện nhanh và giải thích tiếng Việt cho các bộ Practice Exam.
 - `assets/js/app.js`: render tài liệu, sơ đồ tư duy, điều hướng, tìm kiếm, tiến độ và thi thử.
 
 Sau khi sửa Markdown, chạy script từ thư mục repository để đồng bộ nội dung vào trang học; script giữ nguyên metadata và thứ tự tài liệu:
@@ -38,22 +56,28 @@ Trang vẫn mở trực tiếp bằng trình duyệt, không cần build hoặc 
 
 | Module | Nội dung chính |
 | :--- | :--- |
-| [01 · Hạ tầng AI](./Module_01_AI_Infrastructure.md) | CPU, GPU, bộ nhớ và hệ thống tính toán AI |
-| [02 · Nền tảng AI/ML](./Module_02_AIML_Fundamentals.md) | Các cách học máy, thuật toán và khái niệm cơ bản |
-| [03 · Generative AI và LLM](./Module_03_Generative_AI_and_LLM.md) | Mô hình tạo sinh và quá trình phát triển LLM |
-| [04 · Kiến trúc Transformer](./Module_04_Transformer_Architecture.md) | Token, attention và cách mô hình sinh văn bản |
-| [05 · Chọn và đánh giá mô hình](./Module_05_Model_Selection.md) | Chọn mô hình phù hợp, đọc benchmark và chỉ số đánh giá |
-| [06 · Tùy biến mô hình](./Module_06_Model_Customization.md) | Viết prompt, RAG, fine-tuning và tích hợp Python |
-| [07 · Huấn luyện và triển khai](./Module_07_Model_Training_and_Lifecycle.md) | Xử lý dữ liệu, huấn luyện, tối ưu và giám sát mô hình |
-| [08 · Hệ sinh thái NVIDIA](./Module_08_NVIDIA_Ecosystem.md) | Phần cứng và công cụ NVIDIA cho phát triển AI |
-| [09 · AI có trách nhiệm](./Module_09_Ethical_AI.md) | Sai lệch, bảo mật, quyền riêng tư và độ tin cậy |
-| [10 · Kiến thức bổ trợ](./Module_10_Additional_Topics.md) | Cơ chế học sâu, mô hình ảnh và công cụ liên quan |
-| [11 · Thực nghiệm và trực quan hóa](./Module_11_Experiment_Design_and_Data_Visualization.md) | Thiết kế thí nghiệm, đọc biểu đồ và tránh rò rỉ dữ liệu |
+| [01 · Hạ tầng AI](./docs/modules/Module_01_AI_Infrastructure.md) | CPU, GPU, bộ nhớ và hệ thống tính toán AI |
+| [02 · Nền tảng AI/ML](./docs/modules/Module_02_AIML_Fundamentals.md) | Các cách học máy, thuật toán và khái niệm cơ bản |
+| [03 · Generative AI và LLM](./docs/modules/Module_03_Generative_AI_and_LLM.md) | Mô hình tạo sinh và quá trình phát triển LLM |
+| [04 · Kiến trúc Transformer](./docs/modules/Module_04_Transformer_Architecture.md) | Token, attention và cách mô hình sinh văn bản |
+| [05 · Chọn và đánh giá mô hình](./docs/modules/Module_05_Model_Selection.md) | Chọn mô hình phù hợp, đọc benchmark và chỉ số đánh giá |
+| [06 · Tùy biến mô hình](./docs/modules/Module_06_Model_Customization.md) | Viết prompt, RAG, fine-tuning và tích hợp Python |
+| [07 · Huấn luyện và triển khai](./docs/modules/Module_07_Model_Training_and_Lifecycle.md) | Xử lý dữ liệu, huấn luyện, tối ưu và giám sát mô hình |
+| [08 · Hệ sinh thái NVIDIA](./docs/modules/Module_08_NVIDIA_Ecosystem.md) | Phần cứng và công cụ NVIDIA cho phát triển AI |
+| [09 · AI có trách nhiệm](./docs/modules/Module_09_Ethical_AI.md) | Sai lệch, bảo mật, quyền riêng tư và độ tin cậy |
+| [10 · Kiến thức bổ trợ](./docs/modules/Module_10_Additional_Topics.md) | Cơ chế học sâu, mô hình ảnh và công cụ liên quan |
+| [11 · Thực nghiệm và trực quan hóa](./docs/modules/Module_11_Experiment_Design_and_Data_Visualization.md) | Thiết kế thí nghiệm, đọc biểu đồ và tránh rò rỉ dữ liệu |
 
-**Luyện thi:** [Cẩm nang ôn thi và mẹo làm bài](./NCA_GENL_Exam_Guide_and_Tips.md) gồm bảng tra cứu nhanh, 30 câu luyện tập và đề thi thử 50 câu.
+**Luyện thi:** [Cẩm nang ôn thi và mẹo làm bài](./docs/exams/NCA_GENL_Exam_Guide_and_Tips.md) gồm bảng tra cứu nhanh, 30 câu luyện tập và đề thi thử 50 câu.
+
+| Đề luyện tập | Thời gian thi thử trên trang | File dữ liệu |
+| :--- | :--- | :--- |
+| [Practice Exam 01 · 50 câu](./docs/exams/nca-genl-practice-01.md) | 60 phút | [JSON](./docs/exams/nca-genl-practice-01.json) |
+| [Practice Exam 02 · 25 câu](./docs/exams/nca-genl-practice-02.md) | 30 phút | [JSON](./docs/exams/nca-genl-practice-02.json) |
+| [Practice Exam 03 · 25 câu song ngữ](./docs/exams/nca-genl-practice-03.md) | 30 phút | [JSON](./docs/exams/nca-genl-practice-03.json) |
 
 ## Thông tin và nguồn tham khảo
 
 - [Trang chứng chỉ chính thức của NVIDIA](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/): xem yêu cầu, nội dung và thông tin kỳ thi trước khi đăng ký.
 - Các module có nguồn tham khảo kỹ thuật để đọc sâu hơn; tài liệu gồm cả nội dung ôn thi và kiến thức mở rộng.
-- [Lịch sử rà soát tài liệu](./NCA_GENL_REPOSITORY_REVIEW.md): các điểm đã kiểm tra và chỉnh sửa.
+- [Lịch sử rà soát tài liệu](./docs/reviews/NCA_GENL_REPOSITORY_REVIEW.md): các điểm đã kiểm tra và chỉnh sửa.

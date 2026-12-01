@@ -7,8 +7,9 @@
 Tài liệu tiếng Việt ôn **NVIDIA Certified Associate – Generative AI and LLMs**, dành cho Software Developer / AI Engineer.
 
 - `README.md`: tổng quan, danh mục module và nguồn tham khảo.
-- `Module_01_*.md`–`Module_11_*.md`: nội dung học; `NCA_GENL_Exam_Guide_and_Tips.md`: hướng dẫn thi và bài tập.
-- `NCA_GENL_REPOSITORY_REVIEW.md`: lịch sử rà soát; kiểm tra hiện trạng trước khi áp dụng đề xuất cũ.
+- `docs/modules/Module_01_*.md`–`docs/modules/Module_11_*.md`: nội dung học.
+- `docs/exams/`: cẩm nang `NCA_GENL_Exam_Guide_and_Tips.md` và các bộ `nca-genl-practice-*.md` / `.json`.
+- `docs/reviews/NCA_GENL_REPOSITORY_REVIEW.md`: lịch sử rà soát; kiểm tra hiện trạng trước khi áp dụng đề xuất cũ.
 - `index.html`: khung trang tĩnh; CSS ở `assets/css/styles.css`, dữ liệu tài liệu trong `DOCS_DATA` ở `assets/js/docs-data.js`, flashcard/câu hỏi ở `assets/js/quiz-data.js`, logic ở `assets/js/app.js`. Không cần build hoặc máy chủ web.
 
 ## Cách làm việc

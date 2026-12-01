@@ -1,4 +1,4 @@
-// English translations of Section 3 in NCA_GENL_Exam_Guide_and_Tips.md.
+// English translations of Section 3 in docs/exams/NCA_GENL_Exam_Guide_and_Tips.md.
 // Answer keys and Vietnamese explanations are read from the Markdown via DOCS_DATA.
 const QUICK_PRACTICE_EN = {
     1: {
@@ -123,7 +123,7 @@ const QUICK_PRACTICE_EN = {
     }
 };
 
-// Vietnamese explanations for nca-genl-practice-01.json, keyed by stable source ID.
+// Vietnamese explanations for docs/exams/nca-genl-practice-01.json, keyed by stable source ID.
 // These translations are used only in instant practice; the timed exam stays English.
 const PRACTICE_01_EXPLANATIONS_VI = {
     'GENL-P01-001': 'Đây là học có giám sát vì mỗi tin nhắn có nhãn ý định do con người gán. Học tăng cường dùng phần thưởng; học không giám sát tìm cấu trúc không cần nhãn; học tự giám sát tạo mục tiêu từ chính dữ liệu.',
@@ -178,7 +178,7 @@ const PRACTICE_01_EXPLANATIONS_VI = {
     'GENL-P01-050': 'Guardrails áp dụng chính sách đầu vào/đầu ra như một lớp trong hệ thống an toàn rộng hơn. Chúng giảm rủi ro nhưng không bảo đảm mọi phản hồi an toàn, không thay thế phân quyền backend và vẫn cần đánh giá, giám sát.'
 };
 
-// Vietnamese explanations for nca-genl-practice-02.json, keyed by stable source ID.
+// Vietnamese explanations for docs/exams/nca-genl-practice-02.json, keyed by stable source ID.
 const PRACTICE_02_EXPLANATIONS_VI = {
     'GENL-P02-001': 'cuDF tăng tốc các thao tác DataFrame như join và tổng hợp dữ liệu trên GPU. cuGraph xử lý đồ thị; cuML cung cấp thuật toán học máy; Triton phục vụ suy luận.',
     'GENL-P02-002': 'Cho phép chờ lâu hơn có thể gom được batch lớn hơn để tăng thông lượng, nhưng cũng tăng độ trễ hàng đợi. Batching không tự cải thiện độ chính xác hay nén trọng số; tác động độ trễ còn phụ thuộc tải và cấu hình.',
@@ -205,4 +205,33 @@ const PRACTICE_02_EXPLANATIONS_VI = {
     'GENL-P02-023': 'cuML cung cấp thuật toán ML cổ điển trên GPU, trong đó có K-means. cuDF chuẩn bị dữ liệu bảng nhưng không phải thư viện phân cụm; NeMo Guardrails kiểm soát hành vi, NGC Catalog phân phối phần mềm.',
     'GENL-P02-024': 'Precision@10 = số đoạn liên quan trong 10 đoạn truy xuất / 10 = 2 / 10 = 0,20. Recall@10 đo mức bao phủ so với toàn bộ đoạn liên quan, không phải tỷ lệ trong kết quả trả về; perplexity đo dự đoán token, TTFT đo thời gian phản hồi.',
     'GENL-P02-025': 'Cần benchmark và điều chỉnh batch size cùng queue delay theo mục tiêu độ trễ, cân bằng thông lượng với p95. Chỉ nhìn requests/second bỏ qua yêu cầu phản hồi; tăng thời gian chờ mà không đo lại có thể làm xấu hơn; giảm training loss không trực tiếp xử lý hàng đợi.'
+};
+
+// Vietnamese explanations for Practice Exam 03, keyed by stable source ID.
+const PRACTICE_03_EXPLANATIONS_VI = {
+    "GENL-P03-001":  "Red-teaming kiểm thử mô hình bằng đầu vào đối kháng để phát hiện điểm yếu an toàn và hỗ trợ khắc phục. Đây không phải kỹ thuật tối ưu hiệu năng hoặc tăng kích thước mô hình; kết quả cũng có thể dùng để xây dựng dữ liệu huấn luyện an toàn.",
+    "GENL-P03-002":  "Accountability đề cập trách nhiệm đối với quyết định và tác động của AI, bao gồm giám sát và khắc phục. Privacy tập trung bảo vệ thông tin cá nhân; trách nhiệm pháp lý có phạm vi hẹp hơn trong ngữ cảnh này.",
+    "GENL-P03-003":  "Khả năng giải thích giúp các bên liên quan hiểu và kiểm tra quyết định của AI. Độ chính xác, độ phức tạp và tính tự chủ không tự bảo đảm sự phù hợp về đạo đức; explainability cũng không đủ nếu đứng riêng lẻ.",
+    "GENL-P03-004":  "Privacy bảo vệ thông tin cá nhân, còn non-discrimination nhằm ngăn việc đối xử khác biệt bất công. Hội thoại, độ trễ và khả năng mở rộng là các đặc tính chức năng hoặc hiệu năng.",
+    "GENL-P03-005":  "Hallucination là đầu ra bịa đặt, sai sự thật hoặc không được bằng chứng hỗ trợ. Đầu ra không nhất thiết đúng ngữ pháp; hiện tượng này cũng có thể xảy ra trong hệ thống đa phương thức.",
+    "GENL-P03-006":  "Data lineage truy vết nguồn gốc và các biến đổi dữ liệu, là lựa chọn phù hợp nhất trong đề. Nó hỗ trợ kiểm toán nhưng không tự xác minh nội dung sinh ra; có thể cần thêm content provenance và xác minh nội dung.",
+    "GENL-P03-007":  "Container đóng gói phần mềm và thư viện phụ thuộc để môi trường nhất quán hơn. Chúng không trực tiếp tăng độ chính xác, tạo đặc trưng hay giảm lượng tính toán huấn luyện; driver và phần cứng máy chủ vẫn có thể khác nhau.",
+    "GENL-P03-008":  "Diffusion học đảo ngược quá trình thêm nhiễu để sinh mẫu. Mạng khử nhiễu có thể dùng Transformer (ví dụ DiT); đặc trưng định nghĩa là quá trình diffusion/denoising, không phải kiến trúc backbone.",
+    "GENL-P03-009":  "Backpropagation tính gradient của hàm loss bằng quy tắc dây chuyền; optimizer như SGD hoặc Adam thực hiện cập nhật trọng số. Đáp án dự kiến là backpropagation.",
+    "GENL-P03-010":  "Quy trình giản lược gồm thu thập, chuẩn bị dữ liệu, huấn luyện và đánh giá. Dự án thực tế có tính lặp và còn gồm xác định bài toán, chia tập dữ liệu, triển khai và giám sát.",
+    "GENL-P03-011":  "Sigmoid là hàm kích hoạt phi tuyến ánh xạ đầu vào thực hữu hạn vào khoảng giữa 0 và 1. MSE là hàm loss; K-means là thuật toán phân cụm.",
+    "GENL-P03-012":  "Stratified K-Fold duy trì gần đúng tỷ lệ lớp trong mỗi fold. Stratified hold-out cũng có thể hữu ích; cần chọn metric phù hợp và tôn trọng ràng buộc nhóm hoặc thời gian nếu có.",
+    "GENL-P03-013":  "ONNX cung cấp biểu diễn mô hình chuẩn hóa để tăng khả năng tương tác. Runtime tương thích được tối ưu có thể giảm độ trễ suy luận, nhưng chỉ export sang ONNX không bảo đảm tăng tốc hay nén mô hình.",
+    "GENL-P03-014":  "Nguồn chọn A và B: A/B testing so sánh các biến thể, kể cả cấu hình mô hình. Tuy nhiên, cũng có thể so sánh pipeline tiền xử lý và cấu hình phần cứng với thiết kế phù hợp; A/B testing không bảo đảm tìm được siêu tham số tối ưu toàn cục. Câu hỏi chưa chặt chẽ.",
+    "GENL-P03-015":  "ONNX là định dạng mở để trao đổi mô hình. Tốc độ và khả năng nén phụ thuộc kỹ thuật tối ưu và runtime thực thi, không chỉ định dạng.",
+    "GENL-P03-016":  "BLEU là metric dịch máy truyền thống sử dụng độ chính xác n-gram đã điều chỉnh và hệ số phạt bản dịch quá ngắn. Nó không phản ánh đầy đủ ngữ nghĩa hoặc độ trôi chảy; có thể kết hợp metric khác và đánh giá con người.",
+    "GENL-P03-017":  "N-gram biểu diễn chuỗi token liền kề, giúp phát hiện cụm từ phổ biến và mẫu cục bộ ngoài tần suất từ đơn. Chúng không biểu diễn đầy đủ quan hệ ngữ nghĩa dài hạn.",
+    "GENL-P03-018":  "Đánh giá dựa trên tham chiếu so sánh bản dịch sinh ra với bản dịch của con người bằng metric như BLEU. Đánh giá con người và các metric khác có thể bổ sung kết quả benchmark.",
+    "GENL-P03-019":  "Mô hình tự hồi quy ước lượng phân phối xác suất có điều kiện của token tiếp theo dựa trên token trước đó. Sampling là một cách chọn từ phân phối đó, không phải lấy mẫu trực tiếp từ các token lịch sử; cũng có thể dùng greedy decoding.",
+    "GENL-P03-020":  "t-SNE và UMAP là phương pháp giảm chiều thường dùng để trực quan hóa embedding nhiều chiều. Chúng không trực tiếp gán nhãn cụm; các cụm quan sát được cần được kiểm chứng.",
+    "GENL-P03-021":  "EDA phát hiện mất cân bằng lớp, dữ liệu thiếu, trùng lặp, nhiễu và mẫu phân phối. Kết quả hỗ trợ chuẩn bị dữ liệu và thiết kế thí nghiệm thay vì trực tiếp quyết định siêu tham số.",
+    "GENL-P03-022":  "TensorRT tối ưu và thực thi inference trên GPU NVIDIA được hỗ trợ; ONNX chuẩn hóa trao đổi mô hình. ONNX cũng thường nằm trong pipeline triển khai, dù bản thân nó không phải inference engine.",
+    "GENL-P03-023":  "Layer Fusion hợp nhất phép toán tương thích để giảm overhead. Multi-Stream Execution cho phép thực thi đồng thời khi tài nguyên GPU và lập lịch cho phép. Các lựa chọn còn lại thuộc dữ liệu, huấn luyện hoặc kiến trúc.",
+    "GENL-P03-024":  "Subword tokenization biểu diễn từ hiếm bằng các đơn vị tái sử dụng, giảm vấn đề OOV đồng thời cân bằng vocabulary và độ dài chuỗi. Tokenizer đã huấn luyện thường có vocabulary cố định; khả năng bao phủ hoàn toàn tùy thiết kế.",
+    "GENL-P03-025":  "Layer Normalization chuẩn hóa activation theo chiều đặc trưng của mỗi mẫu/token trong Transformer điển hình, giúp huấn luyện ổn định. Nó không mã hóa vị trí token hay bảo đảm loại bỏ mọi vấn đề gradient."
 };

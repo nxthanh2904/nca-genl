@@ -985,12 +985,16 @@
 
         const PRACTICE_EXAMS = {
             practice01: {
-                label: 'Practice Exam 01', icon: '📗', file: 'nca-genl-practice-01',
+                label: 'Practice Exam 01', icon: '📗', file: 'docs/exams/nca-genl-practice-01',
                 data: PRACTICE_01_DATA, explanationsVi: PRACTICE_01_EXPLANATIONS_VI, durationSeconds: 3600
             },
             practice02: {
-                label: 'Practice Exam 02', icon: '📙', file: 'nca-genl-practice-02',
+                label: 'Practice Exam 02', icon: '📙', file: 'docs/exams/nca-genl-practice-02',
                 data: PRACTICE_02_DATA, explanationsVi: PRACTICE_02_EXPLANATIONS_VI, durationSeconds: 1800
+            },
+            practice03: {
+                label: 'Practice Exam 03', icon: '📕', file: 'docs/exams/nca-genl-practice-03',
+                data: PRACTICE_03_DATA, explanationsVi: PRACTICE_03_EXPLANATIONS_VI, durationSeconds: 1800, language: 'EN/VI'
             }
         };
 
@@ -1023,6 +1027,8 @@
                     parseMockQuestions(examMode).map((q, idx) => ({
                         ...q,
                         source: exam.label,
+                        prompt: exam.data[idx].question,
+                        options: exam.data[idx].options.map(opt => ({ letter: opt.id, text: opt.text })),
                         explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${exam.explanationsVi[exam.data[idx].id]}`
                     }))
                 );
@@ -1037,11 +1043,11 @@
                     num: idx + 1,
                     title: `Question ${idx + 1} (${item.topic} · ${item.difficulty})`,
                     domain: item.domain,
-                    prompt: item.question,
-                    options: item.options.map(opt => ({ letter: opt.id, text: opt.text })),
+                    prompt: item.question + (item.questionVi ? `<br/><br/>${item.questionVi}` : ''),
+                    options: item.options.map(opt => ({ letter: opt.id, text: opt.text + (opt.textVi ? ` — ${opt.textVi}` : '') })),
                     answer: [...item.correctAnswers].sort().join(','),
                     multiple: item.type === 'multiple',
-                    explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}<br/>${item.options.map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
+                    explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}${item.explanationVi ? `<br/><br/>${item.explanationVi}` : ''}<br/>${item.options.filter(opt => opt.explanation).map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
                 }));
             }
             if ((mode === 'exam50_en' || mode === 'exam50_vi' || mode === 'set50') && EXAM_50_BILINGUAL.length > 0) {
@@ -1178,10 +1184,16 @@
         });
 
         // Markdown Preprocessing with CustomDiagramEngine
-        function renderMarkdownToHtml(mdText) {
-            let processed = mdText.replace(/(?:file:\/\/\/[^)]*?\/|\.\.?\/)([A-Za-z0-9_]+\.md)(#[A-Za-z0-9_-]+)?/g, (match, filename) => {
-                const found = DOCS_DATA.find(d => d.file.toLowerCase() === filename.toLowerCase());
-                return found ? `#jump-${found.id}` : match;
+        function renderMarkdownToHtml(mdText, sourceFile = 'README.md') {
+            // Resolve links relative to the Markdown source, including nested docs folders.
+            let processed = mdText.replace(/(\]\()([^\s)]+)(\))/g, (match, opening, target, closing) => {
+                if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target) && !/^file:/i.test(target)) return match;
+                const resolved = new URL(target, new URL(sourceFile, document.baseURI));
+                const found = DOCS_DATA.find(d =>
+                    new URL(d.file, document.baseURI).href === resolved.href.split('#')[0]
+                    || (/^file:/i.test(target) && d.file.split('/').pop().toLowerCase() === resolved.pathname.split('/').pop().toLowerCase())
+                );
+                return `${opening}${found ? `#jump-${found.id}` : resolved.href}${closing}`;
             });
 
             // Protect math blocks
@@ -1406,7 +1418,7 @@
                 ${renderMindmapCardHtml(doc.id)}
 
                 <article class="markdown-body" id="markdownArticle">
-                    ${renderMarkdownToHtml(doc.content)}
+                    ${renderMarkdownToHtml(doc.content, doc.file)}
                 </article>
 
                 <div class="doc-footer-nav">
@@ -1892,7 +1904,7 @@
             const answeredCount = Object.keys(quizState.answered).length;
             const modeTitles = {
                 ...Object.fromEntries(Object.entries(PRACTICE_EXAMS).map(([mode, exam]) => [
-                    mode, `${exam.icon} ${exam.label} (${exam.data.length} Questions • ${exam.durationSeconds / 60} Minutes • English)`
+                    mode, `${exam.icon} ${exam.label} (${exam.data.length} Questions • ${exam.durationSeconds / 60} Minutes • ${exam.language || 'English'})`
                 ])),
                 exam50_en: '🇬🇧 Official English Timed Mock Exam (50 Questions • 60 Minutes • Submit to Reveal Score)',
                 exam50_vi: '🇻🇳 Thi Thử Định Giờ Tiếng Việt (50 Câu • 60 Phút • Chỉ Hiện Đáp Án Khi Nộp Bài)',
@@ -2002,7 +2014,7 @@
                         </p>
                         <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
                             ${Object.entries(PRACTICE_EXAMS).map(([mode, exam]) => `
-                                <button class="complete-btn ${quizState.mode === mode ? 'completed' : ''}" onclick="switchQuizMode('${mode}')">${exam.icon} ${exam.label} (${exam.data.length}Q • ${exam.durationSeconds / 60}m • EN)</button>
+                                <button class="complete-btn ${quizState.mode === mode ? 'completed' : ''}" onclick="switchQuizMode('${mode}')">${exam.icon} ${exam.label} (${exam.data.length}Q • ${exam.durationSeconds / 60}m • ${exam.language || 'EN'})</button>
                             `).join('')}
                             <button class="complete-btn ${quizState.mode === 'exam50_en' ? 'completed' : ''}" onclick="switchQuizMode('exam50_en')">🇬🇧 English Timed Exam (50Q • 60m)</button>
                             <button class="complete-btn ${quizState.mode === 'exam50_vi' ? 'completed' : ''}" onclick="switchQuizMode('exam50_vi')">🇻🇳 Thi Thử 60 Phút TV (Nộp bài mới hiện điểm)</button>

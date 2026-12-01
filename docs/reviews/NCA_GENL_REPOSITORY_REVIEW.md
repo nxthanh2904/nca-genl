@@ -187,9 +187,9 @@ The snippets below are short identifying phrases from the current repository, no
 - **Replace with:** relative GitHub Markdown paths, e.g.:
 
 ```markdown
-[Module 01: AI Infrastructure](./Module_01_AI_Infrastructure.md)
-[Module 02: AI/ML Fundamentals](./Module_02_AIML_Fundamentals.md)
-[NCA-GENL Exam Guide](./NCA_GENL_Exam_Guide_and_Tips.md)
+[Module 01: AI Infrastructure](../modules/Module_01_AI_Infrastructure.md)
+[Module 02: AI/ML Fundamentals](../modules/Module_02_AIML_Fundamentals.md)
+[NCA-GENL Exam Guide](../exams/NCA_GENL_Exam_Guide_and_Tips.md)
 ```
 
 - **Action:** replace **all** local absolute paths in links and diagrams.
