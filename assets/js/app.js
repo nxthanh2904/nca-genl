@@ -994,7 +994,7 @@
             },
             practice03: {
                 label: 'Practice Exam 03', icon: '📕', file: 'docs/exams/nca-genl-practice-03',
-                data: PRACTICE_03_DATA, explanationsVi: PRACTICE_03_EXPLANATIONS_VI, durationSeconds: 1800, language: 'EN/VI'
+                data: PRACTICE_03_DATA, explanationsVi: PRACTICE_03_EXPLANATIONS_VI, durationSeconds: 1800
             }
         };
 
@@ -1009,6 +1009,7 @@
                     return {
                         ...q,
                         source: 'Blueprint',
+                        sourceId: 'blueprint',
                         prompt: item.q_en,
                         options: ['A', 'B', 'C', 'D'].map(letter => ({ letter, text: item.options_en[letter] }))
                     };
@@ -1019,6 +1020,7 @@
                     return {
                         ...q,
                         source: 'Quick Practice',
+                        sourceId: 'quick',
                         prompt: translation.prompt,
                         options: translation.options.map((text, idx) => ({ letter: 'ABCD'[idx], text }))
                     };
@@ -1027,6 +1029,7 @@
                     parseMockQuestions(examMode).map((q, idx) => ({
                         ...q,
                         source: exam.label,
+                        sourceId: examMode,
                         prompt: exam.data[idx].question,
                         options: exam.data[idx].options.map(opt => ({ letter: opt.id, text: opt.text })),
                         explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${exam.explanationsVi[exam.data[idx].id]}`
@@ -1043,11 +1046,11 @@
                     num: idx + 1,
                     title: `Question ${idx + 1} (${item.topic} · ${item.difficulty})`,
                     domain: item.domain,
-                    prompt: item.question + (item.questionVi ? `<br/><br/>${item.questionVi}` : ''),
-                    options: item.options.map(opt => ({ letter: opt.id, text: opt.text + (opt.textVi ? ` — ${opt.textVi}` : '') })),
+                    prompt: item.question,
+                    options: item.options.map(opt => ({ letter: opt.id, text: opt.text })),
                     answer: [...item.correctAnswers].sort().join(','),
                     multiple: item.type === 'multiple',
-                    explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}${item.explanationVi ? `<br/><br/>${item.explanationVi}` : ''}<br/>${item.options.filter(opt => opt.explanation).map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
+                    explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}<br/>${item.options.filter(opt => opt.explanation).map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
                 }));
             }
             if ((mode === 'exam50_en' || mode === 'exam50_vi' || mode === 'set50') && EXAM_50_BILINGUAL.length > 0) {
@@ -1773,6 +1776,7 @@
         let quizState = {
             mode: 'exam50_en',
             domainFilter: 'all',
+            sourceFilter: 'all',
             answered: {},
             pendingAnswers: {},
             flagged: {},
@@ -1823,11 +1827,12 @@
             if (btn) btn.textContent = quizState.timerRunning ? (isEn ? '⏸️ Pause Timer' : '⏸️ Tạm dừng') : (isEn ? `▶️ Start ${getQuizDurationSeconds(quizState.mode) / 60}m Timer` : '▶️ Bắt đầu giờ');
         };
 
-        window.switchQuizMode = function(newMode, domainFilter = 'all') {
+        window.switchQuizMode = function(newMode, domainFilter = 'all', sourceFilter = 'all') {
             if (quizState.timerId) clearInterval(quizState.timerId);
             quizState = {
                 mode: newMode,
                 domainFilter,
+                sourceFilter,
                 answered: {},
                 pendingAnswers: {},
                 flagged: {},
@@ -1846,6 +1851,14 @@
             quizState.domainFilter = QUIZ_DOMAINS.some(item => item.id === domainId) ? domainId : 'all';
             await renderQuizView();
             document.getElementById('quizDomainFilter')?.focus({ preventScroll: true });
+        };
+
+        window.setQuizSourceFilter = async function(sourceId) {
+            if (quizState.mode !== 'practice_all_en' && quizState.mode !== 'set50_en') return;
+            const validSources = ['all', 'blueprint', 'quick', ...Object.keys(PRACTICE_EXAMS)];
+            quizState.sourceFilter = validSources.includes(sourceId) ? sourceId : 'all';
+            await renderQuizView();
+            document.getElementById('quizSourceFilter')?.focus({ preventScroll: true });
         };
 
         window.toggleFlagQuestion = function(qIdx) {
@@ -1891,11 +1904,14 @@
             const allEnglishPractice = quizState.mode === 'practice_all_en' || quizState.mode === 'set50_en';
             const practiceExam = PRACTICE_EXAMS[quizState.mode];
             const durationMinutes = getQuizDurationSeconds(quizState.mode) / 60;
-            const visibleQuestions = questions.map((q, idx) => ({ q, idx })).filter(({ q }) =>
+            const sourceQuestions = questions.map((q, idx) => ({ q, idx })).filter(({ q }) =>
+                !allEnglishPractice || quizState.sourceFilter === 'all' || q.sourceId === quizState.sourceFilter
+            );
+            const visibleQuestions = sourceQuestions.filter(({ q }) =>
                 strictMode || quizState.domainFilter === 'all' || getQuizDomainId(q.domain) === quizState.domainFilter
             );
             const domainCounts = {};
-            questions.forEach(q => {
+            sourceQuestions.forEach(({ q }) => {
                 const domainId = getQuizDomainId(q.domain);
                 domainCounts[domainId] = (domainCounts[domainId] || 0) + 1;
             });
@@ -2049,20 +2065,33 @@
                 ${scoreReportHtml}
                 ${!strictMode ? `
                     <div class="quiz-domain-filter">
+                        ${allEnglishPractice ? `
+                            <label for="quizSourceFilter">Lọc theo đề luyện tập</label>
+                            <select class="calc-select" id="quizSourceFilter" onchange="setQuizSourceFilter(this.value)">
+                                <option value="all" ${quizState.sourceFilter === 'all' ? 'selected' : ''}>Tất cả đề (${total} câu)</option>
+                                ${[
+                                    { id: 'blueprint', label: 'Bộ 50 câu Blueprint' },
+                                    { id: 'quick', label: 'Bộ 30 câu luyện nhanh' },
+                                    ...Object.entries(PRACTICE_EXAMS).map(([id, exam]) => ({ id, label: exam.label }))
+                                ].map(source => `
+                                    <option value="${source.id}" ${quizState.sourceFilter === source.id ? 'selected' : ''}>${source.label} (${questions.filter(q => q.sourceId === source.id).length} câu)</option>
+                                `).join('')}
+                            </select>
+                        ` : ''}
                         <label for="quizDomainFilter">Lọc theo nhóm kiến thức</label>
                         <select class="calc-select" id="quizDomainFilter" onchange="setQuizDomainFilter(this.value)">
-                            <option value="all" ${quizState.domainFilter === 'all' ? 'selected' : ''}>Tất cả nhóm (${total} câu)</option>
+                            <option value="all" ${quizState.domainFilter === 'all' ? 'selected' : ''}>Tất cả nhóm (${sourceQuestions.length} câu)</option>
                             ${QUIZ_DOMAINS.filter(item => item.id !== 'other' || domainCounts.other).map(item => `
                                 <option value="${item.id}" ${quizState.domainFilter === item.id ? 'selected' : ''}>${item.label} (${domainCounts[item.id] || 0} câu)</option>
                             `).join('')}
                         </select>
-                        <p id="quizFilterSummary" aria-live="polite">Hiển thị ${visibleQuestions.length} / ${total} câu. Điểm toàn bộ và câu đã trả lời được giữ khi đổi nhóm.</p>
+                        <p id="quizFilterSummary" aria-live="polite">Hiển thị ${visibleQuestions.length} / ${total} câu. Điểm toàn bộ và câu đã trả lời được giữ khi đổi bộ lọc.</p>
                     </div>
                 ` : ''}
                 ${paletteHtml}
 
                 <div id="quizQuestionsContainer">
-                    ${visibleQuestions.length === 0 ? '<p>Không có câu hỏi trong nhóm này. Hãy chọn nhóm khác hoặc Tất cả nhóm.</p>' : ''}
+                    ${visibleQuestions.length === 0 ? '<p>Không có câu hỏi phù hợp. Hãy chọn đề hoặc nhóm kiến thức khác.</p>' : ''}
                     ${visibleQuestions.map(({ q, idx: qIdx }) => {
                         const chosen = quizState.answered[qIdx];
                         const selected = chosen || quizState.pendingAnswers[qIdx];
@@ -2214,7 +2243,7 @@
         }
 
         window.resetQuiz = function() {
-            switchQuizMode(quizState.mode, quizState.domainFilter);
+            switchQuizMode(quizState.mode, quizState.domainFilter, quizState.sourceFilter);
         };
 
         function switchView(viewName, shouldRender = true) {

@@ -2636,920 +2636,768 @@
   }
 ];
 
-// Source: docs/exams/nca-genl-practice-03.md (independent bilingual practice material).
+// Source: docs/exams/nca-genl-practice-03.md (independent practice material).
 const PRACTICE_03_DATA = [
     {
         "id":  "GENL-P03-001",
         "domain":  "Trustworthy AI",
         "topic":  "Red-teaming",
         "question":  "For building trustworthy AI, what is the main goal of conducting red-teaming during the alignment phase of large language models?",
-        "questionVi":  "Để xây dựng AI đáng tin cậy, mục tiêu chính của red-teaming trong giai đoạn alignment của mô hình ngôn ngữ lớn là gì?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Optimizing inference speed for deployment",
-                            "textVi":  "Tối ưu tốc độ suy luận khi triển khai"
+                            "text":  "Optimizing inference speed for deployment"
                         },
                         {
                             "id":  "B",
-                            "text":  "Detecting and addressing biases, risks and harmful responses",
-                            "textVi":  "Phát hiện và xử lý thiên kiến, rủi ro và phản hồi gây hại"
+                            "text":  "Detecting and addressing biases, risks and harmful responses"
                         },
                         {
                             "id":  "C",
-                            "text":  "Expanding the model\u0027s parameters for improved results",
-                            "textVi":  "Tăng số lượng tham số của mô hình để cải thiện kết quả"
+                            "text":  "Expanding the model\u0027s parameters for improved results"
                         },
                         {
                             "id":  "D",
-                            "text":  "Automating data gathering for model fine-tuning",
-                            "textVi":  "Tự động thu thập dữ liệu để tinh chỉnh mô hình"
+                            "text":  "Automating data gathering for model fine-tuning"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Red-teaming probes the model with adversarial inputs to reveal safety weaknesses and inform mitigation. It is not primarily a performance or model-scaling method; findings can also inform safety training data.",
-        "explanationVi":  "Red-teaming kiểm thử mô hình bằng đầu vào đối kháng để phát hiện điểm yếu an toàn và hỗ trợ khắc phục. Đây không phải kỹ thuật tối ưu hiệu năng hoặc tăng kích thước mô hình; kết quả cũng có thể dùng để xây dựng dữ liệu huấn luyện an toàn."
+        "explanation":  "Red-teaming probes the model with adversarial inputs to reveal safety weaknesses and inform mitigation. It is not primarily a performance or model-scaling method; findings can also inform safety training data."
     },
     {
         "id":  "GENL-P03-002",
         "domain":  "Trustworthy AI",
         "topic":  "Accountability",
         "question":  "Which Trustworthy AI principle focuses on the ethical effects of AI on society, including risks of misuse and unexpected outcomes?",
-        "questionVi":  "Nguyên tắc Trustworthy AI nào tập trung vào tác động đạo đức của AI đối với xã hội, bao gồm nguy cơ sử dụng sai mục đích và hậu quả ngoài dự kiến?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Certification",
-                            "textVi":  "Chứng nhận (Certification)"
+                            "text":  "Certification"
                         },
                         {
                             "id":  "B",
-                            "text":  "Data Privacy",
-                            "textVi":  "Quyền riêng tư dữ liệu (Data Privacy)"
+                            "text":  "Data Privacy"
                         },
                         {
                             "id":  "C",
-                            "text":  "Accountability",
-                            "textVi":  "Trách nhiệm giải trình (Accountability)"
+                            "text":  "Accountability"
                         },
                         {
                             "id":  "D",
-                            "text":  "Legal Responsibility",
-                            "textVi":  "Trách nhiệm pháp lý (Legal Responsibility)"
+                            "text":  "Legal Responsibility"
                         }
                     ],
         "correctAnswers":  [
                                "C"
                            ],
-        "explanation":  "Accountability concerns responsibility for AI decisions and their impacts, including oversight and corrective action. Privacy concerns protection of personal information; legal responsibility is narrower in this context.",
-        "explanationVi":  "Accountability đề cập trách nhiệm đối với quyết định và tác động của AI, bao gồm giám sát và khắc phục. Privacy tập trung bảo vệ thông tin cá nhân; trách nhiệm pháp lý có phạm vi hẹp hơn trong ngữ cảnh này."
+        "explanation":  "Accountability concerns responsibility for AI decisions and their impacts, including oversight and corrective action. Privacy concerns protection of personal information; legal responsibility is narrower in this context."
     },
     {
         "id":  "GENL-P03-003",
         "domain":  "Trustworthy AI",
         "topic":  "Explainability",
         "question":  "Which element in ethical AI development helps ensure systems conform to societal standards and values?",
-        "questionVi":  "Yếu tố nào trong phát triển AI có đạo đức giúp hệ thống phù hợp với các chuẩn mực và giá trị xã hội?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Achieving maximum predictive accuracy",
-                            "textVi":  "Đạt độ chính xác dự đoán tối đa"
+                            "text":  "Achieving maximum predictive accuracy"
                         },
                         {
                             "id":  "B",
-                            "text":  "Using advanced algorithms for better problem-solving",
-                            "textVi":  "Sử dụng thuật toán tiên tiến để giải quyết vấn đề tốt hơn"
+                            "text":  "Using advanced algorithms for better problem-solving"
                         },
                         {
                             "id":  "C",
-                            "text":  "Creating AI independent of human oversight",
-                            "textVi":  "Tạo AI hoạt động độc lập với sự giám sát của con người"
+                            "text":  "Creating AI independent of human oversight"
                         },
                         {
                             "id":  "D",
-                            "text":  "Providing explainable decision processes",
-                            "textVi":  "Cung cấp quy trình ra quyết định có thể giải thích"
+                            "text":  "Providing explainable decision processes"
                         }
                     ],
         "correctAnswers":  [
                                "D"
                            ],
-        "explanation":  "Explainability helps stakeholders understand and scrutinize AI decisions. Accuracy, complexity and autonomy alone do not establish ethical alignment; explainability alone is also insufficient.",
-        "explanationVi":  "Khả năng giải thích giúp các bên liên quan hiểu và kiểm tra quyết định của AI. Độ chính xác, độ phức tạp và tính tự chủ không tự bảo đảm sự phù hợp về đạo đức; explainability cũng không đủ nếu đứng riêng lẻ."
+        "explanation":  "Explainability helps stakeholders understand and scrutinize AI decisions. Accuracy, complexity and autonomy alone do not establish ethical alignment; explainability alone is also insufficient."
     },
     {
         "id":  "GENL-P03-004",
         "domain":  "Trustworthy AI",
         "topic":  "Trustworthy AI principles",
         "question":  "Select two commonly accepted principles for developing trustworthy AI systems.",
-        "questionVi":  "Chọn hai nguyên tắc được công nhận phổ biến khi phát triển hệ thống AI đáng tin cậy.",
         "difficulty":  "fundamental",
         "type":  "multiple",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Conversational",
-                            "textVi":  "Khả năng hội thoại"
+                            "text":  "Conversational"
                         },
                         {
                             "id":  "B",
-                            "text":  "Low latency",
-                            "textVi":  "Độ trễ thấp"
+                            "text":  "Low latency"
                         },
                         {
                             "id":  "C",
-                            "text":  "Privacy",
-                            "textVi":  "Quyền riêng tư (Privacy)"
+                            "text":  "Privacy"
                         },
                         {
                             "id":  "D",
-                            "text":  "Scalability",
-                            "textVi":  "Khả năng mở rộng"
+                            "text":  "Scalability"
                         },
                         {
                             "id":  "E",
-                            "text":  "Non-discrimination",
-                            "textVi":  "Không phân biệt đối xử (Non-discrimination)"
+                            "text":  "Non-discrimination"
                         }
                     ],
         "correctAnswers":  [
                                "C",
                                "E"
                            ],
-        "explanation":  "Privacy protects personal information, and non-discrimination seeks to prevent unjust differential treatment. Conversational ability, latency and scalability are functionality or performance considerations.",
-        "explanationVi":  "Privacy bảo vệ thông tin cá nhân, còn non-discrimination nhằm ngăn việc đối xử khác biệt bất công. Hội thoại, độ trễ và khả năng mở rộng là các đặc tính chức năng hoặc hiệu năng."
+        "explanation":  "Privacy protects personal information, and non-discrimination seeks to prevent unjust differential treatment. Conversational ability, latency and scalability are functionality or performance considerations."
     },
     {
         "id":  "GENL-P03-005",
         "domain":  "Trustworthy AI",
         "topic":  "Hallucinations",
         "question":  "What does the term \u0027hallucinations\u0027 refer to in the outputs of large language models?",
-        "questionVi":  "Thuật ngữ hallucinations (ảo giác) đề cập đến điều gì trong đầu ra của mô hình ngôn ngữ lớn?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Generating images from text prompts",
-                            "textVi":  "Tạo hình ảnh từ prompt văn bản"
+                            "text":  "Generating images from text prompts"
                         },
                         {
                             "id":  "B",
-                            "text":  "Outputs that mimic input data closely",
-                            "textVi":  "Đầu ra mô phỏng sát dữ liệu đầu vào"
+                            "text":  "Outputs that mimic input data closely"
                         },
                         {
                             "id":  "C",
-                            "text":  "Responses with grammatical errors",
-                            "textVi":  "Phản hồi có lỗi ngữ pháp"
+                            "text":  "Responses with grammatical errors"
                         },
                         {
                             "id":  "D",
-                            "text":  "Plausible-sounding but factually wrong results",
-                            "textVi":  "Kết quả nghe hợp lý nhưng sai về sự thật"
+                            "text":  "Plausible-sounding but factually wrong results"
                         }
                     ],
         "correctAnswers":  [
                                "D"
                            ],
-        "explanation":  "Hallucination refers to fabricated, factually incorrect or unsupported output. It need not be grammatically correct and can also occur in multimodal systems.",
-        "explanationVi":  "Hallucination là đầu ra bịa đặt, sai sự thật hoặc không được bằng chứng hỗ trợ. Đầu ra không nhất thiết đúng ngữ pháp; hiện tượng này cũng có thể xảy ra trong hệ thống đa phương thức."
+        "explanation":  "Hallucination refers to fabricated, factually incorrect or unsupported output. It need not be grammatically correct and can also occur in multimodal systems."
     },
     {
         "id":  "GENL-P03-006",
         "domain":  "Trustworthy AI",
         "topic":  "Data lineage",
         "question":  "Which method helps verify the authenticity of content produced by AI models?",
-        "questionVi":  "Phương pháp nào giúp xác minh tính xác thực của nội dung do mô hình AI tạo ra?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Model interpretability",
-                            "textVi":  "Khả năng diễn giải mô hình"
+                            "text":  "Model interpretability"
                         },
                         {
                             "id":  "B",
-                            "text":  "Data lineage tracking",
-                            "textVi":  "Theo dõi dòng nguồn gốc dữ liệu (Data Lineage)"
+                            "text":  "Data lineage tracking"
                         },
                         {
                             "id":  "C",
-                            "text":  "Data augmentation techniques",
-                            "textVi":  "Kỹ thuật tăng cường dữ liệu"
+                            "text":  "Data augmentation techniques"
                         },
                         {
                             "id":  "D",
-                            "text":  "Adversarial training",
-                            "textVi":  "Huấn luyện đối kháng"
+                            "text":  "Adversarial training"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Data lineage traces data origins and transformations and is the best available option. It supports auditing but cannot independently verify generated content; provenance and content verification may also be needed.",
-        "explanationVi":  "Data lineage truy vết nguồn gốc và các biến đổi dữ liệu, là lựa chọn phù hợp nhất trong đề. Nó hỗ trợ kiểm toán nhưng không tự xác minh nội dung sinh ra; có thể cần thêm content provenance và xác minh nội dung."
+        "explanation":  "Data lineage traces data origins and transformations and is the best available option. It supports auditing but cannot independently verify generated content; provenance and content verification may also be needed."
     },
     {
         "id":  "GENL-P03-007",
         "domain":  "Software Development",
         "topic":  "Docker containers",
         "question":  "How does Docker support the deployment of machine learning models effectively?",
-        "questionVi":  "Docker hỗ trợ triển khai các mô hình học máy hiệu quả như thế nào?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Generating new features automatically",
-                            "textVi":  "Tự động tạo đặc trưng mới"
+                            "text":  "Generating new features automatically"
                         },
                         {
                             "id":  "B",
-                            "text":  "Ensuring uniform environments for training and inference",
-                            "textVi":  "Bảo đảm môi trường nhất quán cho huấn luyện và suy luận"
+                            "text":  "Ensuring uniform environments for training and inference"
                         },
                         {
                             "id":  "C",
-                            "text":  "Lowering resource demands for model training",
-                            "textVi":  "Giảm nhu cầu tài nguyên để huấn luyện mô hình"
+                            "text":  "Lowering resource demands for model training"
                         },
                         {
                             "id":  "D",
-                            "text":  "Boosting model accuracy directly",
-                            "textVi":  "Trực tiếp tăng độ chính xác mô hình"
+                            "text":  "Boosting model accuracy directly"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Containers package software and dependencies for more consistent environments. They do not directly improve accuracy, create features or reduce required training computation. Host drivers and hardware may still differ.",
-        "explanationVi":  "Container đóng gói phần mềm và thư viện phụ thuộc để môi trường nhất quán hơn. Chúng không trực tiếp tăng độ chính xác, tạo đặc trưng hay giảm lượng tính toán huấn luyện; driver và phần cứng máy chủ vẫn có thể khác nhau."
+        "explanation":  "Containers package software and dependencies for more consistent environments. They do not directly improve accuracy, create features or reduce required training computation. Host drivers and hardware may still differ."
     },
     {
         "id":  "GENL-P03-008",
-        "domain":  "Core Machine Learning & AI Knowledge",
+        "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "Diffusion models",
         "question":  "Which description accurately captures diffusion models in the field of generative AI?",
-        "questionVi":  "Mô tả nào chính xác về diffusion models trong AI tạo sinh?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Probabilistic models that add noise gradually and learn to reverse it for generation",
-                            "textVi":  "Mô hình xác suất thêm nhiễu dần và học đảo ngược quá trình để tạo dữ liệu"
+                            "text":  "Probabilistic models that add noise gradually and learn to reverse it for generation"
                         },
                         {
                             "id":  "B",
-                            "text":  "Discriminative models optimizing gradients for classification",
-                            "textVi":  "Mô hình phân biệt tối ưu gradient để phân loại"
+                            "text":  "Discriminative models optimizing gradients for classification"
                         },
                         {
                             "id":  "C",
-                            "text":  "Unsupervised models clustering similar points",
-                            "textVi":  "Mô hình không giám sát phân cụm các điểm tương tự"
+                            "text":  "Unsupervised models clustering similar points"
                         },
                         {
                             "id":  "D",
-                            "text":  "Generative models using transformers to model distributions",
-                            "textVi":  "Mô hình tạo sinh sử dụng Transformer để mô hình hóa phân phối"
+                            "text":  "Generative models using transformers to model distributions"
                         }
                     ],
         "correctAnswers":  [
                                "A"
                            ],
-        "explanation":  "Diffusion models learn to reverse a noise-adding process to generate samples. Transformer-based denoisers are possible (e.g., DiT); the defining characteristic is diffusion/denoising, not the backbone architecture.",
-        "explanationVi":  "Diffusion học đảo ngược quá trình thêm nhiễu để sinh mẫu. Mạng khử nhiễu có thể dùng Transformer (ví dụ DiT); đặc trưng định nghĩa là quá trình diffusion/denoising, không phải kiến trúc backbone."
+        "explanation":  "Diffusion models learn to reverse a noise-adding process to generate samples. Transformer-based denoisers are possible (e.g., DiT); the defining characteristic is diffusion/denoising, not the backbone architecture."
     },
     {
         "id":  "GENL-P03-009",
-        "domain":  "Core Machine Learning & AI Knowledge",
+        "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "Backpropagation",
         "question":  "What method trains deep learning models by updating weights according to prediction errors?",
-        "questionVi":  "Phương pháp nào huấn luyện mô hình học sâu bằng cách cập nhật trọng số dựa trên sai số dự đoán?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Gradient Boosting",
-                            "textVi":  "Gradient Boosting"
+                            "text":  "Gradient Boosting"
                         },
                         {
                             "id":  "B",
-                            "text":  "Principal Component Analysis",
-                            "textVi":  "Phân tích thành phần chính (PCA)"
+                            "text":  "Principal Component Analysis"
                         },
                         {
                             "id":  "C",
-                            "text":  "K-means Clustering",
-                            "textVi":  "Phân cụm K-means"
+                            "text":  "K-means Clustering"
                         },
                         {
                             "id":  "D",
-                            "text":  "Back Propagation",
-                            "textVi":  "Lan truyền ngược (Backpropagation)"
+                            "text":  "Back Propagation"
                         }
                     ],
         "correctAnswers":  [
                                "D"
                            ],
-        "explanation":  "Backpropagation computes gradients of the loss using the chain rule; an optimizer such as SGD or Adam applies the weight updates. The intended answer is backpropagation.",
-        "explanationVi":  "Backpropagation tính gradient của hàm loss bằng quy tắc dây chuyền; optimizer như SGD hoặc Adam thực hiện cập nhật trọng số. Đáp án dự kiến là backpropagation."
+        "explanation":  "Backpropagation computes gradients of the loss using the chain rule; an optimizer such as SGD or Adam applies the weight updates. The intended answer is backpropagation."
     },
     {
         "id":  "GENL-P03-010",
-        "domain":  "Core Machine Learning & AI Knowledge",
+        "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "ML lifecycle",
         "question":  "What is the standard sequence of phases in a machine learning project?",
-        "questionVi":  "Trình tự chuẩn của các giai đoạn trong một dự án học máy là gì?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Model evaluation, Data preprocessing, Model training, Data collection",
-                            "textVi":  "Đánh giá mô hình, tiền xử lý dữ liệu, huấn luyện mô hình, thu thập dữ liệu"
+                            "text":  "Model evaluation, Data preprocessing, Model training, Data collection"
                         },
                         {
                             "id":  "B",
-                            "text":  "Model evaluation, Data collection, Data preprocessing, Model training",
-                            "textVi":  "Đánh giá mô hình, thu thập dữ liệu, tiền xử lý dữ liệu, huấn luyện mô hình"
+                            "text":  "Model evaluation, Data collection, Data preprocessing, Model training"
                         },
                         {
                             "id":  "C",
-                            "text":  "Data preprocessing, Data collection, Model training, Model evaluation",
-                            "textVi":  "Tiền xử lý dữ liệu, thu thập dữ liệu, huấn luyện mô hình, đánh giá mô hình"
+                            "text":  "Data preprocessing, Data collection, Model training, Model evaluation"
                         },
                         {
                             "id":  "D",
-                            "text":  "Data collection, Data preprocessing, Model training, Model evaluation",
-                            "textVi":  "Thu thập dữ liệu, tiền xử lý dữ liệu, huấn luyện mô hình, đánh giá mô hình"
+                            "text":  "Data collection, Data preprocessing, Model training, Model evaluation"
                         }
                     ],
         "correctAnswers":  [
                                "D"
                            ],
-        "explanation":  "The simplified workflow collects data, prepares it, trains the model and evaluates it. Real projects iterate and also include problem definition, splitting, deployment and monitoring.",
-        "explanationVi":  "Quy trình giản lược gồm thu thập, chuẩn bị dữ liệu, huấn luyện và đánh giá. Dự án thực tế có tính lặp và còn gồm xác định bài toán, chia tập dữ liệu, triển khai và giám sát."
+        "explanation":  "The simplified workflow collects data, prepares it, trains the model and evaluates it. Real projects iterate and also include problem definition, splitting, deployment and monitoring."
     },
     {
         "id":  "GENL-P03-011",
-        "domain":  "Core Machine Learning & AI Knowledge",
+        "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "Sigmoid",
         "question":  "Which option represents an activation function commonly applied in neural networks?",
-        "questionVi":  "Lựa chọn nào là một hàm kích hoạt thường được sử dụng trong mạng nơ-ron?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Sigmoid function",
-                            "textVi":  "Hàm Sigmoid"
+                            "text":  "Sigmoid function"
                         },
                         {
                             "id":  "B",
-                            "text":  "K-means clustering function",
-                            "textVi":  "Hàm phân cụm K-means"
+                            "text":  "K-means clustering function"
                         },
                         {
                             "id":  "C",
-                            "text":  "Mean Squared Error function",
-                            "textVi":  "Hàm sai số bình phương trung bình (MSE)"
+                            "text":  "Mean Squared Error function"
                         },
                         {
                             "id":  "D",
-                            "text":  "Diffusion function",
-                            "textVi":  "Hàm Diffusion"
+                            "text":  "Diffusion function"
                         }
                     ],
         "correctAnswers":  [
                                "A"
                            ],
-        "explanation":  "Sigmoid is a nonlinear activation mapping finite real inputs to values between zero and one. MSE is a loss; K-means is a clustering algorithm.",
-        "explanationVi":  "Sigmoid là hàm kích hoạt phi tuyến ánh xạ đầu vào thực hữu hạn vào khoảng giữa 0 và 1. MSE là hàm loss; K-means là thuật toán phân cụm."
+        "explanation":  "Sigmoid is a nonlinear activation mapping finite real inputs to values between zero and one. MSE is a loss; K-means is a clustering algorithm."
     },
     {
         "id":  "GENL-P03-012",
         "domain":  "Experimentation",
         "topic":  "Model evaluation",
         "question":  "For assessing a fine-tuned LLM on text classification with unbalanced data, which validation method provides reliable performance metrics?",
-        "questionVi":  "Khi đánh giá LLM đã fine-tune cho tác vụ phân loại văn bản có dữ liệu mất cân bằng, phương pháp kiểm định nào cung cấp các chỉ số hiệu năng đáng tin cậy?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Simple hold-out with a static test set",
-                            "textVi":  "Hold-out đơn giản với tập test cố định"
+                            "text":  "Simple hold-out with a static test set"
                         },
                         {
                             "id":  "B",
-                            "text":  "Stratified k-fold cross-validation",
-                            "textVi":  "Kiểm định chéo k-fold phân tầng (Stratified K-Fold)"
+                            "text":  "Stratified k-fold cross-validation"
                         },
                         {
                             "id":  "C",
-                            "text":  "Bootstrapping via random samples",
-                            "textVi":  "Bootstrap bằng các mẫu ngẫu nhiên"
+                            "text":  "Bootstrapping via random samples"
                         },
                         {
                             "id":  "D",
-                            "text":  "Grid search for parameter optimization",
-                            "textVi":  "Grid Search để tối ưu tham số"
+                            "text":  "Grid search for parameter optimization"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Stratified k-fold approximately preserves class proportions in each fold. Stratified hold-out can also be useful; select appropriate metrics and respect group/time constraints where applicable.",
-        "explanationVi":  "Stratified K-Fold duy trì gần đúng tỷ lệ lớp trong mỗi fold. Stratified hold-out cũng có thể hữu ích; cần chọn metric phù hợp và tôn trọng ràng buộc nhóm hoặc thời gian nếu có."
+        "explanation":  "Stratified k-fold approximately preserves class proportions in each fold. Stratified hold-out can also be useful; select appropriate metrics and respect group/time constraints where applicable."
     },
     {
         "id":  "GENL-P03-013",
         "domain":  "Software Development",
         "topic":  "ONNX interoperability",
         "question":  "Select two benefits of utilizing ONNX in machine learning workflows.",
-        "questionVi":  "Chọn hai lợi ích của việc sử dụng ONNX trong quy trình học máy.",
         "difficulty":  "fundamental",
         "type":  "multiple",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Reducing model training duration",
-                            "textVi":  "Giảm thời gian huấn luyện mô hình"
+                            "text":  "Reducing model training duration"
                         },
                         {
                             "id":  "B",
-                            "text":  "Lowering inference latency",
-                            "textVi":  "Giảm độ trễ suy luận"
+                            "text":  "Lowering inference latency"
                         },
                         {
                             "id":  "C",
-                            "text":  "Compressing model size",
-                            "textVi":  "Nén kích thước mô hình"
+                            "text":  "Compressing model size"
                         },
                         {
                             "id":  "D",
-                            "text":  "Enabling model sharing across frameworks",
-                            "textVi":  "Cho phép chia sẻ mô hình giữa các framework"
+                            "text":  "Enabling model sharing across frameworks"
                         }
                     ],
         "correctAnswers":  [
                                "B",
                                "D"
                            ],
-        "explanation":  "ONNX provides a standardized model representation for interoperability. Compatible optimized runtimes may reduce inference latency, but exporting to ONNX alone guarantees neither faster inference nor compression.",
-        "explanationVi":  "ONNX cung cấp biểu diễn mô hình chuẩn hóa để tăng khả năng tương tác. Runtime tương thích được tối ưu có thể giảm độ trễ suy luận, nhưng chỉ export sang ONNX không bảo đảm tăng tốc hay nén mô hình."
+        "explanation":  "ONNX provides a standardized model representation for interoperability. Compatible optimized runtimes may reduce inference latency, but exporting to ONNX alone guarantees neither faster inference nor compression."
     },
     {
         "id":  "GENL-P03-014",
         "domain":  "Experimentation",
         "topic":  "A/B testing",
         "question":  "Choose two key advantages provided by A/B testing in AI development.",
-        "questionVi":  "Chọn hai lợi ích chính của A/B testing trong phát triển AI.",
         "difficulty":  "fundamental",
         "type":  "multiple",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Determining the top-performing model",
-                            "textVi":  "Xác định mô hình có hiệu năng tốt nhất"
+                            "text":  "Determining the top-performing model"
                         },
                         {
                             "id":  "B",
-                            "text":  "Identifying optimal hyperparameters",
-                            "textVi":  "Xác định các siêu tham số tối ưu"
+                            "text":  "Identifying optimal hyperparameters"
                         },
                         {
                             "id":  "C",
-                            "text":  "Finding best data preprocessing methods",
-                            "textVi":  "Tìm phương pháp tiền xử lý dữ liệu tốt nhất"
+                            "text":  "Finding best data preprocessing methods"
                         },
                         {
                             "id":  "D",
-                            "text":  "Selecting ideal hardware setups",
-                            "textVi":  "Lựa chọn cấu hình phần cứng lý tưởng"
+                            "text":  "Selecting ideal hardware setups"
                         }
                     ],
         "correctAnswers":  [
                                "A",
                                "B"
                            ],
-        "explanation":  "The source expects A and B: A/B tests compare variants, including model configurations. However, preprocessing and hardware variants can also be compared under an appropriate design, and A/B testing cannot guarantee globally optimal hyperparameters. This question is ambiguous.",
-        "explanationVi":  "Nguồn chọn A và B: A/B testing so sánh các biến thể, kể cả cấu hình mô hình. Tuy nhiên, cũng có thể so sánh pipeline tiền xử lý và cấu hình phần cứng với thiết kế phù hợp; A/B testing không bảo đảm tìm được siêu tham số tối ưu toàn cục. Câu hỏi chưa chặt chẽ."
+        "explanation":  "The source expects A and B: A/B tests compare variants, including model configurations. However, preprocessing and hardware variants can also be compared under an appropriate design, and A/B testing cannot guarantee globally optimal hyperparameters. This question is ambiguous."
     },
     {
         "id":  "GENL-P03-015",
         "domain":  "Software Development",
         "topic":  "ONNX format",
         "question":  "What is the main function of ONNX in deep learning ecosystems?",
-        "questionVi":  "Chức năng chính của ONNX trong hệ sinh thái học sâu là gì?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Standardizing models for cross-framework compatibility",
-                            "textVi":  "Chuẩn hóa mô hình để tương thích giữa các framework"
+                            "text":  "Standardizing models for cross-framework compatibility"
                         },
                         {
                             "id":  "B",
-                            "text":  "Shortening model training periods",
-                            "textVi":  "Rút ngắn thời gian huấn luyện mô hình"
+                            "text":  "Shortening model training periods"
                         },
                         {
                             "id":  "C",
-                            "text":  "Shrinking model sizes",
-                            "textVi":  "Giảm kích thước mô hình"
+                            "text":  "Shrinking model sizes"
                         },
                         {
                             "id":  "D",
-                            "text":  "Distributing research papers",
-                            "textVi":  "Phân phối bài báo nghiên cứu"
+                            "text":  "Distributing research papers"
                         }
                     ],
         "correctAnswers":  [
                                "A"
                            ],
-        "explanation":  "ONNX is an open model interchange format. Speed and compression depend on optimization techniques and the execution runtime, not the format alone.",
-        "explanationVi":  "ONNX là định dạng mở để trao đổi mô hình. Tốc độ và khả năng nén phụ thuộc kỹ thuật tối ưu và runtime thực thi, không chỉ định dạng."
+        "explanation":  "ONNX is an open model interchange format. Speed and compression depend on optimization techniques and the execution runtime, not the format alone."
     },
     {
         "id":  "GENL-P03-016",
         "domain":  "Experimentation",
         "topic":  "BLEU",
         "question":  "Which evaluation measure is typically applied to machine translation systems?",
-        "questionVi":  "Chỉ số đánh giá nào thường được áp dụng cho hệ thống dịch máy?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "F1 Score",
-                            "textVi":  "F1 Score"
+                            "text":  "F1 Score"
                         },
                         {
                             "id":  "B",
-                            "text":  "BLEU score",
-                            "textVi":  "BLEU score"
+                            "text":  "BLEU score"
                         },
                         {
                             "id":  "C",
-                            "text":  "ROUGE score",
-                            "textVi":  "ROUGE score"
+                            "text":  "ROUGE score"
                         },
                         {
                             "id":  "D",
-                            "text":  "Perplexity",
-                            "textVi":  "Perplexity"
+                            "text":  "Perplexity"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "BLEU is a traditional machine-translation metric using modified n-gram precision and a brevity penalty. It does not fully capture semantic quality or fluency; other metrics and human evaluation can complement it.",
-        "explanationVi":  "BLEU là metric dịch máy truyền thống sử dụng độ chính xác n-gram đã điều chỉnh và hệ số phạt bản dịch quá ngắn. Nó không phản ánh đầy đủ ngữ nghĩa hoặc độ trôi chảy; có thể kết hợp metric khác và đánh giá con người."
+        "explanation":  "BLEU is a traditional machine-translation metric using modified n-gram precision and a brevity penalty. It does not fully capture semantic quality or fluency; other metrics and human evaluation can complement it."
     },
     {
         "id":  "GENL-P03-017",
         "domain":  "Data Analysis and Visualization",
         "topic":  "N-grams",
         "question":  "For EDA in Natural Language Understanding, which technique is key for examining word relationships in text?",
-        "questionVi":  "Trong EDA cho hiểu ngôn ngữ tự nhiên (NLU), kỹ thuật nào quan trọng để khảo sát mối quan hệ giữa các từ trong văn bản?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Counting individual word occurrences",
-                            "textVi":  "Đếm số lần xuất hiện của từng từ"
+                            "text":  "Counting individual word occurrences"
                         },
                         {
                             "id":  "B",
-                            "text":  "Conducting sentiment analysis",
-                            "textVi":  "Thực hiện phân tích cảm xúc"
+                            "text":  "Conducting sentiment analysis"
                         },
                         {
                             "id":  "C",
-                            "text":  "Producing word clouds for visualization",
-                            "textVi":  "Tạo word cloud để trực quan hóa"
+                            "text":  "Producing word clouds for visualization"
                         },
                         {
                             "id":  "D",
-                            "text":  "Building n-gram models for sequence patterns",
-                            "textVi":  "Xây dựng mô hình n-gram để khảo sát mẫu chuỗi"
+                            "text":  "Building n-gram models for sequence patterns"
                         }
                     ],
         "correctAnswers":  [
                                "D"
                            ],
-        "explanation":  "N-grams capture contiguous sequences of tokens, revealing common phrases and local patterns beyond individual word counts. They do not fully capture long-range semantic dependencies.",
-        "explanationVi":  "N-gram biểu diễn chuỗi token liền kề, giúp phát hiện cụm từ phổ biến và mẫu cục bộ ngoài tần suất từ đơn. Chúng không biểu diễn đầy đủ quan hệ ngữ nghĩa dài hạn."
+        "explanation":  "N-grams capture contiguous sequences of tokens, revealing common phrases and local patterns beyond individual word counts. They do not fully capture long-range semantic dependencies."
     },
     {
         "id":  "GENL-P03-018",
         "domain":  "Experimentation",
         "topic":  "Translation evaluation",
         "question":  "How is the performance of a Transformer model typically measured in translation applications?",
-        "questionVi":  "Hiệu năng của mô hình Transformer thường được đo lường như thế nào trong ứng dụng dịch máy?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Examining lexical variety in translations vs. sources",
-                            "textVi":  "Khảo sát mức độ đa dạng từ vựng của bản dịch so với văn bản nguồn"
+                            "text":  "Examining lexical variety in translations vs. sources"
                         },
                         {
                             "id":  "B",
-                            "text":  "Matching model outputs against human translations on benchmarks",
-                            "textVi":  "So sánh đầu ra của mô hình với bản dịch của con người trên benchmark"
+                            "text":  "Matching model outputs against human translations on benchmarks"
                         },
                         {
                             "id":  "C",
-                            "text":  "Checking consistency of style across text types",
-                            "textVi":  "Kiểm tra tính nhất quán về văn phong giữa các loại văn bản"
+                            "text":  "Checking consistency of style across text types"
                         },
                         {
                             "id":  "D",
-                            "text":  "Assessing syntactic depth vs. professional corpora",
-                            "textVi":  "Đánh giá độ sâu cú pháp so với các kho ngữ liệu chuyên nghiệp"
+                            "text":  "Assessing syntactic depth vs. professional corpora"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Reference-based evaluation compares candidate translations with human reference translations using metrics such as BLEU. Human assessment and other metrics may complement benchmark results.",
-        "explanationVi":  "Đánh giá dựa trên tham chiếu so sánh bản dịch sinh ra với bản dịch của con người bằng metric như BLEU. Đánh giá con người và các metric khác có thể bổ sung kết quả benchmark."
+        "explanation":  "Reference-based evaluation compares candidate translations with human reference translations using metrics such as BLEU. Human assessment and other metrics may complement benchmark results."
     },
     {
         "id":  "GENL-P03-019",
-        "domain":  "Core Machine Learning & AI Knowledge",
+        "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "Autoregressive generation",
         "question":  "What does an autoregressive language model forecast in sequence generation?",
-        "questionVi":  "Mô hình ngôn ngữ tự hồi quy (autoregressive) dự đoán điều gì khi sinh chuỗi?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Next token\u0027s probability based on prior tokens",
-                            "textVi":  "Xác suất của token tiếp theo dựa trên các token trước đó"
+                            "text":  "Next token\u0027s probability based on prior tokens"
                         },
                         {
                             "id":  "B",
-                            "text":  "Next token via sampling from historical ones",
-                            "textVi":  "Token tiếp theo bằng cách lấy mẫu từ các token trước đó"
+                            "text":  "Next token via sampling from historical ones"
                         },
                         {
                             "id":  "C",
-                            "text":  "Next token with recurrent or LSTM units only",
-                            "textVi":  "Token tiếp theo chỉ bằng các đơn vị recurrent hoặc LSTM"
+                            "text":  "Next token with recurrent or LSTM units only"
                         },
                         {
                             "id":  "D",
-                            "text":  "Next token considering both past and future",
-                            "textVi":  "Token tiếp theo dựa trên cả token quá khứ và tương lai"
+                            "text":  "Next token considering both past and future"
                         }
                     ],
         "correctAnswers":  [
                                "A"
                            ],
-        "explanation":  "Autoregressive models estimate a conditional next-token distribution given previous tokens. Sampling is one decoding method from that distribution, not sampling directly from the historical tokens; greedy decoding is also possible.",
-        "explanationVi":  "Mô hình tự hồi quy ước lượng phân phối xác suất có điều kiện của token tiếp theo dựa trên token trước đó. Sampling là một cách chọn từ phân phối đó, không phải lấy mẫu trực tiếp từ các token lịch sử; cũng có thể dùng greedy decoding."
+        "explanation":  "Autoregressive models estimate a conditional next-token distribution given previous tokens. Sampling is one decoding method from that distribution, not sampling directly from the historical tokens; greedy decoding is also possible."
     },
     {
         "id":  "GENL-P03-020",
         "domain":  "Data Analysis and Visualization",
         "topic":  "Embedding visualization",
         "question":  "In what scenarios are clustering and visualization methods like t-SNE or UMAP most useful?",
-        "questionVi":  "Trong tình huống nào các phương pháp phân cụm và trực quan hóa như t-SNE hoặc UMAP hữu ích nhất?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Dealing with and filling in missing data values",
-                            "textVi":  "Xử lý và điền các giá trị dữ liệu bị thiếu"
+                            "text":  "Dealing with and filling in missing data values"
                         },
                         {
                             "id":  "B",
-                            "text":  "Conducting regression for numerical predictions",
-                            "textVi":  "Thực hiện hồi quy để dự đoán giá trị số"
+                            "text":  "Conducting regression for numerical predictions"
                         },
                         {
                             "id":  "C",
-                            "text":  "Lowering data dimensions and plotting clusters visually",
-                            "textVi":  "Giảm chiều dữ liệu và trực quan hóa các nhóm"
+                            "text":  "Lowering data dimensions and plotting clusters visually"
                         },
                         {
                             "id":  "D",
-                            "text":  "Extracting and prioritizing key features",
-                            "textVi":  "Trích xuất và ưu tiên các đặc trưng quan trọng"
+                            "text":  "Extracting and prioritizing key features"
                         }
                     ],
         "correctAnswers":  [
                                "C"
                            ],
-        "explanation":  "t-SNE and UMAP are dimensionality-reduction methods commonly used for visualization of high-dimensional embeddings. They do not directly assign cluster labels; apparent clusters need validation.",
-        "explanationVi":  "t-SNE và UMAP là phương pháp giảm chiều thường dùng để trực quan hóa embedding nhiều chiều. Chúng không trực tiếp gán nhãn cụm; các cụm quan sát được cần được kiểm chứng."
+        "explanation":  "t-SNE and UMAP are dimensionality-reduction methods commonly used for visualization of high-dimensional embeddings. They do not directly assign cluster labels; apparent clusters need validation."
     },
     {
         "id":  "GENL-P03-021",
         "domain":  "Data Analysis and Visualization",
         "topic":  "Exploratory data analysis",
         "question":  "Why is performing EDA on the dataset crucial when adapting an LLM to a particular task?",
-        "questionVi":  "Tại sao thực hiện EDA trên tập dữ liệu lại quan trọng khi điều chỉnh LLM cho một tác vụ cụ thể?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "To identify data patterns and irregularities",
-                            "textVi":  "Phát hiện các mẫu và bất thường trong dữ liệu"
+                            "text":  "To identify data patterns and irregularities"
                         },
                         {
                             "id":  "B",
-                            "text":  "To choose the right learning rate",
-                            "textVi":  "Chọn learning rate phù hợp"
+                            "text":  "To choose the right learning rate"
                         },
                         {
                             "id":  "C",
-                            "text":  "To estimate fine-tuning compute needs",
-                            "textVi":  "Ước tính nhu cầu tính toán để fine-tune"
+                            "text":  "To estimate fine-tuning compute needs"
                         },
                         {
                             "id":  "D",
-                            "text":  "To set the ideal layer count",
-                            "textVi":  "Xác định số lớp lý tưởng"
+                            "text":  "To set the ideal layer count"
                         }
                     ],
         "correctAnswers":  [
                                "A"
                            ],
-        "explanation":  "EDA reveals class imbalance, missing values, duplicates, noise and distribution patterns. These findings inform data preparation and experimental design rather than directly determine model hyperparameters.",
-        "explanationVi":  "EDA phát hiện mất cân bằng lớp, dữ liệu thiếu, trùng lặp, nhiễu và mẫu phân phối. Kết quả hỗ trợ chuẩn bị dữ liệu và thiết kế thí nghiệm thay vì trực tiếp quyết định siêu tham số."
+        "explanation":  "EDA reveals class imbalance, missing values, duplicates, noise and distribution patterns. These findings inform data preparation and experimental design rather than directly determine model hyperparameters."
     },
     {
         "id":  "GENL-P03-022",
         "domain":  "Software Development",
         "topic":  "TensorRT and ONNX",
         "question":  "Which statement correctly characterizes TensorRT and ONNX?",
-        "questionVi":  "Phát biểu nào mô tả đúng TensorRT và ONNX?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "TensorRT for deployment, ONNX for model exchange",
-                            "textVi":  "TensorRT dùng để triển khai, ONNX dùng để trao đổi mô hình"
+                            "text":  "TensorRT for deployment, ONNX for model exchange"
                         },
                         {
                             "id":  "B",
-                            "text":  "TensorRT for deployment, ONNX for creation",
-                            "textVi":  "TensorRT dùng để triển khai, ONNX dùng để tạo mô hình"
+                            "text":  "TensorRT for deployment, ONNX for creation"
                         },
                         {
                             "id":  "C",
-                            "text":  "TensorRT for creation, ONNX for exchange",
-                            "textVi":  "TensorRT dùng để tạo mô hình, ONNX dùng để trao đổi mô hình"
+                            "text":  "TensorRT for creation, ONNX for exchange"
                         },
                         {
                             "id":  "D",
-                            "text":  "TensorRT for creation, ONNX for deployment",
-                            "textVi":  "TensorRT dùng để tạo mô hình, ONNX dùng để triển khai"
+                            "text":  "TensorRT for creation, ONNX for deployment"
                         }
                     ],
         "correctAnswers":  [
                                "A"
                            ],
-        "explanation":  "TensorRT optimizes and executes inference on supported NVIDIA GPUs; ONNX standardizes model interchange. ONNX is also frequently part of deployment pipelines, although it is not itself an inference engine.",
-        "explanationVi":  "TensorRT tối ưu và thực thi inference trên GPU NVIDIA được hỗ trợ; ONNX chuẩn hóa trao đổi mô hình. ONNX cũng thường nằm trong pipeline triển khai, dù bản thân nó không phải inference engine."
+        "explanation":  "TensorRT optimizes and executes inference on supported NVIDIA GPUs; ONNX standardizes model interchange. ONNX is also frequently part of deployment pipelines, although it is not itself an inference engine."
     },
     {
         "id":  "GENL-P03-023",
         "domain":  "Software Development",
         "topic":  "TensorRT optimization",
         "question":  "Select two optimization features offered by NVIDIA\u0027s TensorRT.",
-        "questionVi":  "Chọn hai tính năng tối ưu hóa do NVIDIA TensorRT cung cấp.",
         "difficulty":  "fundamental",
         "type":  "multiple",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Data augmentation",
-                            "textVi":  "Tăng cường dữ liệu (Data Augmentation)"
+                            "text":  "Data augmentation"
                         },
                         {
                             "id":  "B",
-                            "text":  "Variable learning rate",
-                            "textVi":  "Learning rate biến thiên"
+                            "text":  "Variable learning rate"
                         },
                         {
                             "id":  "C",
-                            "text":  "Multi-Stream Execution",
-                            "textVi":  "Thực thi đa luồng CUDA (Multi-Stream Execution)"
+                            "text":  "Multi-Stream Execution"
                         },
                         {
                             "id":  "D",
-                            "text":  "Layer Fusion",
-                            "textVi":  "Hợp nhất lớp (Layer Fusion)"
+                            "text":  "Layer Fusion"
                         },
                         {
                             "id":  "E",
-                            "text":  "Residual connections",
-                            "textVi":  "Kết nối tắt (Residual Connections)"
+                            "text":  "Residual connections"
                         }
                     ],
         "correctAnswers":  [
                                "C",
                                "D"
                            ],
-        "explanation":  "Layer fusion combines compatible operations to reduce overhead. Multi-stream execution enables concurrent work when GPU resources and scheduling permit. The other options concern data, training or architecture.",
-        "explanationVi":  "Layer Fusion hợp nhất phép toán tương thích để giảm overhead. Multi-Stream Execution cho phép thực thi đồng thời khi tài nguyên GPU và lập lịch cho phép. Các lựa chọn còn lại thuộc dữ liệu, huấn luyện hoặc kiến trúc."
+        "explanation":  "Layer fusion combines compatible operations to reduce overhead. Multi-stream execution enables concurrent work when GPU resources and scheduling permit. The other options concern data, training or architecture."
     },
     {
         "id":  "GENL-P03-024",
         "domain":  "Software Development",
         "topic":  "Subword tokenization",
         "question":  "Why is subword tokenization (like BPE) preferred over word-based methods when preparing text for LLM fine-tuning, especially for uncommon words?",
-        "questionVi":  "Vì sao tokenization theo đơn vị từ con (như BPE) được ưu tiên hơn phương pháp theo từ khi chuẩn bị văn bản để fine-tune LLM, đặc biệt với từ hiếm?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Eliminating punctuation to streamline inputs",
-                            "textVi":  "Loại bỏ dấu câu để đơn giản hóa đầu vào"
+                            "text":  "Eliminating punctuation to streamline inputs"
                         },
                         {
                             "id":  "B",
-                            "text":  "Splitting words into sub-units for better generalization",
-                            "textVi":  "Chia từ thành các đơn vị nhỏ hơn để tăng khả năng khái quát hóa"
+                            "text":  "Splitting words into sub-units for better generalization"
                         },
                         {
                             "id":  "C",
-                            "text":  "Fixing vocabulary size to avoid overflow",
-                            "textVi":  "Cố định kích thước vocabulary để tránh tràn"
+                            "text":  "Fixing vocabulary size to avoid overflow"
                         },
                         {
                             "id":  "D",
-                            "text":  "Simplifying computation by removing embeddings",
-                            "textVi":  "Đơn giản hóa tính toán bằng cách loại bỏ embedding"
+                            "text":  "Simplifying computation by removing embeddings"
                         }
                     ],
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Subword tokenization represents rare words with reusable units, reducing OOV problems while balancing vocabulary and sequence length. A trained tokenizer typically has a fixed vocabulary; complete coverage depends on its design.",
-        "explanationVi":  "Subword tokenization biểu diễn từ hiếm bằng các đơn vị tái sử dụng, giảm vấn đề OOV đồng thời cân bằng vocabulary và độ dài chuỗi. Tokenizer đã huấn luyện thường có vocabulary cố định; khả năng bao phủ hoàn toàn tùy thiết kế."
+        "explanation":  "Subword tokenization represents rare words with reusable units, reducing OOV problems while balancing vocabulary and sequence length. A trained tokenizer typically has a fixed vocabulary; complete coverage depends on its design."
     },
     {
         "id":  "GENL-P03-025",
-        "domain":  "Core Machine Learning & AI Knowledge",
+        "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "Layer normalization",
         "question":  "What makes layer normalization vital in Transformer-based architectures?",
-        "questionVi":  "Điều gì khiến Layer Normalization quan trọng trong kiến trúc dựa trên Transformer?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Improving generalization to unseen data",
-                            "textVi":  "Cải thiện khả năng khái quát hóa trên dữ liệu chưa từng thấy"
+                            "text":  "Improving generalization to unseen data"
                         },
                         {
                             "id":  "B",
-                            "text":  "Reducing model size for storage",
-                            "textVi":  "Giảm kích thước mô hình để lưu trữ"
+                            "text":  "Reducing model size for storage"
                         },
                         {
                             "id":  "C",
-                            "text":  "Stabilizing training by normalizing feature inputs",
-                            "textVi":  "Ổn định huấn luyện bằng cách chuẩn hóa các đặc trưng đầu vào"
+                            "text":  "Stabilizing training by normalizing feature inputs"
                         },
                         {
                             "id":  "D",
-                            "text":  "Adding sequence position details",
-                            "textVi":  "Bổ sung thông tin vị trí trong chuỗi"
+                            "text":  "Adding sequence position details"
                         }
                     ],
         "correctAnswers":  [
                                "C"
                            ],
-        "explanation":  "Layer normalization normalizes activations across feature dimensions for each example/token in typical Transformers, improving training stability. It does not encode token position or guarantee elimination of gradient problems.",
-        "explanationVi":  "Layer Normalization chuẩn hóa activation theo chiều đặc trưng của mỗi mẫu/token trong Transformer điển hình, giúp huấn luyện ổn định. Nó không mã hóa vị trí token hay bảo đảm loại bỏ mọi vấn đề gradient."
+        "explanation":  "Layer normalization normalizes activations across feature dimensions for each example/token in typical Transformers, improving training stability. It does not encode token position or guarantee elimination of gradient problems."
     }
 ];
