@@ -1,0 +1,1440 @@
+[
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 1,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "A multi-node AI cluster must share small configuration files and scripts. Which storage is most appropriate?",
+    "questionVi": "Cụm AI nhiều node cần chia sẻ file cấu hình và script nhỏ. Loại lưu trữ nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Local NVMe per node",
+        "textVi": "NVMe riêng từng node"
+      },
+      {
+        "id": "B",
+        "text": "Network File System (NFS)",
+        "textVi": "Hệ thống tệp qua mạng"
+      },
+      {
+        "id": "C",
+        "text": "GPU HBM",
+        "textVi": "Bộ nhớ HBM trên GPU"
+      },
+      {
+        "id": "D",
+        "text": "TensorRT engine storage",
+        "textVi": "Lưu TensorRT engine"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-001",
+    "topic": "Shared configuration storage",
+    "domain": "Software Development",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "NFS provides a shared file namespace accessible by multiple nodes, suitable for small configuration files and scripts. Local NVMe is node-local; GPU HBM is device memory; a TensorRT engine is an artifact, not a shared filesystem.",
+    "explanationVi": "NFS cung cấp hệ thống tệp dùng chung giữa các node, phù hợp chia sẻ cấu hình và script nhỏ. NVMe cục bộ không tự chia sẻ tệp; HBM là bộ nhớ GPU; TensorRT engine là artifact chứ không phải hệ thống tệp. Không suy rộng rằng NFS luôn tốt nhất cho dữ liệu huấn luyện lớn."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 2,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "A trained recommender produces suggestions for new purchase data without updating weights. What process is this?",
+    "questionVi": "Mô hình gợi ý đã train tạo đề xuất từ dữ liệu mua hàng mới mà không cập nhật weights. Đây là quá trình gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Training",
+        "textVi": "Huấn luyện"
+      },
+      {
+        "id": "B",
+        "text": "Data labeling",
+        "textVi": "Gán nhãn dữ liệu"
+      },
+      {
+        "id": "C",
+        "text": "Inference",
+        "textVi": "Suy luận"
+      },
+      {
+        "id": "D",
+        "text": "Algorithm development",
+        "textVi": "Phát triển thuật toán"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-002",
+    "topic": "Inference",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Using learned weights to produce predictions on new inputs is inference. Training updates parameters; labeling supplies targets; algorithm development defines the method.",
+    "explanationVi": "Dùng trọng số đã học để dự đoán trên dữ liệu mới là inference. Training cập nhật tham số, labeling tạo nhãn, còn phát triển thuật toán xây dựng phương pháp xử lý."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 3,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "A model pretrained on broad data can be adapted to summarization and question answering. What is it?",
+    "questionVi": "Mô hình pretrain trên dữ liệu rộng có thể thích nghi với tóm tắt và hỏi đáp. Đó là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Foundation model",
+        "textVi": "Mô hình nền tảng"
+      },
+      {
+        "id": "B",
+        "text": "Rule engine",
+        "textVi": "Hệ thống luật"
+      },
+      {
+        "id": "C",
+        "text": "Input validator",
+        "textVi": "Bộ kiểm tra input"
+      },
+      {
+        "id": "D",
+        "text": "Storage orchestrator",
+        "textVi": "Điều phối lưu trữ"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-003",
+    "topic": "Foundation models",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "A foundation model is pretrained on broad data and can be adapted to multiple downstream tasks. Rule engines, validators and storage orchestrators do not have that defining learning capability.",
+    "explanationVi": "Foundation model được tiền huấn luyện trên dữ liệu rộng và có thể thích nghi với nhiều tác vụ hạ nguồn. Hệ thống luật, bộ kiểm tra đầu vào và điều phối lưu trữ không có đặc trưng học này."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 4,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "Which Transformer mechanism provides token order or position information?",
+    "questionVi": "Cơ chế Transformer nào cung cấp thông tin thứ tự/vị trí token?",
+    "options": [
+      {
+        "id": "A",
+        "text": "BLEU"
+      },
+      {
+        "id": "B",
+        "text": "Knowledge distillation",
+        "textVi": "Chưng cất tri thức"
+      },
+      {
+        "id": "C",
+        "text": "Cross-validation",
+        "textVi": "Kiểm định chéo"
+      },
+      {
+        "id": "D",
+        "text": "Positional encoding",
+        "textVi": "Mã hóa vị trí"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-004",
+    "topic": "Positional encoding",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Positional information lets a Transformer account for token order. BLEU evaluates text, distillation transfers model behavior, and cross-validation estimates generalization.",
+    "explanationVi": "Positional encoding đưa thông tin vị trí/thứ tự vào Transformer. BLEU đánh giá văn bản, distillation truyền tri thức giữa mô hình, còn cross-validation đánh giá khả năng tổng quát hóa."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 5,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "Users are randomly assigned to Model A or B to compare live production performance. Which method?",
+    "questionVi": "Người dùng được chia ngẫu nhiên cho Model A hoặc B để so sánh hiệu năng production. Phương pháp nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "K-fold cross-validation"
+      },
+      {
+        "id": "B",
+        "text": "A/B testing",
+        "textVi": "Thử nghiệm A/B"
+      },
+      {
+        "id": "C",
+        "text": "Cosine similarity"
+      },
+      {
+        "id": "D",
+        "text": "BLEU evaluation"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-005",
+    "topic": "A/B testing",
+    "domain": "Experimentation",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Randomly assigning live users to variants is an online A/B test. Cross-validation evaluates data folds offline; cosine similarity measures vector similarity; BLEU evaluates translation overlap.",
+    "explanationVi": "Chia ngẫu nhiên người dùng thật vào hai biến thể là A/B testing. Cross-validation đánh giá các fold dữ liệu; cosine similarity đo độ tương đồng vector; BLEU đo mức khớp bản dịch. Cần xác định trước chỉ số và đơn vị phân nhóm để so sánh công bằng."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 6,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "A student learns from a larger teacher model's predictions and confidence information. Which technique?",
+    "questionVi": "Student model học từ dự đoán và confidence của teacher model lớn hơn. Kỹ thuật nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prompt engineering"
+      },
+      {
+        "id": "B",
+        "text": "RAG"
+      },
+      {
+        "id": "C",
+        "text": "Knowledge distillation",
+        "textVi": "Chưng cất tri thức"
+      },
+      {
+        "id": "D",
+        "text": "A/B testing"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-006",
+    "topic": "Knowledge distillation",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Distillation trains a student using a teacher's outputs, often soft probability targets. Prompting and RAG supply context at inference; A/B testing compares variants.",
+    "explanationVi": "Knowledge distillation huấn luyện student từ đầu ra teacher, thường dùng phân phối xác suất mềm. Prompting và RAG cung cấp ngữ cảnh khi suy luận; A/B testing so sánh các biến thể."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 7,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "Which standard supports model interchange from PyTorch to compatible inference environments?",
+    "questionVi": "Chuẩn nào hỗ trợ trao đổi model từ PyTorch sang môi trường inference tương thích?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ONNX"
+      },
+      {
+        "id": "B",
+        "text": "ROUGE"
+      },
+      {
+        "id": "C",
+        "text": "NFS"
+      },
+      {
+        "id": "D",
+        "text": "ReLU"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-007",
+    "topic": "ONNX interoperability",
+    "domain": "Software Development",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "ONNX is a model interchange format supported by compatible frameworks and runtimes. Operator support must still be checked; export alone does not guarantee faster inference. ROUGE is a metric, NFS a filesystem, and ReLU an activation.",
+    "explanationVi": "ONNX là định dạng trao đổi mô hình giữa framework và runtime tương thích. Cần kiểm tra hỗ trợ operator; chỉ export ONNX không bảo đảm tăng tốc. ROUGE là chỉ số, NFS là hệ thống tệp, ReLU là hàm kích hoạt."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 8,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "Which Triton feature combines compatible inference requests into batches automatically?",
+    "questionVi": "Tính năng Triton nào tự động gom các inference request tương thích thành batch?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NGC Catalog"
+      },
+      {
+        "id": "B",
+        "text": "Positional encoding"
+      },
+      {
+        "id": "C",
+        "text": "Confidential Computing"
+      },
+      {
+        "id": "D",
+        "text": "Dynamic batching",
+        "textVi": "Gom batch động"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-008",
+    "topic": "Triton dynamic batching",
+    "domain": "Software Development",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Triton dynamic batching combines compatible inference requests into batches. It can improve throughput, while queue delay must be measured against latency goals. The other options are not request batchers.",
+    "explanationVi": "Dynamic batching của Triton gom các request suy luận tương thích thành batch. Có thể tăng thông lượng nhưng thời gian chờ gom batch phải được cân đối với mục tiêu độ trễ. Các lựa chọn khác không thực hiện chức năng gom request."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 9,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "Which concept tracks data origin and processing history for traceability?",
+    "questionVi": "Khái niệm nào theo dõi nguồn gốc và lịch sử xử lý dữ liệu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hyperparameter tuning"
+      },
+      {
+        "id": "B",
+        "text": "Data lineage",
+        "textVi": "Truy vết nguồn gốc dữ liệu"
+      },
+      {
+        "id": "C",
+        "text": "Dynamic batching"
+      },
+      {
+        "id": "D",
+        "text": "Quantization"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-009",
+    "topic": "Data lineage",
+    "domain": "Trustworthy AI",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Data lineage records data origins and transformations for traceability and auditing. It does not by itself prove that generated content is true. Tuning, batching and quantization serve different purposes.",
+    "explanationVi": "Data lineage ghi nguồn gốc và quá trình biến đổi dữ liệu để truy vết, kiểm toán. Nó không tự chứng minh nội dung AI sinh ra là đúng. Tuning, batching và quantization giải quyết các mục tiêu khác."
+  },
+  {
+    "sourceSet": 2,
+    "sourceQuestion": 10,
+    "sourceLevel": "INTERMEDIATE",
+    "question": "Gradients become extremely small during backpropagation in a deep network. What is this?",
+    "questionVi": "Gradient trở nên cực nhỏ khi backpropagation trong mạng sâu. Hiện tượng gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Over-sampling"
+      },
+      {
+        "id": "B",
+        "text": "Data augmentation"
+      },
+      {
+        "id": "C",
+        "text": "Vanishing gradients",
+        "textVi": "Tiêu biến gradient"
+      },
+      {
+        "id": "D",
+        "text": "Forward diffusion"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-010",
+    "topic": "Vanishing gradients",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "explanation": "Vanishing gradients are gradients that become very small as they propagate backward, making learning in earlier layers difficult. Sampling, augmentation and forward diffusion describe different processes.",
+    "explanationVi": "Vanishing gradients xảy ra khi gradient rất nhỏ trong quá trình lan truyền ngược, làm các tầng trước khó học. Over-sampling, augmentation và forward diffusion không mô tả hiện tượng này."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 1,
+    "sourceLevel": "ADVANCED",
+    "question": "A multi-node GPU cluster has enough compute, but GPUs wait for data because shared storage read throughput is insufficient. What should be prioritized?",
+    "questionVi": "Cụm GPU đủ compute nhưng GPU phải chờ dữ liệu vì shared storage thiếu read throughput. Ưu tiên gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add GPUs",
+        "textVi": "Thêm GPU"
+      },
+      {
+        "id": "B",
+        "text": "Increase model layers",
+        "textVi": "Tăng layer"
+      },
+      {
+        "id": "C",
+        "text": "Improve storage I/O or caching",
+        "textVi": "Cải thiện I/O hoặc cache"
+      },
+      {
+        "id": "D",
+        "text": "Increase temperature",
+        "textVi": "Tăng temperature"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-011",
+    "topic": "Storage bottlenecks",
+    "domain": "Software Development",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "When GPUs wait for input and storage throughput is insufficient, improving storage I/O or caching targets the measured bottleneck. More compute or layers does not fix data starvation; temperature controls decoding randomness.",
+    "explanationVi": "GPU chờ dữ liệu do thiếu thông lượng đọc thì cần cải thiện I/O hoặc caching. Thêm GPU hay layer không trực tiếp sửa nút thắt; temperature điều khiển tính ngẫu nhiên khi sinh văn bản. Cần đo lại throughput và mức sử dụng GPU sau tối ưu."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 2,
+    "sourceLevel": "ADVANCED",
+    "question": "Thousands of manually written recommendation rules are difficult to maintain as customer behavior changes. What ML alternative fits?",
+    "questionVi": "Hàng nghìn luật gợi ý thủ công khó bảo trì khi hành vi khách hàng đổi. Cách tiếp cận ML nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Train a model on customer and purchase data",
+        "textVi": "Train model từ dữ liệu khách hàng/giao dịch"
+      },
+      {
+        "id": "B",
+        "text": "Write more rules",
+        "textVi": "Viết thêm luật"
+      },
+      {
+        "id": "C",
+        "text": "Store records on GPUs without training",
+        "textVi": "Lưu record trên GPU không train"
+      },
+      {
+        "id": "D",
+        "text": "Use a fixed alphabetical list",
+        "textVi": "Dùng danh sách alphabet cố định"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-012",
+    "topic": "Learning recommendation patterns",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Training on customer and purchase data can learn patterns that are hard to maintain as manual rules. Data storage alone does not learn; more fixed rules retain the maintenance problem. Training still needs suitable targets and evaluation.",
+    "explanationVi": "Mô hình học từ dữ liệu khách hàng/giao dịch có thể tìm quy luật khó duy trì bằng luật thủ công. Chỉ lưu dữ liệu không tạo ra việc học; thêm luật cố định vẫn giữ gánh nặng bảo trì. Cần chọn mục tiêu học và cách đánh giá phù hợp."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 3,
+    "sourceLevel": "ADVANCED",
+    "question": "Which technique learns word vectors where semantically related words can have similar representations?",
+    "questionVi": "Kỹ thuật nào học vector từ để các từ liên quan ngữ nghĩa có biểu diễn gần nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One-hot only",
+        "textVi": "Chỉ one-hot"
+      },
+      {
+        "id": "B",
+        "text": "Expand vocabulary only",
+        "textVi": "Chỉ tăng vocabulary"
+      },
+      {
+        "id": "C",
+        "text": "Fixed regex",
+        "textVi": "Regex cố định"
+      },
+      {
+        "id": "D",
+        "text": "Word2Vec embedding"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-013",
+    "topic": "Word2Vec embeddings",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Word2Vec learns dense word vectors from contextual co-occurrence, so related words can have similar representations. One-hot vectors do not learn semantic proximity; vocabulary expansion and regex alone do not learn embeddings.",
+    "explanationVi": "Word2Vec học vector từ dày đặc qua ngữ cảnh đồng xuất hiện, nên các từ liên quan có thể gần nhau. One-hot không tự học độ gần ngữ nghĩa; tăng từ vựng hay regex không thay thế việc học embedding. Độ gần còn phụ thuộc dữ liệu và thước đo."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 4,
+    "sourceLevel": "ADVANCED",
+    "question": "A Transformer learns different token relationships in multiple representation subspaces within one attention layer. Which mechanism?",
+    "questionVi": "Transformer học các quan hệ token khác nhau trong nhiều không gian biểu diễn ở cùng attention layer. Cơ chế nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Linear regression instead of attention"
+      },
+      {
+        "id": "B",
+        "text": "Multi-head attention"
+      },
+      {
+        "id": "C",
+        "text": "Remove attention and retain positions only"
+      },
+      {
+        "id": "D",
+        "text": "Increase storage bandwidth"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-014",
+    "topic": "Multi-head attention",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Multiple attention heads learn different projections and can capture different token relationships within one layer. Replacing attention, retaining positions alone or increasing storage bandwidth does not implement this mechanism.",
+    "explanationVi": "Multi-head attention dùng nhiều phép chiếu và attention head để học các quan hệ token khác nhau trong cùng tầng. Các head không được bảo đảm luôn có vai trò ngữ nghĩa tách biệt. Ba lựa chọn còn lại không triển khai cơ chế này."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 5,
+    "sourceLevel": "ADVANCED",
+    "question": "Model A scores highest but is costly and unreliable; Model B is slightly less accurate but meets cost, deployment and reliability constraints. Best decision?",
+    "questionVi": "Model A điểm cao nhất nhưng đắt và thiếu ổn định; Model B accuracy thấp hơn chút nhưng đáp ứng chi phí, triển khai, độ tin cậy. Chọn thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Always choose highest benchmark"
+      },
+      {
+        "id": "B",
+        "text": "Choose largest model"
+      },
+      {
+        "id": "C",
+        "text": "Balance performance, cost, deployment and reliability"
+      },
+      {
+        "id": "D",
+        "text": "Choose newest regardless of needs"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-015",
+    "topic": "Model selection trade-offs",
+    "domain": "Experimentation",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Model selection must balance task quality with cost, deployability and reliability constraints. A model that fails required constraints is unsuitable even if its benchmark score is higher.",
+    "explanationVi": "Chọn mô hình phải cân bằng chất lượng tác vụ, chi phí, khả năng triển khai và độ tin cậy. Với giả định B đáp ứng yêu cầu, điểm benchmark cao hơn không đủ để chọn A khi A vi phạm ràng buộc."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 6,
+    "sourceLevel": "ADVANCED",
+    "question": "A financial assistant needs current internal policies without continual base-model retraining. Which approach?",
+    "questionVi": "Trợ lý tài chính cần chính sách nội bộ mới nhất mà không train lại base model liên tục. Cách nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Train from scratch after every update"
+      },
+      {
+        "id": "B",
+        "text": "Zero-shot without documents"
+      },
+      {
+        "id": "C",
+        "text": "Increase temperature"
+      },
+      {
+        "id": "D",
+        "text": "RAG retrieving current documents"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-016",
+    "topic": "RAG for current policies",
+    "domain": "Software Development",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "RAG retrieves current documents into the model context without repeatedly retraining base weights. The index must be refreshed and access controlled. Prompting without documents or higher temperature does not supply current policies.",
+    "explanationVi": "RAG truy xuất chính sách hiện hành vào ngữ cảnh mà không phải liên tục train lại trọng số nền. Cần cập nhật chỉ mục và kiểm soát quyền truy cập; RAG không tự bảo đảm đúng. Zero-shot thiếu tài liệu và tăng temperature không cung cấp chính sách mới."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 7,
+    "sourceLevel": "ADVANCED",
+    "question": "A model is too large for deployment; reduce numerical precision of weights/activations to save memory. Which technique?",
+    "questionVi": "Model quá lớn để triển khai; giảm độ chính xác số của weights/activations để tiết kiệm memory. Kỹ thuật nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Quantization"
+      },
+      {
+        "id": "B",
+        "text": "Data labeling"
+      },
+      {
+        "id": "C",
+        "text": "Cross-validation"
+      },
+      {
+        "id": "D",
+        "text": "Word-frequency analysis"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-017",
+    "topic": "Quantization",
+    "domain": "Software Development",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Quantization reduces numerical precision of weights and/or activations to reduce memory use. Speed and quality depend on hardware and quantization choices and must be evaluated. The other options do not reduce numerical precision.",
+    "explanationVi": "Quantization giảm độ chính xác số của trọng số và/hoặc activation để tiết kiệm bộ nhớ. Hiệu năng và chất lượng phụ thuộc phần cứng, cách lượng tử hóa và cần được đo lại. Labeling, cross-validation, đếm từ không thực hiện việc này."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 8,
+    "sourceLevel": "ADVANCED",
+    "question": "A serving system exists; optimize neural-network execution on NVIDIA GPUs, not API routing. Which technology?",
+    "questionVi": "Đã có serving; cần tối ưu thực thi neural network trên NVIDIA GPU, không phải API routing. Công nghệ nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NGC Catalog"
+      },
+      {
+        "id": "B",
+        "text": "TensorRT"
+      },
+      {
+        "id": "C",
+        "text": "DGX hardware"
+      },
+      {
+        "id": "D",
+        "text": "LangChain"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-018",
+    "topic": "TensorRT inference optimization",
+    "domain": "Software Development",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "TensorRT optimizes trained neural networks and provides an inference runtime for supported NVIDIA GPUs. NGC distributes artifacts, DGX is a computing platform, and LangChain orchestrates application components.",
+    "explanationVi": "TensorRT tối ưu mạng đã huấn luyện và cung cấp runtime suy luận cho GPU NVIDIA được hỗ trợ. NGC phân phối artifact; DGX là nền tảng tính toán; LangChain điều phối thành phần ứng dụng. Tối ưu thực thi cần phân biệt với điều phối request."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 9,
+    "sourceLevel": "ADVANCED",
+    "question": "A chatbot must enforce denied-topic policies and filter sensitive input/output. Which NVIDIA solution?",
+    "questionVi": "Chatbot phải thực thi chính sách chủ đề cấm và lọc thông tin nhạy cảm input/output. Giải pháp NVIDIA nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "RAPIDS"
+      },
+      {
+        "id": "B",
+        "text": "NGC Catalog"
+      },
+      {
+        "id": "C",
+        "text": "NeMo Guardrails"
+      },
+      {
+        "id": "D",
+        "text": "TensorRT"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-019",
+    "topic": "NeMo Guardrails",
+    "domain": "Trustworthy AI",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "NeMo Guardrails supports programmable controls for LLM application inputs, outputs and dialog behavior. Policies and detectors require configuration and evaluation; they do not guarantee perfect filtering. The other tools address analytics, distribution or inference execution.",
+    "explanationVi": "NeMo Guardrails hỗ trợ kiểm soát đầu vào, đầu ra và luồng hội thoại ứng dụng LLM. Cần cấu hình chính sách và đánh giá bộ phát hiện; không bảo đảm lọc tuyệt đối. RAPIDS, NGC và TensorRT có chức năng khác."
+  },
+  {
+    "sourceSet": 3,
+    "sourceQuestion": 10,
+    "sourceLevel": "ADVANCED",
+    "question": "A diffusion model adds noise during training and denoises from noise during generation. Which statement is correct?",
+    "questionVi": "Diffusion model thêm nhiễu khi train và khử nhiễu từ noise khi sinh. Nhận định nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Both are forward diffusion"
+      },
+      {
+        "id": "B",
+        "text": "Training reverse, generation forward"
+      },
+      {
+        "id": "C",
+        "text": "Forward removes noise; reverse adds noise"
+      },
+      {
+        "id": "D",
+        "text": "Forward adds noise; reverse denoises"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-020",
+    "topic": "Diffusion processes",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Forward diffusion progressively adds noise; generation uses a learned reverse denoising process. Training learns that reverse process from noisy examples, so it is incomplete to describe training as only adding noise.",
+    "explanationVi": "Forward diffusion thêm nhiễu dần; quá trình reverse dùng mô hình đã học để khử nhiễu khi sinh mẫu. Trong huấn luyện, mô hình học khử nhiễu từ mẫu bị làm nhiễu, không phải chỉ thêm nhiễu. A, B và C đảo sai vai trò hai quá trình."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 1,
+    "sourceLevel": "ADVANCED",
+    "question": "GPU temperatures rise and clock speeds fall during long training; network and storage are normal. What should be checked first?",
+    "questionVi": "Nhiệt độ GPU tăng và clock giảm khi train dài; network/storage bình thường. Kiểm tra gì trước?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Object storage capacity"
+      },
+      {
+        "id": "B",
+        "text": "Model parameter count"
+      },
+      {
+        "id": "C",
+        "text": "Cooling and thermal management",
+        "textVi": "Làm mát/quản lý nhiệt"
+      },
+      {
+        "id": "D",
+        "text": "Embedding dimensions"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-021",
+    "topic": "Thermal throttling",
+    "domain": "Software Development",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Rising GPU temperature together with falling clocks suggests thermal throttling. Check cooling, airflow and thermal management first, while confirming with telemetry. Storage capacity and embedding size do not directly explain this evidence.",
+    "explanationVi": "Nhiệt độ GPU tăng kèm xung giảm gợi ý thermal throttling; nên kiểm tra làm mát, luồng khí và quản lý nhiệt trước, rồi xác nhận bằng telemetry. Đây là chẩn đoán theo dấu hiệu, không khẳng định mọi trường hợp giảm xung đều do nhiệt."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 2,
+    "sourceLevel": "ADVANCED",
+    "question": "After linear regression training, learned coefficients and bias are stored. What do they represent?",
+    "questionVi": "Sau train linear regression, coefficients và bias được lưu. Chúng đại diện cho gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Learned model parameters",
+        "textVi": "Tham số model đã học"
+      },
+      {
+        "id": "B",
+        "text": "Algorithm procedural steps",
+        "textVi": "Các bước thuật toán"
+      },
+      {
+        "id": "C",
+        "text": "Only preselected hyperparameters",
+        "textVi": "Chỉ hyperparameter chọn trước"
+      },
+      {
+        "id": "D",
+        "text": "Validation labels",
+        "textVi": "Nhãn validation"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-022",
+    "topic": "Learned parameters",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Linear regression coefficients and bias are fitted model parameters. They differ from procedural algorithm steps, preselected hyperparameters and validation labels.",
+    "explanationVi": "Hệ số và bias được học khi fit hồi quy tuyến tính là tham số mô hình. Chúng khác các bước thuật toán, hyperparameter được chọn trước và nhãn validation."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 3,
+    "sourceLevel": "ADVANCED",
+    "question": "A system classifies tickets into fixed categories; now it must create original context-specific natural-language responses. What capability is needed?",
+    "questionVi": "Hệ thống phân ticket vào nhóm cố định; nay cần tạo câu trả lời ngôn ngữ tự nhiên mới theo ngữ cảnh. Năng lực nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only unsupervised clustering"
+      },
+      {
+        "id": "B",
+        "text": "Storage optimization"
+      },
+      {
+        "id": "C",
+        "text": "Only rule-based routing"
+      },
+      {
+        "id": "D",
+        "text": "Generative AI content creation"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-023",
+    "topic": "Generative AI",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Creating new context-dependent natural-language responses requires generative capability. Classification and routing choose categories; clustering and storage optimization do not directly generate responses.",
+    "explanationVi": "Tạo câu trả lời ngôn ngữ tự nhiên mới theo ngữ cảnh cần khả năng sinh nội dung của Generative AI. Phân loại/định tuyến chọn nhóm; phân cụm và tối ưu lưu trữ không trực tiếp sinh câu trả lời."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 4,
+    "sourceLevel": "ADVANCED",
+    "question": "A translation architecture has a source-sequence encoder and a decoder generating target tokens sequentially. Which Transformer type?",
+    "questionVi": "Kiến trúc dịch có encoder cho chuỗi nguồn và decoder sinh token đích tuần tự. Loại Transformer nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Encoder-only (BERT)"
+      },
+      {
+        "id": "B",
+        "text": "Encoder–Decoder (T5/BART)"
+      },
+      {
+        "id": "C",
+        "text": "Decoder-only without separate encoder"
+      },
+      {
+        "id": "D",
+        "text": "K-Means"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-024",
+    "topic": "Encoder-decoder Transformers",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "An encoder-decoder Transformer encodes the source and conditions target generation on that representation, typically through cross-attention. BERT is encoder-only; a decoder-only model lacks the separate encoder described.",
+    "explanationVi": "Transformer encoder-decoder mã hóa chuỗi nguồn và dùng biểu diễn đó để điều kiện hóa việc sinh chuỗi đích, thường qua cross-attention. BERT chỉ có encoder; decoder-only không có encoder riêng như mô tả; K-means là phân cụm."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 5,
+    "sourceLevel": "ADVANCED",
+    "question": "For translation use precision-oriented n-gram overlap; for summarization use recall-oriented reference coverage. Which metric pairing?",
+    "questionVi": "Dịch máy dùng n-gram overlap thiên precision; tóm tắt dùng độ bao phủ thiên recall. Cặp metric nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Translation ROUGE; summary BLEU"
+      },
+      {
+        "id": "B",
+        "text": "Translation BLEU; summary ROUGE"
+      },
+      {
+        "id": "C",
+        "text": "Translation cosine; summary accuracy"
+      },
+      {
+        "id": "D",
+        "text": "Translation A/B; summary cross-validation"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-025",
+    "topic": "BLEU and ROUGE",
+    "domain": "Experimentation",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "BLEU is conventionally used for translation with modified n-gram precision and a brevity penalty. ROUGE is commonly used for summarization overlap/coverage. ROUGE also has precision and F-score variants; neither metric fully measures semantic quality.",
+    "explanationVi": "BLEU thường dùng cho dịch máy, dựa trên modified n-gram precision và brevity penalty. ROUGE thường dùng cho tóm tắt và độ bao phủ tham chiếu, nhưng cũng có biến thể precision/F-score. Không nên coi mọi ROUGE là recall thuần hoặc hai chỉ số là đánh giá đầy đủ ngữ nghĩa."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 6,
+    "sourceLevel": "ADVANCED",
+    "question": "A prompt includes three input-output examples; model follows format without weight updates or retrieval. Which technique?",
+    "questionVi": "Prompt có ba cặp input-output; model theo format mà không cập nhật weights hay retrieval. Kỹ thuật nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Full fine-tuning"
+      },
+      {
+        "id": "B",
+        "text": "RAG"
+      },
+      {
+        "id": "C",
+        "text": "Knowledge distillation"
+      },
+      {
+        "id": "D",
+        "text": "Few-shot prompting"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-026",
+    "topic": "Few-shot prompting",
+    "domain": "Software Development",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Providing a few input-output demonstrations in the prompt without weight updates is few-shot prompting. Fine-tuning and distillation update weights; RAG retrieves external context rather than being defined by demonstrations.",
+    "explanationVi": "Đưa vài cặp ví dụ input-output vào prompt mà không cập nhật trọng số là few-shot prompting. Fine-tuning và distillation huấn luyện trọng số; đặc trưng của RAG là truy xuất tài liệu, không phải số ví dụ trong prompt."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 7,
+    "sourceLevel": "ADVANCED",
+    "question": "Training loss decreases but validation loss rises and validation performance worsens. Diagnosis/action?",
+    "questionVi": "Training loss giảm nhưng validation loss tăng và hiệu năng validation xấu đi. Chẩn đoán/hành động?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Continue because training loss is lower"
+      },
+      {
+        "id": "B",
+        "text": "Possible overfitting; consider early stopping/regularization"
+      },
+      {
+        "id": "C",
+        "text": "Replace storage"
+      },
+      {
+        "id": "D",
+        "text": "Increase epochs indefinitely"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-027",
+    "topic": "Overfitting",
+    "domain": "Experimentation",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Lower training loss with worsening validation performance suggests overfitting. Early stopping or regularization may help; verify validation quality and preserve the final test set. More epochs can worsen the problem.",
+    "explanationVi": "Training loss giảm trong khi validation xấu đi là dấu hiệu có thể overfit. Cân nhắc early stopping/regularization, kiểm tra tập validation và giữ riêng test cuối. Train thêm vô hạn hay thay storage không trực tiếp xử lý vấn đề này."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 8,
+    "sourceLevel": "ADVANCED",
+    "question": "A pandas user needs GPU DataFrame filtering, joins and group-by. Which RAPIDS library?",
+    "questionVi": "Người dùng pandas cần GPU DataFrame filtering, join, group-by. Thư viện RAPIDS nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "cuDF"
+      },
+      {
+        "id": "B",
+        "text": "cuML"
+      },
+      {
+        "id": "C",
+        "text": "cuGraph"
+      },
+      {
+        "id": "D",
+        "text": "TensorRT"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-028",
+    "topic": "cuDF DataFrames",
+    "domain": "Data Analysis and Visualization",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "cuDF provides GPU DataFrame operations such as filtering, joins and group-by. cuML provides machine learning, cuGraph graph analytics, and TensorRT inference optimization. Check operation support and available device memory.",
+    "explanationVi": "cuDF cung cấp thao tác DataFrame trên GPU như lọc, join và group-by. cuML phục vụ ML, cuGraph phân tích đồ thị, TensorRT tối ưu suy luận. Cần kiểm tra hỗ trợ API và dung lượng bộ nhớ GPU."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 9,
+    "sourceLevel": "ADVANCED",
+    "question": "A company needs protected execution and workload isolation on remote infrastructure. Which approach?",
+    "questionVi": "Công ty cần môi trường thực thi được bảo vệ và cô lập workload trên hạ tầng từ xa. Giải pháp nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NeMo Guardrails"
+      },
+      {
+        "id": "B",
+        "text": "Data lineage"
+      },
+      {
+        "id": "C",
+        "text": "NVIDIA Confidential Computing"
+      },
+      {
+        "id": "D",
+        "text": "Data augmentation"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-029",
+    "topic": "Confidential Computing",
+    "domain": "Trustworthy AI",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Confidential Computing protects data in use within a trusted execution environment on supported platforms. Correct configuration, attestation and key management matter. It does not replace application authorization or semantic safeguards.",
+    "explanationVi": "Confidential Computing bảo vệ dữ liệu đang xử lý trong môi trường thực thi tin cậy trên nền tảng hỗ trợ. Cần cấu hình, attestation và quản lý khóa đúng; không thay thế phân quyền ứng dụng hay Guardrails. Data lineage và augmentation không cung cấp môi trường thực thi bảo vệ."
+  },
+  {
+    "sourceSet": 4,
+    "sourceQuestion": 10,
+    "sourceLevel": "ADVANCED",
+    "question": "A deep network needs feature activations normalized within a layer to stabilize training. Which technique?",
+    "questionVi": "Mạng sâu cần chuẩn hóa feature activation trong layer để ổn định training. Kỹ thuật nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sigmoid"
+      },
+      {
+        "id": "B",
+        "text": "ReLU"
+      },
+      {
+        "id": "C",
+        "text": "Reverse diffusion"
+      },
+      {
+        "id": "D",
+        "text": "Layer Normalization"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-030",
+    "topic": "Layer normalization",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced",
+    "type": "single",
+    "explanation": "Layer normalization normalizes activations across feature dimensions within each example/token in typical Transformers, helping stabilize training. Sigmoid and ReLU are activations; reverse diffusion is a generative denoising process.",
+    "explanationVi": "Layer Normalization chuẩn hóa activation theo các chiều đặc trưng của từng mẫu/token trong Transformer điển hình để hỗ trợ ổn định huấn luyện. Sigmoid/ReLU là hàm kích hoạt; reverse diffusion là quá trình khử nhiễu sinh mẫu."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 1,
+    "sourceLevel": "ADVANCED+",
+    "question": "Repeated host-to-GPU tensor transfers incur allocation/release overhead. Hardware and model cannot change. What optimization directly addresses this?",
+    "questionVi": "Truyền tensor host-to-GPU liên tục tốn overhead cấp phát/giải phóng. Không đổi được phần cứng/model. Tối ưu nào trực tiếp giải quyết?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase GPU compute throughput"
+      },
+      {
+        "id": "B",
+        "text": "Preallocate reusable buffers using memory pooling",
+        "textVi": "Cấp phát trước buffer tái sử dụng"
+      },
+      {
+        "id": "C",
+        "text": "Move tensors to object storage between requests"
+      },
+      {
+        "id": "D",
+        "text": "Replace network with InfiniBand without changing memory management"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-031",
+    "topic": "Memory pooling",
+    "domain": "Software Development",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "Preallocating and reusing buffers avoids repeated allocation/free overhead. It does not eliminate transfer volume or increase interconnect bandwidth. More GPU compute or a different network does not directly fix the stated memory-management overhead.",
+    "explanationVi": "Cấp phát trước và tái sử dụng buffer bằng memory pooling giảm overhead cấp phát/giải phóng lặp lại. Cách này không tự giảm số byte truyền hay tăng băng thông host-GPU. Thêm compute, đổi mạng hoặc chuyển tensor qua object storage không trực tiếp sửa overhead nêu trong câu."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 2,
+    "sourceLevel": "ADVANCED+",
+    "question": "A warehouse robot acts, observes new states and receives rewards/penalties; no correct action labels are supplied. Which paradigm and algorithm?",
+    "questionVi": "Robot kho hàng thực hiện action, quan sát state và nhận reward/penalty; không có nhãn hành động đúng. Paradigm/algorithm nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Supervised learning with linear regression"
+      },
+      {
+        "id": "B",
+        "text": "Unsupervised learning with K-Means"
+      },
+      {
+        "id": "C",
+        "text": "Supervised learning with logistic regression"
+      },
+      {
+        "id": "D",
+        "text": "Reinforcement learning with Q-Learning"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-032",
+    "topic": "Reinforcement learning",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "Learning actions from rewards and state transitions is reinforcement learning; Q-learning estimates action values. Regression requires targets, while K-means clusters data without learning a reward-maximizing policy.",
+    "explanationVi": "Agent học qua state, action và reward/penalty là reinforcement learning; Q-learning học giá trị hành động. Hồi quy cần mục tiêu giám sát; K-means phân cụm chứ không học chính sách tối đa hóa phần thưởng."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 3,
+    "sourceLevel": "ADVANCED+",
+    "question": "Learned embeddings place dog and cat close, dog and bus farther apart. Best interpretation?",
+    "questionVi": "Embedding học được đặt dog/cat gần nhau, dog/bus xa nhau. Diễn giải nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Embeddings encode semantic relationships in vector geometry"
+      },
+      {
+        "id": "B",
+        "text": "All different words must be orthogonal"
+      },
+      {
+        "id": "C",
+        "text": "Embeddings store sentences as fixed symbolic rules"
+      },
+      {
+        "id": "D",
+        "text": "Proximity indicates alphabetical similarity"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-033",
+    "topic": "Embedding geometry",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "Learned vector geometry can reflect semantic relationships. Similarity depends on the training objective and distance measure, and does not guarantee synonymy. Different words need not be orthogonal or alphabetically close.",
+    "explanationVi": "Hình học không gian vector học được có thể phản ánh quan hệ ngữ nghĩa. Độ gần phụ thuộc mục tiêu huấn luyện và thước đo, không bảo đảm đồng nghĩa. Từ khác nhau không bắt buộc trực giao; độ gần không chỉ là thứ tự chữ cái hay luật ký hiệu."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 4,
+    "sourceLevel": "ADVANCED+",
+    "question": "Which Transformer mechanism lets a token incorporate information from contextually relevant tokens in the same input?",
+    "questionVi": "Cơ chế Transformer nào cho phép token kết hợp thông tin từ token liên quan trong cùng input?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Positional encoding alone"
+      },
+      {
+        "id": "B",
+        "text": "Layer normalization"
+      },
+      {
+        "id": "C",
+        "text": "Self-attention"
+      },
+      {
+        "id": "D",
+        "text": "Model quantization"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-034",
+    "topic": "Self-attention",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "Self-attention forms weighted combinations of token representations using relevance scores within the same sequence. In causal decoders, the attention mask restricts access to future tokens. Positions, normalization and quantization do not implement this information aggregation.",
+    "explanationVi": "Self-attention tổng hợp có trọng số biểu diễn token dựa trên mức liên quan trong cùng chuỗi. Với decoder causal, mask không cho nhìn token tương lai. Positional encoding, LayerNorm và quantization không thay thế cơ chế tổng hợp thông tin này."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 5,
+    "sourceLevel": "ADVANCED+",
+    "question": "Validation folds rotate so each sample serves as validation once; a separate final test set is reserved. Which procedure?",
+    "questionVi": "Validation fold luân phiên để mỗi mẫu làm validation một lần; giữ riêng final test set. Phương pháp nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Online A/B testing"
+      },
+      {
+        "id": "B",
+        "text": "K-fold cross-validation"
+      },
+      {
+        "id": "C",
+        "text": "ROUGE on final test at every tuning step"
+      },
+      {
+        "id": "D",
+        "text": "Knowledge distillation"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-035",
+    "topic": "K-fold cross-validation",
+    "domain": "Experimentation",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "K-fold cross-validation rotates the held-out validation fold so each development sample is validated once per run. Fit preprocessing only within training folds and reserve the separate test set for final evaluation; respect group/time constraints.",
+    "explanationVi": "K-fold luân phiên fold validation để mỗi mẫu trong tập phát triển được dùng validation một lần mỗi lượt chạy. Fit tiền xử lý chỉ trên training fold, giữ test cuối độc lập; dữ liệu nhóm/thời gian cần cách chia phù hợp. A/B, ROUGE và distillation không phải quy trình này."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 6,
+    "sourceLevel": "ADVANCED+",
+    "question": "A pretrained model is adapted to classify domain tickets; only selected upper layers are updated on a small labeled dataset. What is this?",
+    "questionVi": "Pretrained model được thích nghi để phân loại ticket; chỉ cập nhật một số layer trên bằng dataset gán nhãn nhỏ. Đây là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Train from random initialization"
+      },
+      {
+        "id": "B",
+        "text": "Zero-shot prompting"
+      },
+      {
+        "id": "C",
+        "text": "RAG using only external documents"
+      },
+      {
+        "id": "D",
+        "text": "Partial fine-tuning as transfer learning"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-036",
+    "topic": "Partial fine-tuning",
+    "domain": "Software Development",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "Updating selected pretrained layers on labeled domain data is partial fine-tuning, a form of transfer learning. Other layers remain frozen. It differs from random initialization, prompting without updates and document retrieval.",
+    "explanationVi": "Cập nhật một số layer của mô hình pretrained trên dữ liệu miền có nhãn là partial fine-tuning, thuộc transfer learning; các layer khác được đóng băng. Khác với train từ khởi tạo ngẫu nhiên, zero-shot không cập nhật trọng số và RAG chỉ truy xuất tài liệu."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 7,
+    "sourceLevel": "ADVANCED+",
+    "question": "Before training, data may have missing values, unusual distributions, duplicates, class imbalance and inconsistent features. What should be prioritized?",
+    "questionVi": "Trước train, data có thể missing, phân phối bất thường, duplicate, class imbalance, feature không nhất quán. Ưu tiên gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Exploratory Data Analysis",
+        "textVi": "Phân tích khám phá dữ liệu"
+      },
+      {
+        "id": "B",
+        "text": "Word-frequency analysis alone"
+      },
+      {
+        "id": "C",
+        "text": "Deploy immediately and inspect outputs"
+      },
+      {
+        "id": "D",
+        "text": "Regex matching alone"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "id": "GENL-P05-037",
+    "topic": "Exploratory data analysis",
+    "domain": "Data Analysis and Visualization",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "EDA examines missing values, distributions, duplicates, class balance and feature consistency before modeling. Word counts or regex alone are too narrow. Split safely before fitting transformations and keep the final test set out of tuning.",
+    "explanationVi": "EDA rà soát missing values, phân phối, trùng lặp, lệch lớp và tính nhất quán đặc trưng trước xây dựng mô hình. Chỉ đếm từ hay regex quá hẹp; triển khai ngay bỏ qua kiểm tra. Chia dữ liệu trước các bước fit biến đổi và không dùng test cuối để tuning."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 8,
+    "sourceLevel": "ADVANCED+",
+    "question": "A team needs a central NVIDIA resource for GPU-optimized containers, pretrained models and SDKs, not a request-serving runtime. Which offering?",
+    "questionVi": "Nhóm cần nguồn NVIDIA tập trung chứa container GPU-optimized, pretrained model, SDK; không phải runtime serving request. Sản phẩm nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Triton Inference Server"
+      },
+      {
+        "id": "B",
+        "text": "TensorRT"
+      },
+      {
+        "id": "C",
+        "text": "NGC Catalog"
+      },
+      {
+        "id": "D",
+        "text": "NeMo Guardrails"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "id": "GENL-P05-038",
+    "topic": "NGC Catalog",
+    "domain": "Software Development",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "NGC Catalog is a central resource for GPU-optimized containers, pretrained models and SDK-related resources. Triton serves inference, TensorRT optimizes execution, and NeMo Guardrails controls LLM application behavior.",
+    "explanationVi": "NGC Catalog là nguồn tập trung cho container tối ưu GPU, mô hình pretrained và tài nguyên SDK. Triton phục vụ request suy luận; TensorRT tối ưu thực thi; NeMo Guardrails kiểm soát hành vi ứng dụng LLM. Catalog là nơi phân phối tài nguyên, không phải runtime phục vụ request."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 9,
+    "sourceLevel": "ADVANCED+",
+    "question": "Keyword-only moderation misses prohibited intent expressed with synonyms. The team wants low-cost semantic prefiltering and LLM escalation for uncertain cases. Which approach?",
+    "questionVi": "Moderation chỉ keyword bỏ sót ý định cấm diễn đạt bằng từ đồng nghĩa. Cần semantic prefilter rẻ và chuyển lên LLM khi chưa chắc. Cách nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expand exact keyword list indefinitely"
+      },
+      {
+        "id": "B",
+        "text": "Embedding classifier with LLM escalation"
+      },
+      {
+        "id": "C",
+        "text": "Use data lineage as semantic classifier"
+      },
+      {
+        "id": "D",
+        "text": "Remove input filtering"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "id": "GENL-P05-039",
+    "topic": "Semantic moderation cascade",
+    "domain": "Trustworthy AI",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "An embedding-based classifier can detect semantic similarity beyond exact keywords, with uncertain cases escalated to an LLM. This is a design choice, not a safety guarantee: calibrate thresholds and measure misses, false positives, latency and cost.",
+    "explanationVi": "Bộ phân loại dùng embedding có thể nhận diện ngữ nghĩa vượt ngoài keyword chính xác, rồi chuyển trường hợp chưa chắc sang LLM. Đây là phương án thiết kế, không bảo đảm an toàn; cần hiệu chỉnh ngưỡng, đo bỏ sót, báo sai, độ trễ và chi phí. Lineage không phải semantic classifier; bỏ lọc làm mất lớp kiểm soát."
+  },
+  {
+    "sourceSet": 5,
+    "sourceQuestion": 10,
+    "sourceLevel": "ADVANCED+",
+    "question": "A compliance system must identify exact spans for people, organizations, places and dates and label each entity type. Which NLP task?",
+    "questionVi": "Hệ thống compliance cần nhận diện span người, tổ chức, địa điểm, ngày tháng và gán nhãn loại thực thể. NLP task nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Document-level sentiment classification"
+      },
+      {
+        "id": "B",
+        "text": "Text summarization"
+      },
+      {
+        "id": "C",
+        "text": "Machine translation"
+      },
+      {
+        "id": "D",
+        "text": "Named Entity Recognition (NER)"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "id": "GENL-P05-040",
+    "topic": "Named entity recognition",
+    "domain": "Data Analysis and Visualization",
+    "difficulty": "advanced+",
+    "type": "single",
+    "explanation": "NER identifies entity spans and assigns types such as person, organization, location and date, depending on the label schema. Document sentiment, summarization and translation do not directly perform typed span extraction.",
+    "explanationVi": "NER nhận diện span thực thể và gán loại như người, tổ chức, địa điểm, ngày tháng theo bộ nhãn. Sentiment cấp tài liệu, tóm tắt và dịch máy không trực tiếp đáp ứng yêu cầu trích xuất span kèm loại. Cần đánh giá theo schema và miền dữ liệu."
+  }
+]

@@ -995,6 +995,10 @@
             practice03: {
                 label: 'Practice Exam 03', icon: '📕', file: 'docs/exams/nca-genl-practice-03',
                 data: PRACTICE_03_DATA, explanationsVi: PRACTICE_03_EXPLANATIONS_VI, durationSeconds: 1800
+            },
+            practice05: {
+                label: 'Practice Exam 05', icon: '📒', file: 'docs/exams/nca-genl-practice-05',
+                data: PRACTICE_05_DATA, explanationsVi: PRACTICE_05_EXPLANATIONS_VI, durationSeconds: 2880, language: 'EN/VI'
             }
         };
 
@@ -1046,11 +1050,11 @@
                     num: idx + 1,
                     title: `Question ${idx + 1} (${item.topic} · ${item.difficulty})`,
                     domain: item.domain,
-                    prompt: item.question,
-                    options: item.options.map(opt => ({ letter: opt.id, text: opt.text })),
+                    prompt: item.questionVi ? `${item.question}<br/><em>VI: ${item.questionVi}</em>` : item.question,
+                    options: item.options.map(opt => ({ letter: opt.id, text: opt.textVi ? `${opt.text} — ${opt.textVi}` : opt.text })),
                     answer: [...item.correctAnswers].sort().join(','),
                     multiple: item.type === 'multiple',
-                    explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}<br/>${item.options.filter(opt => opt.explanation).map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
+                    explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}${item.explanationVi ? `<br/><strong>Giải thích:</strong> ${item.explanationVi}` : ''}<br/>${item.options.filter(opt => opt.explanation).map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
                 }));
             }
             if ((mode === 'exam50_en' || mode === 'exam50_vi' || mode === 'set50') && EXAM_50_BILINGUAL.length > 0) {

@@ -75,6 +75,7 @@ Trang vẫn mở trực tiếp bằng trình duyệt, không cần build hoặc 
 | [Practice Exam 01 · 50 câu](./docs/exams/nca-genl-practice-01.md) | 60 phút | [JSON](./docs/exams/nca-genl-practice-01.json) |
 | [Practice Exam 02 · 25 câu](./docs/exams/nca-genl-practice-02.md) | 30 phút | [JSON](./docs/exams/nca-genl-practice-02.json) |
 | [Practice Exam 03 · 25 câu](./docs/exams/nca-genl-practice-03.md) | 30 phút | [JSON](./docs/exams/nca-genl-practice-03.json) |
+| [Practice Exam 05 · 40 câu song ngữ](./docs/exams/nca-genl-practice-05.md) | 48 phút | [JSON](./docs/exams/nca-genl-practice-05.json) |
 
 ## Thông tin và nguồn tham khảo
 
