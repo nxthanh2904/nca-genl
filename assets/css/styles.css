@@ -1301,6 +1301,11 @@
         .quiz-domain-filter label { font-weight: 700; }
         .quiz-domain-filter .calc-select { max-width: 100%; min-width: 0; }
         .quiz-domain-filter p { color: var(--text-secondary); font-size: calc(var(--reading-font-size, 1rem) * 0.85); }
+        .quiz-domain-note { color: var(--text-secondary); font-size: calc(var(--reading-font-size, 1rem) * 0.85); margin: 8px 0 14px; }
+        .quiz-domain-accuracy { display: flex; align-items: center; gap: 10px; min-width: 140px; }
+        .quiz-domain-accuracy meter { flex: 1; min-width: 80px; height: 16px; accent-color: var(--nv-green); }
+        .quiz-domain-accuracy strong { min-width: 4ch; text-align: right; }
+        .quiz-domain-empty { color: var(--text-muted); white-space: nowrap; }
 
         /* Prevent long formulas or inline code from overflowing mobile screens */
         .markdown-body { overflow-wrap: break-word; word-break: break-word; }

@@ -1952,21 +1952,35 @@
                 const pct = Math.round((quizState.score / total) * 100);
                 const passed = pct >= 70;
                 const timeUsedSec = getQuizDurationSeconds(quizState.mode) - quizState.secondsLeft;
-                const domainStats = {};
+                const domainStats = Object.fromEntries(QUIZ_DOMAINS.map(domain => [
+                    domain.id, { correct: 0, incorrect: 0, unanswered: 0, total: 0 }
+                ]));
                 questions.forEach((q, idx) => {
-                    const dom = q.domain || 'General';
-                    if (!domainStats[dom]) domainStats[dom] = { correct: 0, total: 0 };
-                    domainStats[dom].total++;
-                    if (quizState.answered[idx] === q.answer) domainStats[dom].correct++;
+                    const st = domainStats[getQuizDomainId(q.domain)];
+                    const answer = quizState.answered[idx];
+                    st.total++;
+                    if (!answer) st.unanswered++;
+                    else if (answer === q.answer) st.correct++;
+                    else st.incorrect++;
                 });
 
-                const domainRows = Object.entries(domainStats).map(([dom, st]) => {
-                    const dpct = Math.round((st.correct / st.total) * 100);
+                const domainRows = QUIZ_DOMAINS.filter(domain => domain.id !== 'other' || domainStats.other.total > 0).map(domain => {
+                    const st = domainStats[domain.id];
+                    const dpct = st.total ? Math.round((st.correct / st.total) * 100) : null;
                     return `
                         <tr>
-                            <td><strong>${dom}</strong></td>
+                            <th scope="row">${domain.id === 'other' && isEn ? 'Other' : domain.label}</th>
                             <td style="text-align:center;">${st.correct} / ${st.total}</td>
-                            <td style="text-align:center; font-weight:700; color:${dpct >= 70 ? 'var(--nv-green-light)' : 'var(--accent-amber)'}">${dpct}%</td>
+                            <td style="text-align:center;">${st.incorrect}</td>
+                            <td style="text-align:center;">${st.unanswered}</td>
+                            <td>
+                                ${dpct === null
+                                    ? `<span class="quiz-domain-empty">${isEn ? 'No questions' : 'Không có câu hỏi'}</span>`
+                                    : `<div class="quiz-domain-accuracy">
+                                        <meter min="0" max="100" value="${dpct}" aria-label="${domain.label}">${dpct}%</meter>
+                                        <strong>${dpct}%</strong>
+                                    </div>`}
+                            </td>
                         </tr>
                     `;
                 }).join('');
@@ -1987,13 +2001,19 @@
                                 <div class="calc-big-num">${quizState.score} / ${total} (${pct}%)</div>
                             </div>
                         </div>
+                        <h4>${isEn ? 'Accuracy by Question Domain' : 'Tỉ lệ đúng theo nhóm câu hỏi'}</h4>
+                        <p class="quiz-domain-note">${isEn
+                            ? 'Accuracy = correct answers / all questions in each domain. Unanswered questions count toward the total; multiple-answer questions require an exact match.'
+                            : 'Tỉ lệ đúng = số câu đúng / tổng số câu của từng nhóm. Câu bỏ trống vẫn tính vào tổng; câu nhiều đáp án chỉ đúng khi chọn đủ và chính xác.'}</p>
                         <div class="table-wrapper">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>${isEn ? 'Official Blueprint Domain' : 'Miền Kiến Thức Chính Thức (Blueprint Domain)'}</th>
-                                        <th style="text-align:center;">${isEn ? 'Score' : 'Số Câu Đúng'}</th>
-                                        <th style="text-align:center;">${isEn ? 'Accuracy' : 'Tỷ Lệ Đạt'}</th>
+                                        <th scope="col">${isEn ? 'Question Domain' : 'Nhóm Câu Hỏi'}</th>
+                                        <th scope="col" style="text-align:center;">${isEn ? 'Correct / Total' : 'Đúng / Tổng'}</th>
+                                        <th scope="col" style="text-align:center;">${isEn ? 'Incorrect' : 'Sai'}</th>
+                                        <th scope="col" style="text-align:center;">${isEn ? 'Unanswered' : 'Bỏ Trống'}</th>
+                                        <th scope="col">${isEn ? 'Accuracy' : 'Tỉ Lệ Đúng'}</th>
                                     </tr>
                                 </thead>
                                 <tbody>${domainRows}</tbody>
