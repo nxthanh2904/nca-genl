@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "GENL-P04-001",
+    "domain": "Experimentation",
+    "topic": "A/B testing",
+    "question": "You've created a deep learning model for recommendations and want to assess its performance with A/B testing. What's the rationale for this approach?",
+    "question_vi": "Bạn xây dựng mô hình học sâu gợi ý và muốn đánh giá bằng A/B testing. Vì sao nên dùng phương pháp này?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "A/B testing allows for a controlled comparison between two versions of the model, helping to identify the version that performs better.",
+        "text_vi": "So sánh có kiểm soát hai phiên bản để xác định phiên bản tốt hơn",
+        "explanation": "Controlled comparison on predefined metrics is the purpose",
+        "explanation_vi": "So sánh có kiểm soát theo chỉ số định trước là mục tiêu"
+      },
+      {
+        "id": "B",
+        "text": "A/B testing methodologies integrate rationale and technical commentary from the designers of the deep learning model.",
+        "text_vi": "Tích hợp lý do và nhận xét kỹ thuật của người thiết kế",
+        "explanation": "Designer commentary is not essential",
+        "explanation_vi": "Nhận xét của người thiết kế không phải điều kiện cốt lõi"
+      },
+      {
+        "id": "C",
+        "text": "A/B testing ensures that the deep learning model is robust and can handle different variations of input data.",
+        "text_vi": "Bảo đảm mô hình chịu được mọi biến thể đầu vào",
+        "explanation": "Robustness requires separate evaluation",
+        "explanation_vi": "Độ bền cần đánh giá riêng"
+      },
+      {
+        "id": "D",
+        "text": "A/B testing helps in collecting comparative latency data to evaluate the performance of the deep learning model.",
+        "text_vi": "Thu thập dữ liệu độ trễ so sánh",
+        "explanation": "Latency is only one possible metric",
+        "explanation_vi": "Độ trễ chỉ là một chỉ số có thể đo"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Controlled comparison on predefined metrics is the purpose.",
+    "explanation_vi": "So sánh có kiểm soát theo chỉ số định trước là mục tiêu."
+  },
+  {
+    "id": "GENL-P04-002",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Instruction-tuned LLM",
+    "question": "Compared with traditional task-specific small language models (under 300M parameters), which are common advantages of instruction-tuned LLMs? Select TWO.",
+    "question_vi": "So với mô hình ngôn ngữ nhỏ chuyên biệt dưới 300 triệu tham số, lợi thế thường gặp của LLM instruction-tuned là gì? Chọn HAI.",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "Require no labeled data at any training stage.",
+        "text_vi": "Không cần dữ liệu gán nhãn trong mọi giai đoạn",
+        "explanation": "Instruction tuning may use supervised examples",
+        "explanation_vi": "Instruction tuning có thể dùng ví dụ có giám sát"
+      },
+      {
+        "id": "B",
+        "text": "Always have lower latency and higher throughput.",
+        "text_vi": "Luôn có độ trễ thấp và throughput cao",
+        "explanation": "Latency and throughput depend on workload",
+        "explanation_vi": "Độ trễ và thông lượng phụ thuộc workload"
+      },
+      {
+        "id": "C",
+        "text": "Always make predictions easier to explain.",
+        "text_vi": "Luôn dễ giải thích dự đoán hơn",
+        "explanation": "Interpretability is not guaranteed",
+        "explanation_vi": "Không bảo đảm khả năng giải thích"
+      },
+      {
+        "id": "D",
+        "text": "Can perform new tasks from instructions without task-specific fine-tuning.",
+        "text_vi": "Có thể thực hiện tác vụ mới từ hướng dẫn mà không cần fine-tune riêng",
+        "explanation": "Instruction following enables zero-shot task adaptation",
+        "explanation_vi": "Làm theo hướng dẫn hỗ trợ thích nghi zero-shot"
+      },
+      {
+        "id": "E",
+        "text": "Single generic model can do more than one task.",
+        "text_vi": "Một mô hình tổng quát có thể thực hiện nhiều tác vụ",
+        "explanation": "A general model can support multiple tasks",
+        "explanation_vi": "Một mô hình tổng quát hỗ trợ nhiều tác vụ"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "Instruction following enables zero-shot task adaptation. A general model can support multiple tasks.",
+    "explanation_vi": "Làm theo hướng dẫn hỗ trợ thích nghi zero-shot. Một mô hình tổng quát hỗ trợ nhiều tác vụ."
+  },
+  {
+    "id": "GENL-P04-003",
+    "domain": "Software Development",
+    "topic": "RAD",
+    "question": "Which option represents a core feature of Rapid Application Development (RAD)?",
+    "question_vi": "Đâu là đặc điểm cốt lõi của RAD?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Minimal user feedback during the development process.",
+        "text_vi": "Ít phản hồi người dùng",
+        "explanation": "RAD values feedback",
+        "explanation_vi": "RAD coi trọng phản hồi"
+      },
+      {
+        "id": "B",
+        "text": "Linear progression through predefined project phases.",
+        "text_vi": "Tiến triển tuyến tính qua các giai đoạn định trước",
+        "explanation": "This describes waterfall",
+        "explanation_vi": "Đây là đặc điểm Waterfall"
+      },
+      {
+        "id": "C",
+        "text": "Extensive upfront planning before any development.",
+        "text_vi": "Lập kế hoạch chi tiết trước khi phát triển",
+        "explanation": "RAD favors adaptive planning",
+        "explanation_vi": "RAD ưu tiên kế hoạch thích ứng"
+      },
+      {
+        "id": "D",
+        "text": "Iterative prototyping with active user involvement.",
+        "text_vi": "Lặp lại việc tạo prototype với người dùng tham gia tích cực",
+        "explanation": "Iterative prototypes and feedback are central",
+        "explanation_vi": "Prototype lặp và phản hồi là cốt lõi"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Iterative prototypes and feedback are central.",
+    "explanation_vi": "Prototype lặp và phản hồi là cốt lõi."
+  },
+  {
+    "id": "GENL-P04-004",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Diffusion",
+    "question": "What is the key distinction between forward diffusion and reverse diffusion in diffusion models for Generative AI?",
+    "question_vi": "Khác biệt chính giữa forward diffusion và reverse diffusion là gì?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Forward diffusion focuses on generating a sample from a given noise vector, while reverse diffusion reverses the process by estimating the latent space representation of a given sample.",
+        "text_vi": "Forward sinh mẫu từ nhiễu, reverse ước lượng latent của mẫu",
+        "explanation": "The directions are reversed",
+        "explanation_vi": "Hai chiều bị đảo ngược"
+      },
+      {
+        "id": "B",
+        "text": "Forward diffusion uses feed-forward networks, while reverse diffusion uses recurrent networks.",
+        "text_vi": "Forward dùng mạng feed-forward, reverse dùng mạng hồi quy",
+        "explanation": "Architecture type does not define diffusion direction",
+        "explanation_vi": "Kiến trúc mạng không quyết định chiều diffusion"
+      },
+      {
+        "id": "C",
+        "text": "Forward diffusion uses bottom-up processing, while reverse diffusion uses top-down processing to generate samples from noise vectors.",
+        "text_vi": "Forward xử lý bottom-up, reverse xử lý top-down để sinh mẫu từ nhiễu",
+        "explanation": "These processing labels do not define diffusion",
+        "explanation_vi": "Các nhãn xử lý này không định nghĩa diffusion"
+      },
+      {
+        "id": "D",
+        "text": "Forward diffusion focuses on progressively injecting noise into data, while reverse diffusion focuses on generating new samples from the given noise vectors.",
+        "text_vi": "Forward thêm nhiễu dần, reverse sinh mẫu từ nhiễu",
+        "explanation": "Forward corrupts data and reverse learns denoising",
+        "explanation_vi": "Forward làm nhiễu dữ liệu, reverse học khử nhiễu"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Forward corrupts data and reverse learns denoising.",
+    "explanation_vi": "Forward làm nhiễu dữ liệu, reverse học khử nhiễu."
+  },
+  {
+    "id": "GENL-P04-005",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Multi-head attention",
+    "question": "In transformer-based LLMs, how does multi-head attention enhance model performance over single-head attention, especially for intricate NLP tasks?",
+    "question_vi": "Multi-head attention cải thiện khả năng biểu diễn so với single-head như thế nào?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Multi-head attention reduces the model's memory footprint by sharing weights across heads.",
+        "text_vi": "Giảm bộ nhớ nhờ chia sẻ trọng số giữa các head",
+        "explanation": "Standard heads have distinct projections",
+        "explanation_vi": "Các head chuẩn có phép chiếu riêng"
+      },
+      {
+        "id": "B",
+        "text": "Multi-head attention allows the model to focus on multiple aspects of the input sequence simultaneously.",
+        "text_vi": "Chú ý đồng thời đến nhiều khía cạnh của chuỗi đầu vào",
+        "explanation": "Heads can learn different relationships",
+        "explanation_vi": "Các head có thể học quan hệ khác nhau"
+      },
+      {
+        "id": "C",
+        "text": "Multi-head attention eliminates the need for positional encodings in the input sequence.",
+        "text_vi": "Loại bỏ nhu cầu thông tin vị trí",
+        "explanation": "Order still needs positional information",
+        "explanation_vi": "Vẫn cần thông tin thứ tự"
+      },
+      {
+        "id": "D",
+        "text": "Multi-head attention simplifies the training process by reducing the number of parameters.",
+        "text_vi": "Đơn giản hóa training nhờ giảm số tham số",
+        "explanation": "Head count alone does not determine parameter count",
+        "explanation_vi": "Số head không tự quyết định số tham số"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Heads can learn different relationships.",
+    "explanation_vi": "Các head có thể học quan hệ khác nhau."
+  },
+  {
+    "id": "GENL-P04-006",
+    "domain": "Data Analysis and Visualization",
+    "topic": "Cosine similarity",
+    "question": "Which metric is typically employed to gauge the semantic similarity between two text segments?",
+    "question_vi": "Chỉ số nào thường dùng đo tương đồng ngữ nghĩa giữa hai đoạn văn bản?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hamming distance",
+        "text_vi": "Khoảng cách Hamming",
+        "explanation": "Hamming counts differing positions",
+        "explanation_vi": "Hamming đếm vị trí khác nhau"
+      },
+      {
+        "id": "B",
+        "text": "Cosine similarity",
+        "text_vi": "Cosine similarity",
+        "explanation": "Cosine compares embedding directions",
+        "explanation_vi": "Cosine so sánh hướng vector nhúng"
+      },
+      {
+        "id": "C",
+        "text": "Jaccard similarity",
+        "text_vi": "Jaccard similarity",
+        "explanation": "Jaccard compares set overlap",
+        "explanation_vi": "Jaccard đo giao trên hợp của tập hợp"
+      },
+      {
+        "id": "D",
+        "text": "Euclidean distance",
+        "text_vi": "Khoảng cách Euclidean",
+        "explanation": "Euclidean can also compare embeddings but cosine is a common choice",
+        "explanation_vi": "Euclidean cũng dùng được nhưng cosine là lựa chọn phổ biến"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Cosine compares embedding directions.",
+    "explanation_vi": "Cosine so sánh hướng vector nhúng."
+  },
+  {
+    "id": "GENL-P04-007",
+    "domain": "Experimentation",
+    "topic": "Stratified cross-validation",
+    "question": "For assessing a fine-tuned LLM on a text classification task which experimental method provides reliable performance estimates with imbalanced datasets?",
+    "question_vi": "Phương pháp thực nghiệm nào phù hợp đánh giá LLM fine-tune phân loại văn bản mất cân bằng?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Single hold-out validation with a fixed test set.",
+        "text_vi": "Hold-out đơn với tập test cố định",
+        "explanation": "A single split may be sensitive to sampling",
+        "explanation_vi": "Một lần chia có thể nhạy với lấy mẫu"
+      },
+      {
+        "id": "B",
+        "text": "Stratified k-fold cross-validation.",
+        "text_vi": "Stratified k-fold cross-validation",
+        "explanation": "Stratification approximately preserves class ratios",
+        "explanation_vi": "Stratification giữ gần đúng tỷ lệ lớp"
+      },
+      {
+        "id": "C",
+        "text": "Bootstrapping with random sampling.",
+        "text_vi": "Bootstrap lấy mẫu ngẫu nhiên",
+        "explanation": "Bootstrap estimates uncertainty and can be stratified",
+        "explanation_vi": "Bootstrap ước lượng bất định và cũng có thể phân tầng"
+      },
+      {
+        "id": "D",
+        "text": "Grid search for hyperparameter tuning.",
+        "text_vi": "Grid search tối ưu hyperparameter",
+        "explanation": "Grid search selects settings rather than independently evaluating them",
+        "explanation_vi": "Grid search chọn cấu hình chứ không đánh giá độc lập"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Stratification approximately preserves class ratios.",
+    "explanation_vi": "Stratification giữ gần đúng tỷ lệ lớp."
+  },
+  {
+    "id": "GENL-P04-008",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Transfer learning",
+    "question": "You're developing an app to classify animal images and need to train a neural model but labeled data is scarce. Which method can leverage pre-trained model knowledge to boost your new model's performance?",
+    "question_vi": "Bạn thiếu ảnh động vật có nhãn. Phương pháp nào tận dụng kiến thức mô hình pretrained?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Dropout",
+        "text_vi": "Dropout",
+        "explanation": "Regularization does not transfer knowledge",
+        "explanation_vi": "Regularization không chuyển giao kiến thức"
+      },
+      {
+        "id": "B",
+        "text": "Random initialization",
+        "text_vi": "Khởi tạo ngẫu nhiên",
+        "explanation": "Random initialization discards pretrained weights",
+        "explanation_vi": "Khởi tạo ngẫu nhiên không tận dụng trọng số cũ"
+      },
+      {
+        "id": "C",
+        "text": "Transfer learning",
+        "text_vi": "Transfer learning",
+        "explanation": "Transfer learning reuses learned representations",
+        "explanation_vi": "Transfer learning tái sử dụng biểu diễn đã học"
+      },
+      {
+        "id": "D",
+        "text": "Early stopping",
+        "text_vi": "Early stopping",
+        "explanation": "Early stopping controls overfitting",
+        "explanation_vi": "Early stopping hạn chế overfitting"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Transfer learning reuses learned representations.",
+    "explanation_vi": "Transfer learning tái sử dụng biểu diễn đã học."
+  },
+  {
+    "id": "GENL-P04-009",
+    "domain": "Experimentation",
+    "topic": "BLEU and ROUGE",
+    "question": "What sets BLEU scores apart from ROUGE scores in assessing natural language processing models?",
+    "question_vi": "BLEU khác ROUGE như thế nào trong đánh giá NLP?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "BLEU scores determine the fluency of text generation, while ROUGE scores rate the uniqueness of generated text.",
+        "text_vi": "BLEU đo độ trôi chảy, ROUGE đo tính độc đáo",
+        "explanation": "Neither directly measures these properties",
+        "explanation_vi": "Không chỉ số nào đo trực tiếp hai thuộc tính này"
+      },
+      {
+        "id": "B",
+        "text": "BLEU scores analyze syntactic structures, while ROUGE scores evaluate semantic accuracy.",
+        "text_vi": "BLEU phân tích cú pháp, ROUGE đo chính xác ngữ nghĩa",
+        "explanation": "Both primarily use lexical overlap",
+        "explanation_vi": "Cả hai chủ yếu dựa trên trùng khớp từ"
+      },
+      {
+        "id": "C",
+        "text": "BLEU scores evaluate the 'precision' of translations, while ROUGE scores focus on the 'recall' of summarized text.",
+        "text_vi": "BLEU thiên về precision của bản dịch, ROUGE thiên về recall của bản tóm tắt",
+        "explanation": "BLEU uses modified n-gram precision and brevity penalty while ROUGE is traditionally recall-oriented",
+        "explanation_vi": "BLEU dùng precision n-gram hiệu chỉnh và phạt quá ngắn, ROUGE truyền thống thiên recall"
+      },
+      {
+        "id": "D",
+        "text": "BLEU scores measure model efficiency, whereas ROUGE scores assess computational complexity.",
+        "text_vi": "BLEU đo hiệu suất, ROUGE đo độ phức tạp tính toán",
+        "explanation": "Neither measures compute efficiency",
+        "explanation_vi": "Không đo hiệu quả tính toán"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "BLEU uses modified n-gram precision and brevity penalty while ROUGE is traditionally recall-oriented.",
+    "explanation_vi": "BLEU dùng precision n-gram hiệu chỉnh và phạt quá ngắn, ROUGE truyền thống thiên recall."
+  },
+  {
+    "id": "GENL-P04-010",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Zero-shot learning",
+    "question": "For an NLP application, which strategy best enables zero-shot classification into classes without task-specific training examples?",
+    "question_vi": "Chiến lược nào phù hợp phân loại zero-shot vào các lớp chưa có ví dụ huấn luyện theo tác vụ?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a pre-trained language model with semantic embeddings.",
+        "text_vi": "Dùng mô hình pretrained với semantic embeddings",
+        "explanation": "Use label descriptions with similarity, NLI or prompting",
+        "explanation_vi": "Kết hợp mô tả nhãn với similarity, NLI hoặc prompting"
+      },
+      {
+        "id": "B",
+        "text": "Use rule-based systems to manually define the characteristics of each category.",
+        "text_vi": "Dùng luật thủ công mô tả từng lớp",
+        "explanation": "Rules are not learned zero-shot generalization",
+        "explanation_vi": "Luật không phải khả năng khái quát zero-shot đã học"
+      },
+      {
+        "id": "C",
+        "text": "Train the new model from scratch for each new category encountered.",
+        "text_vi": "Huấn luyện lại từ đầu cho từng lớp mới",
+        "explanation": "Retraining defeats zero-shot adaptation",
+        "explanation_vi": "Huấn luyện lại trái mục tiêu zero-shot"
+      },
+      {
+        "id": "D",
+        "text": "Use a large labeled dataset for each possible category.",
+        "text_vi": "Dùng tập dữ liệu gán nhãn lớn cho mỗi lớp",
+        "explanation": "Task-specific labeled examples contradict zero-shot evaluation",
+        "explanation_vi": "Ví dụ gán nhãn theo tác vụ trái điều kiện zero-shot"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Use label descriptions with similarity, NLI or prompting.",
+    "explanation_vi": "Kết hợp mô tả nhãn với similarity, NLI hoặc prompting."
+  },
+  {
+    "id": "GENL-P04-011",
+    "domain": "Experimentation",
+    "topic": "Cross-validation",
+    "question": "You can access training data but not test data. Which assessment technique can evaluate your AI model's performance?",
+    "question_vi": "Chỉ có dữ liệu training, không có test riêng. Kỹ thuật nào ước lượng hiệu năng mô hình?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cross-validation",
+        "text_vi": "Cross-validation",
+        "explanation": "Rotating held-out folds estimates generalization",
+        "explanation_vi": "Luân phiên fold giữ lại để ước lượng khái quát"
+      },
+      {
+        "id": "B",
+        "text": "Randomized controlled trial",
+        "text_vi": "Thử nghiệm ngẫu nhiên có đối chứng",
+        "explanation": "Requires a suitable intervention evaluation setup",
+        "explanation_vi": "Cần thiết kế đánh giá can thiệp phù hợp"
+      },
+      {
+        "id": "C",
+        "text": "Average entropy approximation",
+        "text_vi": "Xấp xỉ entropy trung bình",
+        "explanation": "Not a general performance estimation method",
+        "explanation_vi": "Không phải phương pháp đánh giá chung"
+      },
+      {
+        "id": "D",
+        "text": "Greedy decoding",
+        "text_vi": "Greedy decoding",
+        "explanation": "A generation method, not validation",
+        "explanation_vi": "Là cách sinh token chứ không phải validation"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Rotating held-out folds estimates generalization.",
+    "explanation_vi": "Luân phiên fold giữ lại để ước lượng khái quát."
+  },
+  {
+    "id": "GENL-P04-012",
+    "domain": "Software Development",
+    "topic": "LangChain",
+    "question": "What is the core function of LangChain within an LLM workflow?",
+    "question_vi": "Chức năng cốt lõi của LangChain trong workflow LLM là gì?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To act as a replacement for traditional programming languages.",
+        "text_vi": "Thay thế ngôn ngữ lập trình",
+        "explanation": "It is a software framework",
+        "explanation_vi": "Là framework phần mềm"
+      },
+      {
+        "id": "B",
+        "text": "To reduce the size of AI foundation models.",
+        "text_vi": "Giảm kích thước foundation model",
+        "explanation": "It is not compression",
+        "explanation_vi": "Không phải công cụ nén"
+      },
+      {
+        "id": "C",
+        "text": "To orchestrate LLM components into complex workflows.",
+        "text_vi": "Điều phối các thành phần LLM thành workflow phức tạp",
+        "explanation": "It connects models, tools and data",
+        "explanation_vi": "Kết nối model, tool và dữ liệu"
+      },
+      {
+        "id": "D",
+        "text": "To directly manage the hardware resources used by LLMs.",
+        "text_vi": "Quản lý trực tiếp phần cứng",
+        "explanation": "It is not a hardware resource manager",
+        "explanation_vi": "Không quản lý tài nguyên phần cứng trực tiếp"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "It connects models, tools and data.",
+    "explanation_vi": "Kết nối model, tool và dữ liệu."
+  },
+  {
+    "id": "GENL-P04-013",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Transformer",
+    "question": "Transformers excel in language modeling due to their architecture being well-suited for managing which aspect?",
+    "question_vi": "Transformer nổi trội trong language modeling nhờ khả năng xử lý khía cạnh nào?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Translations",
+        "text_vi": "Dịch thuật",
+        "explanation": "Translation is an application",
+        "explanation_vi": "Dịch thuật là ứng dụng"
+      },
+      {
+        "id": "B",
+        "text": "Long sequences",
+        "text_vi": "Chuỗi dài",
+        "explanation": "Attention captures long-range dependencies within context limits",
+        "explanation_vi": "Attention học phụ thuộc xa trong giới hạn context"
+      },
+      {
+        "id": "C",
+        "text": "Class tokens",
+        "text_vi": "Class token",
+        "explanation": "Class tokens are architecture-specific",
+        "explanation_vi": "Class token phụ thuộc kiến trúc"
+      },
+      {
+        "id": "D",
+        "text": "Embeddings",
+        "text_vi": "Embedding",
+        "explanation": "Embeddings are not unique to Transformers",
+        "explanation_vi": "Embedding không riêng Transformer"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Attention captures long-range dependencies within context limits.",
+    "explanation_vi": "Attention học phụ thuộc xa trong giới hạn context."
+  },
+  {
+    "id": "GENL-P04-014",
+    "domain": "Experimentation",
+    "topic": "Fine-tuning evaluation",
+    "question": "For fine-tuning an LLM for text classification, which metric is commonly used to assess predictive quality?",
+    "question_vi": "Khi fine-tune LLM cho phân loại văn bản, chỉ số nào thường dùng đánh giá chất lượng?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Accuracy on a validation set",
+        "text_vi": "Accuracy trên validation set",
+        "explanation": "Accuracy measures classification quality, subject to class balance",
+        "explanation_vi": "Accuracy đo chất lượng phân loại, cần xét cân bằng lớp"
+      },
+      {
+        "id": "B",
+        "text": "Model size",
+        "text_vi": "Kích thước model",
+        "explanation": "Size measures resource footprint",
+        "explanation_vi": "Kích thước đo tài nguyên"
+      },
+      {
+        "id": "C",
+        "text": "Number of layers",
+        "text_vi": "Số layer",
+        "explanation": "Layer count describes architecture",
+        "explanation_vi": "Số layer mô tả kiến trúc"
+      },
+      {
+        "id": "D",
+        "text": "Training duration",
+        "text_vi": "Thời gian training",
+        "explanation": "Duration measures training cost",
+        "explanation_vi": "Thời gian đo chi phí training"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Accuracy measures classification quality, subject to class balance.",
+    "explanation_vi": "Accuracy đo chất lượng phân loại, cần xét cân bằng lớp."
+  },
+  {
+    "id": "GENL-P04-015",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Data augmentation",
+    "question": "What is the main goal of using different image transformation methods (like flipping, rotation, zooming) on a dataset?",
+    "question_vi": "Mục tiêu chính của lật, xoay, zoom ảnh trên tập training là gì?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To artificially expand the dataset's size and improve the model's ability to generalize.",
+        "text_vi": "Tăng dữ liệu hiệu dụng và khả năng khái quát",
+        "explanation": "Label-preserving augmentation increases diversity",
+        "explanation_vi": "Augmentation giữ đúng nhãn làm tăng đa dạng"
+      },
+      {
+        "id": "B",
+        "text": "To reduce the computational resources required for training deep learning models.",
+        "text_vi": "Giảm tài nguyên tính toán huấn luyện",
+        "explanation": "Compute can increase",
+        "explanation_vi": "Tính toán có thể tăng"
+      },
+      {
+        "id": "C",
+        "text": "To simplify the model's architecture, making it easier to interpret the results.",
+        "text_vi": "Đơn giản hóa kiến trúc",
+        "explanation": "Architecture is unchanged",
+        "explanation_vi": "Kiến trúc không đổi"
+      },
+      {
+        "id": "D",
+        "text": "To ensure perfect alignment and uniformity across all images in the dataset.",
+        "text_vi": "Bảo đảm mọi ảnh đồng nhất hoàn hảo",
+        "explanation": "Augmentation deliberately introduces variation",
+        "explanation_vi": "Augmentation chủ động tạo biến thể"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Label-preserving augmentation increases diversity.",
+    "explanation_vi": "Augmentation giữ đúng nhãn làm tăng đa dạng."
+  },
+  {
+    "id": "GENL-P04-016",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Layer normalization",
+    "question": "In transformer-based large language models how does layer normalization address issues in training deep neural networks?",
+    "question_vi": "Layer normalization giúp huấn luyện Transformer như thế nào?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "It reduces the computational complexity by normalizing the input embeddings.",
+        "text_vi": "Giảm độ phức tạp tính toán bằng chuẩn hóa embedding",
+        "explanation": "Normalization adds operations",
+        "explanation_vi": "Chuẩn hóa thêm phép tính"
+      },
+      {
+        "id": "B",
+        "text": "It stabilizes training by normalizing activations across the feature dimension.",
+        "text_vi": "Ổn định huấn luyện bằng chuẩn hóa activation theo chiều đặc trưng",
+        "explanation": "It controls activation scale and supports stable optimization",
+        "explanation_vi": "Kiểm soát thang activation và hỗ trợ tối ưu ổn định"
+      },
+      {
+        "id": "C",
+        "text": "It increases the model's capacity by adding additional parameters to each layer.",
+        "text_vi": "Tăng năng lực model chủ yếu bằng thêm tham số",
+        "explanation": "Affine parameters are not its primary purpose",
+        "explanation_vi": "Tham số affine không phải mục đích chính"
+      },
+      {
+        "id": "D",
+        "text": "It replaces the attention mechanism to improve sequence processing efficiency.",
+        "text_vi": "Thay attention để xử lý chuỗi hiệu quả",
+        "explanation": "It complements attention",
+        "explanation_vi": "Bổ trợ attention"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "It controls activation scale and supports stable optimization.",
+    "explanation_vi": "Kiểm soát thang activation và hỗ trợ tối ưu ổn định."
+  },
+  {
+    "id": "GENL-P04-017",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Emotion classification",
+    "question": "Which pretrained Transformer architecture is suitable for bidirectional contextual representations with a classification head for text emotion classification?",
+    "question_vi": "Kiến trúc Transformer pretrained nào phù hợp để tạo biểu diễn ngữ cảnh hai chiều và gắn classification head cho phân loại cảm xúc văn bản?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Autoencoder for input reconstruction.",
+        "text_vi": "Autoencoder tái tạo đầu vào",
+        "explanation": "Reconstruction is not the specified classification architecture",
+        "explanation_vi": "Tái tạo không phải kiến trúc phân loại yêu cầu"
+      },
+      {
+        "id": "B",
+        "text": "Siamese model for pairwise similarity.",
+        "text_vi": "Siamese model so sánh hai đầu vào",
+        "explanation": "Pairwise similarity is not the stated goal",
+        "explanation_vi": "So sánh cặp không phải mục tiêu"
+      },
+      {
+        "id": "C",
+        "text": "Encoder-only Transformer.",
+        "text_vi": "Encoder-only Transformer",
+        "explanation": "An encoder provides bidirectional contextual features",
+        "explanation_vi": "Encoder tạo đặc trưng ngữ cảnh hai chiều"
+      },
+      {
+        "id": "D",
+        "text": "SVM with TF-IDF features.",
+        "text_vi": "SVM trên đặc trưng TF-IDF",
+        "explanation": "SVM can classify but is not a contextual Transformer encoder",
+        "explanation_vi": "SVM có thể phân loại nhưng không phải Transformer encoder"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "An encoder provides bidirectional contextual features.",
+    "explanation_vi": "Encoder tạo đặc trưng ngữ cảnh hai chiều."
+  },
+  {
+    "id": "GENL-P04-018",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Vanishing gradient",
+    "question": "In neural networks what does the vanishing gradient problem describe?",
+    "question_vi": "Vanishing gradient trong mạng nơ-ron là gì?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "The problem of overfitting in neural networks where the model performs well on the training data but poorly on new unseen data.",
+        "text_vi": "Overfitting trên training data",
+        "explanation": "Overfitting is a generalization issue",
+        "explanation_vi": "Overfitting là vấn đề khái quát"
+      },
+      {
+        "id": "B",
+        "text": "The issue of gradients becoming too large during backpropagation, leading to unstable training.",
+        "text_vi": "Gradient quá lớn khi backpropagation",
+        "explanation": "This is exploding gradient",
+        "explanation_vi": "Đây là exploding gradient"
+      },
+      {
+        "id": "C",
+        "text": "The problem of underfitting in neural networks, where the model fails to capture the underlying patterns in the data.",
+        "text_vi": "Underfitting do model không học được quy luật",
+        "explanation": "Underfitting is a fit-quality issue",
+        "explanation_vi": "Underfitting là vấn đề độ phù hợp"
+      },
+      {
+        "id": "D",
+        "text": "The issue of gradients becoming too small during backpropagation",
+        "text_vi": "Gradient quá nhỏ khi backpropagation",
+        "explanation": "Tiny gradients hinder weight updates",
+        "explanation_vi": "Gradient quá nhỏ cản trở cập nhật trọng số"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Tiny gradients hinder weight updates.",
+    "explanation_vi": "Gradient quá nhỏ cản trở cập nhật trọng số."
+  },
+  {
+    "id": "GENL-P04-019",
+    "domain": "Software Development",
+    "topic": "Regex",
+    "question": "Which tool is appropriate for choosing training data based on certain keywords?",
+    "question_vi": "Công cụ nào phù hợp lọc dữ liệu huấn luyện theo từ khóa?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "ActionScript",
+        "text_vi": "ActionScript",
+        "explanation": "Multimedia scripting language",
+        "explanation_vi": "Ngôn ngữ script đa phương tiện"
+      },
+      {
+        "id": "B",
+        "text": "Tableau dashboard",
+        "text_vi": "Tableau dashboard",
+        "explanation": "Visualization tool",
+        "explanation_vi": "Công cụ trực quan hóa"
+      },
+      {
+        "id": "C",
+        "text": "JSON parser",
+        "text_vi": "JSON parser",
+        "explanation": "Parses structured data",
+        "explanation_vi": "Phân tích dữ liệu cấu trúc"
+      },
+      {
+        "id": "D",
+        "text": "Regular expression filter",
+        "text_vi": "Regular expression filter",
+        "explanation": "Regex matches text patterns",
+        "explanation_vi": "Regex khớp mẫu văn bản"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Regex matches text patterns.",
+    "explanation_vi": "Regex khớp mẫu văn bản."
+  },
+  {
+    "id": "GENL-P04-020",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "QKV",
+    "question": "In the Transformer architecture which statement accurately describes the Q (query), K (key), and V (value) matrices?",
+    "question_vi": "Phát biểu nào mô tả chính xác Q, K, V trong Transformer?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Q, K and V are randomly initialized weight matrices used for positional encoding.",
+        "text_vi": "Q K V là trọng số khởi tạo ngẫu nhiên để mã hóa vị trí",
+        "explanation": "Q K V are projected representations, not position weights",
+        "explanation_vi": "Q K V là biểu diễn qua phép chiếu, không phải trọng số vị trí"
+      },
+      {
+        "id": "B",
+        "text": "K alone determines attention scores without Q.",
+        "text_vi": "Chỉ K quyết định attention score, không cần Q",
+        "explanation": "Scores depend jointly on Q and K",
+        "explanation_vi": "Score phụ thuộc cả Q và K"
+      },
+      {
+        "id": "C",
+        "text": "Q represents the query vector used to retrieve relevant information from the input sequence.",
+        "text_vi": "Q biểu diễn truy vấn dùng tìm thông tin liên quan",
+        "explanation": "Q expresses what information is sought",
+        "explanation_vi": "Q biểu diễn thông tin cần tìm"
+      },
+      {
+        "id": "D",
+        "text": "V is used to calculate the positional embeddings for each token in the input sequence.",
+        "text_vi": "V tính positional embedding cho mỗi token",
+        "explanation": "V supplies content for the weighted sum",
+        "explanation_vi": "V cung cấp nội dung cho tổng có trọng số"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Q expresses what information is sought.",
+    "explanation_vi": "Q biểu diễn thông tin cần tìm."
+  },
+  {
+    "id": "GENL-P04-021",
+    "domain": "Experimentation",
+    "topic": "Hyperparameter tuning",
+    "question": "What is the goal of hyperparameter tuning?",
+    "question_vi": "Mục đích của hyperparameter tuning là gì?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To achieve the fastest training time possible.",
+        "text_vi": "Đạt thời gian training nhanh nhất",
+        "explanation": "Speed may be one objective but not the only one",
+        "explanation_vi": "Tốc độ có thể là một mục tiêu nhưng không duy nhất"
+      },
+      {
+        "id": "B",
+        "text": "To find the most performant model settings for a task.",
+        "text_vi": "Tìm cấu hình model tốt nhất theo mục tiêu tác vụ",
+        "explanation": "Select settings using validation or cross-validation",
+        "explanation_vi": "Chọn cấu hình bằng validation hoặc cross-validation"
+      },
+      {
+        "id": "C",
+        "text": "To generate more features.",
+        "text_vi": "Sinh thêm feature",
+        "explanation": "Feature generation is separate",
+        "explanation_vi": "Sinh feature là việc riêng"
+      },
+      {
+        "id": "D",
+        "text": "To implement dropout.",
+        "text_vi": "Áp dụng dropout",
+        "explanation": "Dropout is one possible hyperparameter",
+        "explanation_vi": "Dropout là một hyperparameter có thể điều chỉnh"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Select settings using validation or cross-validation.",
+    "explanation_vi": "Chọn cấu hình bằng validation hoặc cross-validation."
+  },
+  {
+    "id": "GENL-P04-022",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Activation functions",
+    "question": "When evaluating ReLU versus sigmoid activation functions which assertion holds true?",
+    "question_vi": "Phát biểu đúng khi so sánh ReLU và sigmoid?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "ReLU is a linear function while sigmoid is non-linear.",
+        "text_vi": "ReLU tuyến tính, sigmoid phi tuyến",
+        "explanation": "ReLU is globally nonlinear",
+        "explanation_vi": "ReLU phi tuyến trên toàn miền"
+      },
+      {
+        "id": "B",
+        "text": "ReLU is generally simpler to compute, while sigmoid is suitable for binary probability outputs.",
+        "text_vi": "ReLU thường tính toán đơn giản hơn, sigmoid phù hợp đầu ra xác suất nhị phân",
+        "explanation": "ReLU is simple and sigmoid maps logits to (0,1)",
+        "explanation_vi": "ReLU đơn giản và sigmoid ánh xạ logit vào (0,1)"
+      },
+      {
+        "id": "C",
+        "text": "ReLU is less computationally efficient than sigmoid, but it is more accurate than sigmoid.",
+        "text_vi": "ReLU tính toán kém hiệu quả hơn nhưng chính xác hơn",
+        "explanation": "Neither guarantees better accuracy",
+        "explanation_vi": "Không hàm nào bảo đảm chính xác hơn"
+      },
+      {
+        "id": "D",
+        "text": "ReLU and sigmoid both have a range of 0 to 1.",
+        "text_vi": "Cả hai có miền đầu ra 0 đến 1",
+        "explanation": "ReLU is unbounded above",
+        "explanation_vi": "ReLU không bị chặn trên"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "ReLU is simple and sigmoid maps logits to (0,1).",
+    "explanation_vi": "ReLU đơn giản và sigmoid ánh xạ logit vào (0,1)."
+  },
+  {
+    "id": "GENL-P04-023",
+    "domain": "Trustworthy AI",
+    "topic": "Input screening",
+    "question": "When building an LLM orchestration for chat functions how can you reduce time and compute for protecting against unsuitable inputs?",
+    "question_vi": "Trong orchestration chatbot LLM, cách nào giảm thời gian và tính toán khi lọc đầu vào không phù hợp?",
+    "difficulty": "intermediate",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Using an embedding classifier",
+        "text_vi": "Dùng embedding classifier",
+        "explanation": "A lightweight classifier can screen before expensive generation",
+        "explanation_vi": "Classifier nhẹ lọc trước khi sinh tốn tài nguyên"
+      },
+      {
+        "id": "B",
+        "text": "Using structured output to call tools",
+        "text_vi": "Dùng structured output gọi tool",
+        "explanation": "Tool schemas do not classify input safety",
+        "explanation_vi": "Schema tool không phân loại an toàn đầu vào"
+      },
+      {
+        "id": "C",
+        "text": "Using a well-refined text generation prompt",
+        "text_vi": "Tinh chỉnh prompt sinh văn bản",
+        "explanation": "Generation prompts still invoke the model",
+        "explanation_vi": "Prompt sinh vẫn gọi model"
+      },
+      {
+        "id": "D",
+        "text": "Using chain-of-thought reasoning",
+        "text_vi": "Dùng chain-of-thought",
+        "explanation": "Reasoning does not directly provide cheap screening",
+        "explanation_vi": "Reasoning không trực tiếp lọc với chi phí thấp"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A lightweight classifier can screen before expensive generation.",
+    "explanation_vi": "Classifier nhẹ lọc trước khi sinh tốn tài nguyên."
+  },
+  {
+    "id": "GENL-P04-024",
+    "domain": "Data Analysis and Visualization",
+    "topic": "t-SNE",
+    "question": "You're handling a project that requires analyzing and displaying a vast dataset. Which method can reduce its dimensionality and show it in a reduced space?",
+    "question_vi": "Phương pháp nào giảm chiều tập dữ liệu và biểu diễn trong không gian ít chiều?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "Support Vector Machines (SVM)",
+        "text_vi": "SVM",
+        "explanation": "Supervised classification or regression",
+        "explanation_vi": "Phân loại hoặc hồi quy có giám sát"
+      },
+      {
+        "id": "B",
+        "text": "T-distributed Stochastic Neighbor Embedding (t-SNE)",
+        "text_vi": "t-SNE",
+        "explanation": "Nonlinear dimensionality reduction for visualization",
+        "explanation_vi": "Giảm chiều phi tuyến để trực quan hóa"
+      },
+      {
+        "id": "C",
+        "text": "K-means clustering",
+        "text_vi": "K-means",
+        "explanation": "Clustering assigns groups rather than coordinates",
+        "explanation_vi": "Clustering gán nhóm thay vì tọa độ"
+      },
+      {
+        "id": "D",
+        "text": "Random Forests",
+        "text_vi": "Random Forest",
+        "explanation": "Tree ensemble for prediction",
+        "explanation_vi": "Ensemble cây để dự đoán"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Nonlinear dimensionality reduction for visualization.",
+    "explanation_vi": "Giảm chiều phi tuyến để trực quan hóa."
+  },
+  {
+    "id": "GENL-P04-025",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "NER",
+    "question": "What is the main objective of the NLP method known as Named Entity Recognition (NER)?",
+    "question_vi": "Mục tiêu chính của Named Entity Recognition (NER) là gì?",
+    "difficulty": "fundamental",
+    "type": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "To generate natural language responses.",
+        "text_vi": "Sinh câu trả lời tự nhiên",
+        "explanation": "Text generation is different",
+        "explanation_vi": "Sinh văn bản là tác vụ khác"
+      },
+      {
+        "id": "B",
+        "text": "To identify and classify entity spans in text.",
+        "text_vi": "Nhận diện và phân loại từ hoặc cụm từ là thực thể trong văn bản",
+        "explanation": "NER finds entity spans and types",
+        "explanation_vi": "NER tìm đoạn thực thể và loại thực thể"
+      },
+      {
+        "id": "C",
+        "text": "To analyze sentiment and emotions in text.",
+        "text_vi": "Phân tích cảm xúc",
+        "explanation": "Sentiment classifies opinions or emotions",
+        "explanation_vi": "Sentiment phân loại quan điểm hoặc cảm xúc"
+      },
+      {
+        "id": "D",
+        "text": "To perform language translation.",
+        "text_vi": "Dịch ngôn ngữ",
+        "explanation": "Translation converts languages",
+        "explanation_vi": "Dịch chuyển đổi ngôn ngữ"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "NER finds entity spans and types.",
+    "explanation_vi": "NER tìm đoạn thực thể và loại thực thể."
+  }
+]

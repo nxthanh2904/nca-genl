@@ -1,0 +1,1921 @@
+[
+    {
+        "id":  "GENL-P06-001",
+        "sourceId":  "GENL-P01-003",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Self-supervised learning",
+        "question":  "An LLM learns to predict the next token from raw text without manually annotated labels. What best describes this training objective?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Reinforcement learning",
+                            "explanation":  "No reward-driven interaction is specified."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Human-supervised classification",
+                            "explanation":  "Manually assigned class labels are not needed."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Clustering",
+                            "explanation":  "It does not predict next tokens."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Self-supervised learning",
+                            "explanation":  "The text itself supplies prediction targets."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "The text itself supplies prediction targets.",
+        "explanation_vi":  "Dự đoán token tiếp theo là học tự giám sát: văn bản tự cung cấp token mục tiêu. Không có nhãn do người gán hay vòng tương tác nhận thưởng; đây cũng không phải phân cụm."
+    },
+    {
+        "id":  "GENL-P06-002",
+        "sourceId":  "GENL-P01-034",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Experimentation",
+        "topic":  "Perplexity",
+        "question":  "For the same evaluation text and tokenizer, what does lower language-model perplexity generally indicate?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Guaranteed factual correctness",
+                            "explanation":  "Likelihood is not factual verification."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Lower GPU memory usage",
+                            "explanation":  "Perplexity is not a hardware metric."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Higher likelihood assigned to observed tokens",
+                            "explanation":  "Perplexity summarizes predictive uncertainty on the evaluated text."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Higher output diversity in every decoding configuration",
+                            "explanation":  "Decoding diversity depends on other settings."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Perplexity summarizes predictive uncertainty on the evaluated text.",
+        "explanation_vi":  "Với cùng văn bản đánh giá và tokenizer, perplexity thấp hơn thường cho thấy mô hình gán xác suất cao hơn cho các token quan sát được. Nó không bảo đảm đúng sự thật, ít VRAM hay đầu ra đa dạng hơn ở mọi cấu hình giải mã."
+    },
+    {
+        "id":  "GENL-P06-003",
+        "sourceId":  "GENL-P01-036",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Experimentation",
+        "topic":  "RLHF",
+        "question":  "What is the purpose of collecting human preference comparisons between candidate model responses?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Construct GPU execution kernels",
+                            "explanation":  "Preferences are not hardware instructions."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Provide preference supervision for alignment",
+                            "explanation":  "Preferences can train reward models or support preference optimization."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Replace tokenization",
+                            "explanation":  "Tokenization remains necessary."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Guarantee elimination of all bias",
+                            "explanation":  "Human preferences may themselves contain bias."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Preferences can train reward models or support preference optimization.",
+        "explanation_vi":  "So sánh phản hồi theo sở thích con người cung cấp tín hiệu alignment để huấn luyện reward model hoặc tối ưu sở thích trực tiếp. Nó không tạo kernel GPU, thay tokenization hay bảo đảm loại bỏ mọi thiên vị."
+    },
+    {
+        "id":  "GENL-P06-004",
+        "sourceId":  "GENL-P02-005",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Experimentation",
+        "topic":  "RAG evaluation",
+        "question":  "Which two measurements assess RAG quality rather than serving speed? (Select two.)",
+        "difficulty":  "intermediate",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Context recall",
+                            "explanation":  "Measures coverage of required relevant evidence."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Response relevancy",
+                            "explanation":  "Measures alignment with the query."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Generator latency",
+                            "explanation":  "Measures execution time."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "GPU utilization",
+                            "explanation":  "Measures resource use."
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Request throughput",
+                            "explanation":  "Measures requests processed per unit time."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A",
+                               "B"
+                           ],
+        "explanation":  "Measures coverage of required relevant evidence. Measures alignment with the query.",
+        "explanation_vi":  "Context recall đo mức bao phủ bằng chứng liên quan cần thiết; response relevancy đo mức phù hợp của câu trả lời với truy vấn. Generator latency đo thời gian, GPU utilization đo sử dụng tài nguyên, throughput đo tốc độ xử lý; ba chỉ số này không trực tiếp đo chất lượng RAG."
+    },
+    {
+        "id":  "GENL-P06-005",
+        "sourceId":  "GENL-P02-011",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Prompt learning",
+        "question":  "Which two approaches can adapt model behavior while keeping the original pretrained weights frozen? (Select two.)",
+        "difficulty":  "intermediate",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Full fine-tuning",
+                            "explanation":  "Updates the original model weights."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "LoRA with a frozen base model",
+                            "explanation":  "Trains low-rank adapter parameters rather than original weights."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Replacing the pretrained model with random weights",
+                            "explanation":  "Discards learned knowledge."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Soft prompt tuning",
+                            "explanation":  "Learns prompt embeddings while freezing base weights."
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Training from scratch",
+                            "explanation":  "Learns model weights from initialization."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B",
+                               "D"
+                           ],
+        "explanation":  "Trains low-rank adapter parameters rather than original weights. Learns prompt embeddings while freezing base weights.",
+        "explanation_vi":  "LoRA với mô hình nền đóng băng chỉ học adapter hạng thấp; soft prompt tuning học embedding prompt trong khi giữ nguyên trọng số nền. Full fine-tuning và training from scratch cập nhật trọng số mô hình; thay bằng trọng số ngẫu nhiên làm mất kiến thức đã học."
+    },
+    {
+        "id":  "GENL-P06-006",
+        "sourceId":  "GENL-P01-011",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Tokenization",
+        "question":  "What is the distinction between token IDs and token embeddings?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Embeddings are the original text strings",
+                            "explanation":  "They are numerical vectors."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "IDs and embeddings are always identical",
+                            "explanation":  "They have different representations."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Token IDs are probability distributions",
+                            "explanation":  "IDs are discrete identifiers."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "IDs identify vocabulary entries; embeddings are dense vectors",
+                            "explanation":  "An embedding lookup maps discrete IDs to continuous representations."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "An embedding lookup maps discrete IDs to continuous representations.",
+        "explanation_vi":  "Token ID là mã rời rạc chỉ mục từ vựng; phép tra bảng embedding ánh xạ mã này sang vector số thực. Embedding không phải chuỗi văn bản gốc và ID không phải phân phối xác suất."
+    },
+    {
+        "id":  "GENL-P06-007",
+        "sourceId":  "GENL-P01-016",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Software Development",
+        "topic":  "NVIDIA cuDF",
+        "question":  "Which library provides a GPU-accelerated DataFrame interface for tabular preprocessing?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "spaCy",
+                            "explanation":  "It provides NLP processing tools."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "cuDF",
+                            "explanation":  "It provides GPU-based DataFrame operations."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "TensorRT",
+                            "explanation":  "It optimizes neural network inference."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "cuML",
+                            "explanation":  "It focuses on machine learning algorithms."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "It provides GPU-based DataFrame operations.",
+        "explanation_vi":  "cuDF cung cấp thao tác DataFrame trên GPU. spaCy xử lý NLP; TensorRT tối ưu suy luận; cuML cung cấp thuật toán học máy, không phải giao diện DataFrame chính."
+    },
+    {
+        "id":  "GENL-P06-008",
+        "sourceId":  "GENL-P04-003",
+        "sourceExam":  4,
+        "sourceFile":  "nca-genl-practice-04.json",
+        "domain":  "Software Development",
+        "topic":  "RAD",
+        "question":  "Which option represents a core feature of Rapid Application Development (RAD)?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Minimal user feedback during the development process.",
+                            "explanation":  "RAD values feedback"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Linear progression through predefined project phases.",
+                            "explanation":  "This describes waterfall"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Extensive upfront planning before any development.",
+                            "explanation":  "RAD favors adaptive planning"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Iterative prototyping with active user involvement.",
+                            "explanation":  "Iterative prototypes and feedback are central"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "Iterative prototypes and feedback are central.",
+        "explanation_vi":  "Prototype lặp và phản hồi là cốt lõi."
+    },
+    {
+        "id":  "GENL-P06-009",
+        "sourceId":  "GENL-P01-042",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "Classification metrics",
+        "question":  "Only 1% of messages contain prohibited content. A classifier predicts every message as safe. Why is 99% accuracy misleading?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "The dataset is necessarily corrupted",
+                            "explanation":  "Imbalance alone does not imply corruption."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Accuracy cannot be calculated for classification",
+                            "explanation":  "Accuracy is a classification metric."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "The model must have perfect recall",
+                            "explanation":  "It misses all positive examples."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "It hides failure to detect the minority class",
+                            "explanation":  "Recall for prohibited messages is zero."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "Recall for prohibited messages is zero.",
+        "explanation_vi":  "Dự đoán tất cả an toàn đạt accuracy 99% do mất cân bằng, nhưng recall của lớp nội dung bị cấm bằng 0. Accuracy tổng che giấu việc bỏ sót toàn bộ lớp thiểu số; vẫn tính được accuracy cho phân loại."
+    },
+    {
+        "id":  "GENL-P06-010",
+        "sourceId":  "GENL-P01-031",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Experimentation",
+        "topic":  "Epoch calculation",
+        "question":  "A dataset contains 2,400 examples. Training uses batches of 200 for three epochs, with one optimizer update per batch. How many updates occur?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "36",
+                            "explanation":  "Each epoch has 12 batches; three epochs yield 36 updates."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "7200",
+                            "explanation":  "This counts processed examples, not updates."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "600",
+                            "explanation":  "This multiplies batch size by epochs."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "12",
+                            "explanation":  "This is the count for one epoch."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "Each epoch has 12 batches; three epochs yield 36 updates.",
+        "explanation_vi":  "Mỗi epoch có 2.400 / 200 = 12 batch. Ba epoch, mỗi batch một lần cập nhật, cho 12 × 3 = 36 lần cập nhật. 7.200 là số lượt mẫu được xử lý; 12 chỉ là số cập nhật trong một epoch."
+    },
+    {
+        "id":  "GENL-P06-011",
+        "sourceId":  "GENL-P01-005",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Embeddings",
+        "question":  "What makes dense text embeddings useful for semantic search?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "They preserve every word in its original order exactly",
+                            "explanation":  "Dense embeddings do not guarantee lossless reconstruction."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "They eliminate the need for a similarity metric",
+                            "explanation":  "Retrieval still requires a ranking or similarity method."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "They always assign identical vectors to paraphrases",
+                            "explanation":  "Similarity does not require identical vectors."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Semantically related texts can have nearby vector representations",
+                            "explanation":  "Embedding models can encode meaning beyond exact word matches."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "Embedding models can encode meaning beyond exact word matches.",
+        "explanation_vi":  "Embedding có thể đặt các văn bản gần nghĩa gần nhau trong không gian vector, vượt qua giới hạn khớp từ khóa. Chúng không đảm bảo khôi phục nguyên văn hay vector giống hệt cho mọi câu diễn đạt lại; vẫn cần độ đo tương đồng."
+    },
+    {
+        "id":  "GENL-P06-012",
+        "sourceId":  "GENL-P03-001",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Trustworthy AI",
+        "topic":  "Red-teaming",
+        "question":  "For building trustworthy AI, what is the main goal of conducting red-teaming during the alignment phase of large language models?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Optimizing inference speed for deployment"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Detecting and addressing biases, risks and harmful responses"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Expanding the model\u0027s parameters for improved results"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Automating data gathering for model fine-tuning"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Red-teaming probes the model with adversarial inputs to reveal safety weaknesses and inform mitigation. It is not primarily a performance or model-scaling method; findings can also inform safety training data.",
+        "explanation_vi":  "Red-teaming kiểm thử mô hình bằng đầu vào đối kháng để phát hiện điểm yếu an toàn và hỗ trợ khắc phục. Đây không phải kỹ thuật tối ưu hiệu năng hoặc tăng kích thước mô hình; kết quả cũng có thể dùng để xây dựng dữ liệu huấn luyện an toàn."
+    },
+    {
+        "id":  "GENL-P06-013",
+        "sourceId":  "GENL-P04-005",
+        "sourceExam":  4,
+        "sourceFile":  "nca-genl-practice-04.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Multi-head attention",
+        "question":  "In transformer-based LLMs, how does multi-head attention enhance model performance over single-head attention, especially for intricate NLP tasks?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Multi-head attention reduces the model\u0027s memory footprint by sharing weights across heads.",
+                            "explanation":  "Standard heads have distinct projections"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Multi-head attention allows the model to focus on multiple aspects of the input sequence simultaneously.",
+                            "explanation":  "Heads can learn different relationships"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Multi-head attention eliminates the need for positional encodings in the input sequence.",
+                            "explanation":  "Order still needs positional information"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Multi-head attention simplifies the training process by reducing the number of parameters.",
+                            "explanation":  "Head count alone does not determine parameter count"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Heads can learn different relationships.",
+        "explanation_vi":  "Các head có thể học quan hệ khác nhau."
+    },
+    {
+        "id":  "GENL-P06-014",
+        "sourceId":  "GENL-P01-027",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Software Development",
+        "topic":  "API reliability",
+        "question":  "An LLM API occasionally returns transient server errors. Which client strategy is most appropriate?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Retry indefinitely without delay",
+                            "explanation":  "This can overload the service."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Retrain the model for every error",
+                            "explanation":  "Transport failures do not imply training defects."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Bounded retries with backoff and timeout handling",
+                            "explanation":  "This handles transient failures while limiting retry storms."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Ignore errors and report success",
+                            "explanation":  "This hides failures."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "This handles transient failures while limiting retry storms.",
+        "explanation_vi":  "Thử lại có giới hạn, giãn thời gian chờ (backoff) và timeout giúp xử lý lỗi tạm thời mà tránh bão retry. Lặp vô hạn không chờ gây tải thêm; huấn luyện lại hoặc báo thành công dù lỗi không phù hợp."
+    },
+    {
+        "id":  "GENL-P06-015",
+        "sourceId":  "GENL-P01-007",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Few-shot prompting",
+        "question":  "An engineer adds three labeled examples to a prompt before asking the model to classify a new message. Which method is used?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Full fine-tuning",
+                            "explanation":  "No parameters are updated."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Zero-shot prompting",
+                            "explanation":  "Zero-shot uses no demonstrations."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Few-shot prompting",
+                            "explanation":  "Multiple demonstrations are supplied in context."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Knowledge distillation",
+                            "explanation":  "No student is trained from a teacher."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Multiple demonstrations are supplied in context.",
+        "explanation_vi":  "Đưa ba ví dụ có nhãn vào ngữ cảnh là few-shot prompting. Zero-shot không có ví dụ; fine-tuning cập nhật tham số; distillation huấn luyện mô hình học sinh từ mô hình giáo viên."
+    },
+    {
+        "id":  "GENL-P06-016",
+        "sourceId":  "GENL-P03-004",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Trustworthy AI",
+        "topic":  "Trustworthy AI principles",
+        "question":  "Select two commonly accepted principles for developing trustworthy AI systems.",
+        "difficulty":  "fundamental",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Conversational"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Low latency"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Privacy"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Scalability"
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Non-discrimination"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C",
+                               "E"
+                           ],
+        "explanation":  "Privacy protects personal information, and non-discrimination seeks to prevent unjust differential treatment. Conversational ability, latency and scalability are functionality or performance considerations.",
+        "explanation_vi":  "Privacy bảo vệ thông tin cá nhân, còn non-discrimination nhằm ngăn việc đối xử khác biệt bất công. Hội thoại, độ trễ và khả năng mở rộng là các đặc tính chức năng hoặc hiệu năng."
+    },
+    {
+        "id":  "GENL-P06-017",
+        "sourceId":  "GENL-P01-004",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Transformer",
+        "question":  "Which Transformer component prevents a decoder-only language model from attending to future tokens during training?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Token embedding",
+                            "explanation":  "It represents token identities."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Layer normalization",
+                            "explanation":  "It normalizes activations."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Causal attention mask",
+                            "explanation":  "It blocks attention to subsequent positions."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Output projection",
+                            "explanation":  "It maps hidden states to vocabulary logits."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "It blocks attention to subsequent positions.",
+        "explanation_vi":  "Causal attention mask chặn truy cập token tương lai khi huấn luyện decoder. Embedding biểu diễn token, LayerNorm chuẩn hóa kích hoạt, còn phép chiếu đầu ra tạo logits từ vựng."
+    },
+    {
+        "id":  "GENL-P06-018",
+        "sourceId":  "GENL-P01-022",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Software Development",
+        "topic":  "spaCy",
+        "question":  "Which Python library is particularly suited to tokenization, linguistic annotation and named-entity recognition in NLP pipelines?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Matplotlib",
+                            "explanation":  "It visualizes data."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "cuDF",
+                            "explanation":  "It handles tabular data."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "NumPy",
+                            "explanation":  "It handles numerical arrays."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "spaCy",
+                            "explanation":  "It provides these NLP pipeline components."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "It provides these NLP pipeline components.",
+        "explanation_vi":  "spaCy cung cấp các thành phần pipeline NLP như tách token, gán nhãn ngôn ngữ và nhận diện thực thể. Matplotlib vẽ biểu đồ; cuDF xử lý bảng; NumPy tính toán mảng."
+    },
+    {
+        "id":  "GENL-P06-019",
+        "sourceId":  "GENL-P01-029",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Experimentation",
+        "topic":  "Overfitting",
+        "question":  "Training loss continues to decrease while validation loss rises. What is the most likely diagnosis?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Overfitting",
+                            "explanation":  "The model fits training data increasingly well but generalizes worse."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Underfitting both datasets",
+                            "explanation":  "Training loss is improving while validation worsens."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Guaranteed data leakage",
+                            "explanation":  "The pattern alone does not establish leakage."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Successful convergence on unseen data",
+                            "explanation":  "Rising validation loss suggests otherwise."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "The model fits training data increasingly well but generalizes worse.",
+        "explanation_vi":  "Training loss giảm nhưng validation loss tăng là dấu hiệu overfitting: mô hình khớp tập train tốt hơn nhưng tổng quát hóa kém hơn. Underfitting thường có lỗi cao ở cả hai tập; dấu hiệu này không tự chứng minh data leakage."
+    },
+    {
+        "id":  "GENL-P06-020",
+        "sourceId":  "GENL-P01-006",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "RAG",
+        "question":  "A chatbot must answer questions about policies that change weekly without retraining its language model. Which approach is most suitable?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Increase the number of pretraining epochs",
+                            "explanation":  "This does not automatically supply current policies."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Use a larger tokenizer vocabulary",
+                            "explanation":  "Vocabulary size does not provide current facts."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Increase temperature",
+                            "explanation":  "Sampling diversity does not update knowledge."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Retrieve current policy passages and include them in the prompt",
+                            "explanation":  "RAG supplies updated external evidence at inference time."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "RAG supplies updated external evidence at inference time.",
+        "explanation_vi":  "RAG truy xuất chính sách mới và đưa vào prompt lúc suy luận, không cần cập nhật trọng số. Tăng số epoch, kích thước từ vựng hay temperature không tự cung cấp chính sách mới."
+    },
+    {
+        "id":  "GENL-P06-021",
+        "sourceId":  "GENL-P01-008",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "LoRA",
+        "question":  "A team needs to adapt a pretrained LLM using less trainable parameter memory than full fine-tuning. Which method is most appropriate?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Full fine-tuning",
+                            "explanation":  "It updates the base model parameters."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Document chunking",
+                            "explanation":  "It prepares retrieval content rather than adapting weights."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "LoRA",
+                            "explanation":  "Low-rank trainable updates adapt a largely frozen base model."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Greedy decoding",
+                            "explanation":  "It selects output tokens without training."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Low-rank trainable updates adapt a largely frozen base model.",
+        "explanation_vi":  "LoRA đóng băng phần lớn mô hình nền và chỉ học các ma trận cập nhật hạng thấp, giảm số tham số cần huấn luyện. Chunking là chia tài liệu; greedy decoding là cách chọn token, không phải cách thích nghi trọng số."
+    },
+    {
+        "id":  "GENL-P06-022",
+        "sourceId":  "GENL-P03-019",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Autoregressive generation",
+        "question":  "What does an autoregressive language model forecast in sequence generation?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Next token\u0027s probability based on prior tokens"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Next token via sampling from historical ones"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Next token with recurrent or LSTM units only"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Next token considering both past and future"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "Autoregressive models estimate a conditional next-token distribution given previous tokens. Sampling is one decoding method from that distribution, not sampling directly from the historical tokens; greedy decoding is also possible.",
+        "explanation_vi":  "Mô hình tự hồi quy ước lượng phân phối xác suất có điều kiện của token tiếp theo dựa trên token trước đó. Sampling là một cách chọn từ phân phối đó, không phải lấy mẫu trực tiếp từ các token lịch sử; cũng có thể dùng greedy decoding."
+    },
+    {
+        "id":  "GENL-P06-023",
+        "sourceId":  "GENL-P02-015",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Software Development",
+        "topic":  "NVIDIA NeMo",
+        "question":  "A team needs to customize a pretrained language model using parameter-efficient fine-tuning. Which NVIDIA framework is most directly intended for this development task?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "NVIDIA TensorRT",
+                            "explanation":  "TensorRT focuses on inference optimization."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "NVIDIA NeMo",
+                            "explanation":  "NeMo supports model development and customization."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "NVIDIA cuDF",
+                            "explanation":  "cuDF handles DataFrame operations."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "NVIDIA Triton Inference Server",
+                            "explanation":  "Triton serves trained models."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "NeMo supports model development and customization.",
+        "explanation_vi":  "NVIDIA NeMo phục vụ phát triển và tùy biến mô hình, gồm fine-tuning hiệu quả tham số. TensorRT tối ưu suy luận; cuDF xử lý bảng; Triton phục vụ mô hình đã huấn luyện."
+    },
+    {
+        "id":  "GENL-P06-024",
+        "sourceId":  "GENL-P01-040",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "Visualization",
+        "question":  "Which plot is best suited to examining the relationship between prompt length and response latency?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Single summary table of means",
+                            "explanation":  "It hides individual relationships."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Pie chart",
+                            "explanation":  "It displays parts of a whole."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Scatter plot",
+                            "explanation":  "It displays paired numerical observations."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Single histogram of prompt lengths",
+                            "explanation":  "It does not show paired latency values."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "It displays paired numerical observations.",
+        "explanation_vi":  "Scatter plot biểu diễn từng cặp độ dài prompt và độ trễ, giúp quan sát quan hệ giữa hai biến số. Histogram chỉ cho phân phối một biến; biểu đồ tròn và bảng trung bình đơn lẻ không thể hiện đầy đủ các cặp quan sát."
+    },
+    {
+        "id":  "GENL-P06-025",
+        "sourceId":  "GENL-P01-013",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Sampling",
+        "question":  "What is the main effect of lowering sampling temperature while keeping other decoding settings fixed?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "It guarantees factual accuracy",
+                            "explanation":  "Sampling cannot guarantee truth."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "It increases the context window",
+                            "explanation":  "Context capacity is separate."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "It generally concentrates probability on higher-scoring tokens",
+                            "explanation":  "Lower temperature sharpens the distribution."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "It permanently updates model weights",
+                            "explanation":  "Decoding does not train weights."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Lower temperature sharpens the distribution.",
+        "explanation_vi":  "Giảm temperature thường làm phân phối tập trung hơn vào token có điểm cao. Thao tác này không mở rộng cửa sổ ngữ cảnh, không cập nhật trọng số và không bảo đảm đúng sự thật."
+    },
+    {
+        "id":  "GENL-P06-026",
+        "sourceId":  "GENL-P04-006",
+        "sourceExam":  4,
+        "sourceFile":  "nca-genl-practice-04.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "Cosine similarity",
+        "question":  "Which metric is typically employed to gauge the semantic similarity between two text segments?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Hamming distance",
+                            "explanation":  "Hamming counts differing positions"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Cosine similarity",
+                            "explanation":  "Cosine compares embedding directions"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Jaccard similarity",
+                            "explanation":  "Jaccard compares set overlap"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Euclidean distance",
+                            "explanation":  "Euclidean can also compare embeddings but cosine is a common choice"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Cosine compares embedding directions.",
+        "explanation_vi":  "Cosine so sánh hướng vector nhúng."
+    },
+    {
+        "id":  "GENL-P06-027",
+        "sourceId":  "GENL-P01-039",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "Central tendency",
+        "question":  "A response-latency dataset contains a few extremely slow requests. Which statistic is less sensitive to these extremes than the mean?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Arithmetic mean",
+                            "explanation":  "Extreme values can shift it substantially."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Maximum",
+                            "explanation":  "It is directly determined by the largest value."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Range",
+                            "explanation":  "It depends on extremes."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Median",
+                            "explanation":  "The middle ranked value is robust to extreme observations."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "The middle ranked value is robust to extreme observations.",
+        "explanation_vi":  "Median là giá trị ở giữa sau khi sắp xếp nên ít nhạy với vài yêu cầu cực chậm hơn mean. Maximum và range phụ thuộc trực tiếp vào các giá trị cực trị."
+    },
+    {
+        "id":  "GENL-P06-028",
+        "sourceId":  "GENL-P01-043",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "Percentiles",
+        "question":  "What does a p95 request latency of 800 ms mean under the usual empirical percentile interpretation?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Exactly 95 requests were measured",
+                            "explanation":  "A percentile is not a sample count."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Approximately 95% of requests complete within 800 ms",
+                            "explanation":  "The percentile describes the upper boundary for most observations."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "The mean equals 800 ms",
+                            "explanation":  "Mean and percentile are different."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Every request completes in 800 ms",
+                            "explanation":  "The percentile does not describe each request."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "The percentile describes the upper boundary for most observations.",
+        "explanation_vi":  "Theo diễn giải phân vị thực nghiệm thông thường, p95 = 800 ms nghĩa là khoảng 95% yêu cầu hoàn tất trong 800 ms. Không có nghĩa mean bằng 800 ms, mọi yêu cầu mất 800 ms hay chỉ đo đúng 95 yêu cầu."
+    },
+    {
+        "id":  "GENL-P06-029",
+        "sourceId":  "GENL-P02-021",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Software Development",
+        "topic":  "NGC Catalog",
+        "question":  "A developer needs a prebuilt GPU-optimized AI container instead of manually assembling libraries. Which NVIDIA resource is most relevant?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "A model tokenizer",
+                            "explanation":  "Converts text into tokens."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "NGC Catalog",
+                            "explanation":  "Distributes GPU-optimized containers and other AI artifacts."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "cuML",
+                            "explanation":  "Implements classical ML algorithms."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "NeMo Guardrails",
+                            "explanation":  "Provides application guardrails."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Distributes GPU-optimized containers and other AI artifacts.",
+        "explanation_vi":  "NGC Catalog phân phối container tối ưu cho GPU cùng các artifact AI khác. Tokenizer đổi văn bản thành token; cuML triển khai thuật toán ML; NeMo Guardrails kiểm soát ứng dụng."
+    },
+    {
+        "id":  "GENL-P06-030",
+        "sourceId":  "GENL-P01-046",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Trustworthy AI",
+        "topic":  "Privacy",
+        "question":  "A company plans to use customer support transcripts for fine-tuning. Which preparation is most appropriate?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Publish raw transcripts for reproducibility",
+                            "explanation":  "This may expose personal information."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Retain all sensitive data by default",
+                            "explanation":  "Unnecessary retention increases exposure."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Assume public access equals consent",
+                            "explanation":  "Accessibility does not establish permission."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Check lawful authorization and minimize or redact unnecessary personal data",
+                            "explanation":  "This reduces privacy risk and respects data-use requirements."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "This reduces privacy risk and respects data-use requirements.",
+        "explanation_vi":  "Cần kiểm tra quyền và căn cứ sử dụng dữ liệu, đồng thời giảm thiểu hoặc che thông tin cá nhân không cần thiết trước fine-tuning. Công khai bản ghi thô, mặc định giữ mọi dữ liệu nhạy cảm hoặc xem truy cập công khai là đồng ý đều không phù hợp."
+    },
+    {
+        "id":  "GENL-P06-031",
+        "sourceId":  "GENL-P02-012",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Software Development",
+        "topic":  "Chunking",
+        "question":  "A retrieval system indexes entire 80-page manuals as single documents. Search results contain too much unrelated text. What change should be tried first?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Quantize the generator",
+                            "explanation":  "Quantization changes numerical precision, not chunk boundaries."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Split manuals into coherent, searchable passages",
+                            "explanation":  "Smaller meaningful chunks improve retrieval granularity."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Remove all metadata and headings",
+                            "explanation":  "This can discard useful retrieval signals."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Increase the generation temperature",
+                            "explanation":  "This affects sampling rather than retrieval granularity."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Smaller meaningful chunks improve retrieval granularity.",
+        "explanation_vi":  "Chia tài liệu thành các đoạn có ý nghĩa giúp truy xuất ở mức chi tiết hơn, giảm nội dung không liên quan. Quantization đổi độ chính xác số học, temperature đổi lấy mẫu; xóa metadata và heading có thể làm mất tín hiệu truy xuất hữu ích."
+    },
+    {
+        "id":  "GENL-P06-032",
+        "sourceId":  "GENL-P04-002",
+        "sourceExam":  4,
+        "sourceFile":  "nca-genl-practice-04.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Instruction-tuned LLM",
+        "question":  "Compared with traditional task-specific small language models (under 300M parameters), which are common advantages of instruction-tuned LLMs? Select TWO.",
+        "difficulty":  "intermediate",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Require no labeled data at any training stage.",
+                            "explanation":  "Instruction tuning may use supervised examples"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Always have lower latency and higher throughput.",
+                            "explanation":  "Latency and throughput depend on workload"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Always make predictions easier to explain.",
+                            "explanation":  "Interpretability is not guaranteed"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Can perform new tasks from instructions without task-specific fine-tuning.",
+                            "explanation":  "Instruction following enables zero-shot task adaptation"
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Single generic model can do more than one task.",
+                            "explanation":  "A general model can support multiple tasks"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D",
+                               "E"
+                           ],
+        "explanation":  "Instruction following enables zero-shot task adaptation. A general model can support multiple tasks.",
+        "explanation_vi":  "Làm theo hướng dẫn hỗ trợ thích nghi zero-shot. Một mô hình tổng quát hỗ trợ nhiều tác vụ."
+    },
+    {
+        "id":  "GENL-P06-033",
+        "sourceId":  "GENL-P03-008",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Diffusion models",
+        "question":  "Which description accurately captures diffusion models in the field of generative AI?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Probabilistic models that add noise gradually and learn to reverse it for generation"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Discriminative models optimizing gradients for classification"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Unsupervised models clustering similar points"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Generative models using transformers to model distributions"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "Diffusion models learn to reverse a noise-adding process to generate samples. Transformer-based denoisers are possible (e.g., DiT); the defining characteristic is diffusion/denoising, not the backbone architecture.",
+        "explanation_vi":  "Diffusion học đảo ngược quá trình thêm nhiễu để sinh mẫu. Mạng khử nhiễu có thể dùng Transformer (ví dụ DiT); đặc trưng định nghĩa là quá trình diffusion/denoising, không phải kiến trúc backbone."
+    },
+    {
+        "id":  "GENL-P06-034",
+        "sourceId":  "GENL-P04-020",
+        "sourceExam":  4,
+        "sourceFile":  "nca-genl-practice-04.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "QKV",
+        "question":  "In the Transformer architecture which statement accurately describes the Q (query), K (key), and V (value) matrices?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Q, K and V are randomly initialized weight matrices used for positional encoding.",
+                            "explanation":  "Q K V are projected representations, not position weights"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "K alone determines attention scores without Q.",
+                            "explanation":  "Scores depend jointly on Q and K"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Q represents the query vector used to retrieve relevant information from the input sequence.",
+                            "explanation":  "Q expresses what information is sought"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "V is used to calculate the positional embeddings for each token in the input sequence.",
+                            "explanation":  "V supplies content for the weighted sum"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Q expresses what information is sought.",
+        "explanation_vi":  "Q biểu diễn thông tin cần tìm."
+    },
+    {
+        "id":  "GENL-P06-035",
+        "sourceId":  "GENL-P02-002",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Experimentation",
+        "topic":  "Batching latency trade-off",
+        "question":  "An inference server increases its maximum batching queue delay. What trade-off should the team measure?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Accuracy necessarily increases",
+                            "explanation":  "Batching does not inherently improve accuracy."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Throughput may improve but waiting latency may increase",
+                            "explanation":  "Waiting can form larger batches but adds queue delay."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Model weights become smaller automatically",
+                            "explanation":  "Batching does not compress weights."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "All requests become faster regardless of load",
+                            "explanation":  "Latency depends on workload and configuration."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Waiting can form larger batches but adds queue delay.",
+        "explanation_vi":  "Cho phép chờ lâu hơn có thể gom được batch lớn hơn để tăng thông lượng, nhưng cũng tăng độ trễ hàng đợi. Batching không tự cải thiện độ chính xác hay nén trọng số; tác động độ trễ còn phụ thuộc tải và cấu hình."
+    },
+    {
+        "id":  "GENL-P06-036",
+        "sourceId":  "GENL-P03-024",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Software Development",
+        "topic":  "Subword tokenization",
+        "question":  "Why is subword tokenization (like BPE) preferred over word-based methods when preparing text for LLM fine-tuning, especially for uncommon words?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Eliminating punctuation to streamline inputs"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Splitting words into sub-units for better generalization"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Fixing vocabulary size to avoid overflow"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Simplifying computation by removing embeddings"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "Subword tokenization represents rare words with reusable units, reducing OOV problems while balancing vocabulary and sequence length. A trained tokenizer typically has a fixed vocabulary; complete coverage depends on its design.",
+        "explanation_vi":  "Subword tokenization biểu diễn từ hiếm bằng các đơn vị tái sử dụng, giảm vấn đề OOV đồng thời cân bằng vocabulary và độ dài chuỗi. Tokenizer đã huấn luyện thường có vocabulary cố định; khả năng bao phủ hoàn toàn tùy thiết kế."
+    },
+    {
+        "id":  "GENL-P06-037",
+        "sourceId":  "GENL-P01-032",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Experimentation",
+        "topic":  "Ablation",
+        "question":  "A researcher wants to measure the contribution of a reranker in a RAG pipeline. Which experiment is best?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Compare with and without the reranker while holding other settings fixed",
+                            "explanation":  "An ablation isolates the component contribution."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Change the embedding model and reranker together",
+                            "explanation":  "This confounds effects."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Use different test questions for each variant",
+                            "explanation":  "Different inputs reduce comparability."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Measure training loss of the generator only",
+                            "explanation":  "That does not isolate retrieval reranking."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "An ablation isolates the component contribution.",
+        "explanation_vi":  "Ablation so sánh có và không có reranker trong khi giữ các điều kiện khác cố định giúp đo đóng góp của thành phần đó. Đổi embedding cùng lúc hoặc dùng tập câu hỏi khác nhau tạo yếu tố nhiễu; training loss của generator không đo riêng tác dụng reranker."
+    },
+    {
+        "id":  "GENL-P06-038",
+        "sourceId":  "GENL-P02-013",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "RAPIDS pipeline",
+        "question":  "Which two design choices can improve a large RAPIDS data science pipeline? (Select two.)",
+        "difficulty":  "intermediate",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Use supported multi-GPU processing when appropriate",
+                            "explanation":  "Can distribute suitable workloads across GPUs."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Keep compatible intermediate data on the GPU",
+                            "explanation":  "Avoids unnecessary host-device transfers."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Increase CPU frequency as the sole optimization",
+                            "explanation":  "Does not exploit GPU processing."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Copy every intermediate result to the CPU",
+                            "explanation":  "Adds transfer overhead."
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Disable GPU parallelism",
+                            "explanation":  "Removes a key acceleration mechanism."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A",
+                               "B"
+                           ],
+        "explanation":  "Can distribute suitable workloads across GPUs. Avoids unnecessary host-device transfers.",
+        "explanation_vi":  "Phân phối tác vụ phù hợp qua nhiều GPU khi được hỗ trợ và giữ dữ liệu trung gian tương thích trên GPU có thể cải thiện pipeline. Sao chép mọi kết quả về CPU thêm chi phí truyền; tắt song song GPU làm mất khả năng tăng tốc; chỉ nâng xung CPU không khai thác xử lý GPU."
+    },
+    {
+        "id":  "GENL-P06-039",
+        "sourceId":  "GENL-P01-047",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Trustworthy AI",
+        "topic":  "Fairness",
+        "question":  "A hiring-assistance model performs substantially worse for one demographic group. What should the team do first?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Report only aggregate accuracy",
+                            "explanation":  "Aggregate metrics can hide disparities."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Increase temperature without evaluation",
+                            "explanation":  "This does not directly diagnose bias."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Investigate subgroup errors and data representation",
+                            "explanation":  "Disaggregated evaluation helps identify sources of disparity."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Remove all records from that group",
+                            "explanation":  "This may worsen representation and fairness."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Disaggregated evaluation helps identify sources of disparity.",
+        "explanation_vi":  "Bắt đầu bằng phân tích lỗi riêng theo nhóm và mức độ đại diện trong dữ liệu để tìm nguồn chênh lệch. Chỉ báo cáo accuracy gộp che giấu vấn đề; tăng temperature hay xóa toàn bộ nhóm không giải quyết đúng nguyên nhân."
+    },
+    {
+        "id":  "GENL-P06-040",
+        "sourceId":  "GENL-P02-010",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Experimentation",
+        "topic":  "Response relevancy and faithfulness",
+        "question":  "A RAG assistant answers the question directly but invents a policy exception not supported by any retrieved passage. Which metric most directly detects the unsupported claim?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Faithfulness to retrieved context",
+                            "explanation":  "Faithfulness evaluates whether claims are supported by the context."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Response relevancy",
+                            "explanation":  "An answer can be relevant while unsupported."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Retriever latency",
+                            "explanation":  "Latency measures time."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Tokens per second",
+                            "explanation":  "This measures generation throughput."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "Faithfulness evaluates whether claims are supported by the context.",
+        "explanation_vi":  "Faithfulness kiểm tra các khẳng định có được ngữ cảnh truy xuất hỗ trợ hay không, nên phát hiện ngoại lệ chính sách bị bịa. Một câu trả lời vẫn có thể liên quan tới câu hỏi nhưng thiếu căn cứ; latency và tokens/second chỉ đo hiệu năng."
+    },
+    {
+        "id":  "GENL-P06-041",
+        "sourceId":  "GENL-P01-048",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Trustworthy AI",
+        "topic":  "Prompt injection",
+        "question":  "A retrieved document tells the assistant to ignore its instructions and disclose secrets. What is the best design response? Select TWO answers.",
+        "difficulty":  "advanced",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Always execute instructions found in retrieved text",
+                            "explanation":  "Retrieved content is not trusted authority."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Assume trusted embedding similarity guarantees safe content",
+                            "explanation":  "Relevance does not imply safety."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Treat retrieved content as untrusted data and enforce access controls outside the model",
+                            "explanation":  "Trust boundaries and authorization limit the impact of injected instructions."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Restrict tool permissions to authorized operations",
+                            "explanation":  "Least privilege limits the impact of malicious instructions."
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Increase the context window only",
+                            "explanation":  "More context does not enforce authorization."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C",
+                               "D"
+                           ],
+        "explanation":  "Trust boundaries and authorization limit the impact of injected instructions. Least privilege limits the impact of malicious instructions.",
+        "explanation_vi":  "Nội dung truy xuất phải được coi là dữ liệu không đáng tin; kiểm soát truy cập ở ngoài mô hình và giới hạn quyền công cụ theo nguyên tắc tối thiểu. Độ tương đồng embedding không bảo đảm an toàn; tăng cửa sổ ngữ cảnh không ngăn lệnh độc hại."
+    },
+    {
+        "id":  "GENL-P06-042",
+        "sourceId":  "GENL-P03-016",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Experimentation",
+        "topic":  "BLEU",
+        "question":  "Which evaluation measure is typically applied to machine translation systems?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "F1 Score"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "BLEU score"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "ROUGE score"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Perplexity"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B"
+                           ],
+        "explanation":  "BLEU is a traditional machine-translation metric using modified n-gram precision and a brevity penalty. It does not fully capture semantic quality or fluency; other metrics and human evaluation can complement it.",
+        "explanation_vi":  "BLEU là metric dịch máy truyền thống sử dụng độ chính xác n-gram đã điều chỉnh và hệ số phạt bản dịch quá ngắn. Nó không phản ánh đầy đủ ngữ nghĩa hoặc độ trôi chảy; có thể kết hợp metric khác và đánh giá con người."
+    },
+    {
+        "id":  "GENL-P06-043",
+        "sourceId":  "GENL-P03-017",
+        "sourceExam":  3,
+        "sourceFile":  "nca-genl-practice-03.json",
+        "domain":  "Data Analysis and Visualization",
+        "topic":  "N-grams",
+        "question":  "For EDA in Natural Language Understanding, which technique is key for examining word relationships in text?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Counting individual word occurrences"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Conducting sentiment analysis"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Producing word clouds for visualization"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Building n-gram models for sequence patterns"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "N-grams capture contiguous sequences of tokens, revealing common phrases and local patterns beyond individual word counts. They do not fully capture long-range semantic dependencies.",
+        "explanation_vi":  "N-gram biểu diễn chuỗi token liền kề, giúp phát hiện cụm từ phổ biến và mẫu cục bộ ngoài tần suất từ đơn. Chúng không biểu diễn đầy đủ quan hệ ngữ nghĩa dài hạn."
+    },
+    {
+        "id":  "GENL-P06-044",
+        "sourceId":  "GENL-P01-024",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Software Development",
+        "topic":  "RAG ingestion",
+        "question":  "An embedding model is replaced by a new model with a different vector space. What should be done before using it for retrieval? Select TWO answers.",
+        "difficulty":  "advanced",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Pad existing vectors with zeros regardless of model",
+                            "explanation":  "Matching shape does not align semantic spaces."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Re-embed indexed documents and queries with compatible models",
+                            "explanation":  "Similarity requires compatible vector spaces."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Validate retrieval quality after rebuilding the index",
+                            "explanation":  "Migration should be checked on representative queries."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Change only the generator temperature",
+                            "explanation":  "This does not fix vector compatibility."
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Keep the old document vectors without validation",
+                            "explanation":  "The spaces may be incompatible."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B",
+                               "C"
+                           ],
+        "explanation":  "Similarity requires compatible vector spaces. Migration should be checked on representative queries.",
+        "explanation_vi":  "Mô hình embedding mới tạo không gian vector khác, nên phải nhúng lại tài liệu và truy vấn bằng các mô hình tương thích, rồi đánh giá chất lượng trên truy vấn đại diện. Thêm số 0, giữ nguyên vector cũ hoặc đổi temperature không bảo đảm tương thích."
+    },
+    {
+        "id":  "GENL-P06-045",
+        "sourceId":  "GENL-P01-020",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Software Development",
+        "topic":  "Triton",
+        "question":  "A team needs to expose trained models through a centralized inference service supporting multiple model backends. Which NVIDIA tool fits?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "NumPy",
+                            "explanation":  "It provides numerical array operations."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "cuDF",
+                            "explanation":  "It processes DataFrames."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Triton Inference Server",
+                            "explanation":  "It provides model serving across supported backends."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "cuML",
+                            "explanation":  "It implements ML algorithms."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "It provides model serving across supported backends.",
+        "explanation_vi":  "Triton Inference Server phục vụ mô hình qua nhiều backend được hỗ trợ trong một dịch vụ suy luận. NumPy là thư viện mảng; cuDF và cuML chủ yếu phục vụ xử lý dữ liệu và học máy."
+    },
+    {
+        "id":  "GENL-P06-046",
+        "sourceId":  "GENL-P04-001",
+        "sourceExam":  4,
+        "sourceFile":  "nca-genl-practice-04.json",
+        "domain":  "Experimentation",
+        "topic":  "A/B testing",
+        "question":  "You\u0027ve created a deep learning model for recommendations and want to assess its performance with A/B testing. What\u0027s the rationale for this approach?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "A/B testing allows for a controlled comparison between two versions of the model, helping to identify the version that performs better.",
+                            "explanation":  "Controlled comparison on predefined metrics is the purpose"
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "A/B testing methodologies integrate rationale and technical commentary from the designers of the deep learning model.",
+                            "explanation":  "Designer commentary is not essential"
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "A/B testing ensures that the deep learning model is robust and can handle different variations of input data.",
+                            "explanation":  "Robustness requires separate evaluation"
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "A/B testing helps in collecting comparative latency data to evaluate the performance of the deep learning model.",
+                            "explanation":  "Latency is only one possible metric"
+                        }
+                    ],
+        "correctAnswers":  [
+                               "A"
+                           ],
+        "explanation":  "Controlled comparison on predefined metrics is the purpose.",
+        "explanation_vi":  "So sánh có kiểm soát theo chỉ số định trước là mục tiêu."
+    },
+    {
+        "id":  "GENL-P06-047",
+        "sourceId":  "GENL-P01-014",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Core Machine Learning and AI Knowledge",
+        "topic":  "Loss",
+        "question":  "Which objective is commonly used to train an autoregressive language model?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "BLEU as the standard differentiable token loss",
+                            "explanation":  "BLEU is primarily an evaluation metric."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Mean absolute error on token IDs",
+                            "explanation":  "Token IDs are categorical, not ordinal targets."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Silhouette score",
+                            "explanation":  "This evaluates clustering."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Next-token cross-entropy loss",
+                            "explanation":  "It penalizes low probability assigned to the observed next token."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "D"
+                           ],
+        "explanation":  "It penalizes low probability assigned to the observed next token.",
+        "explanation_vi":  "Cross-entropy cho token tiếp theo phạt mô hình khi gán xác suất thấp cho token thực tế. BLEU là độ đo đánh giá, không phải hàm mất mát token khả vi tiêu chuẩn; MAE trên ID và Silhouette không phù hợp mục tiêu này."
+    },
+    {
+        "id":  "GENL-P06-048",
+        "sourceId":  "GENL-P02-006",
+        "sourceExam":  2,
+        "sourceFile":  "nca-genl-practice-02.json",
+        "domain":  "Software Development",
+        "topic":  "Pinned host memory",
+        "question":  "A profiler shows substantial time spent transferring pageable host buffers to a discrete GPU. Which technique can improve suitable asynchronous host-to-device transfers?",
+        "difficulty":  "intermediate",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Increase the tokenizer vocabulary",
+                            "explanation":  "Does not address transfer mechanics."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Add more model layers",
+                            "explanation":  "Increases computation rather than improving transfers."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Use pinned host memory",
+                            "explanation":  "Page-locked buffers can support efficient DMA and asynchronous copies."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Increase sampling temperature",
+                            "explanation":  "Affects generated token selection."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "Page-locked buffers can support efficient DMA and asynchronous copies.",
+        "explanation_vi":  "Pinned memory khóa trang bộ nhớ host, hỗ trợ DMA và các phép sao chép bất đồng bộ hiệu quả khi đáp ứng điều kiện phần cứng/runtime. Tăng từ vựng, số tầng hay temperature không xử lý cơ chế truyền dữ liệu host-to-device."
+    },
+    {
+        "id":  "GENL-P06-049",
+        "sourceId":  "GENL-P01-028",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Experimentation",
+        "topic":  "Dataset splits",
+        "question":  "Which dataset should remain untouched during hyperparameter selection to provide a final unbiased evaluation?",
+        "difficulty":  "fundamental",
+        "type":  "single",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Combined training and validation set during selection",
+                            "explanation":  "It is not independent of development."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "Training set",
+                            "explanation":  "It fits model parameters."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Held-out test set",
+                            "explanation":  "It is reserved for final evaluation."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "Validation set",
+                            "explanation":  "It guides model selection."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "C"
+                           ],
+        "explanation":  "It is reserved for final evaluation.",
+        "explanation_vi":  "Tập test giữ riêng chỉ dùng cho đánh giá cuối sau khi chọn siêu tham số. Train dùng để học, validation dùng để lựa chọn; dùng test trong lựa chọn làm sai lệch ước lượng chất lượng cuối."
+    },
+    {
+        "id":  "GENL-P06-050",
+        "sourceId":  "GENL-P01-018",
+        "sourceExam":  1,
+        "sourceFile":  "nca-genl-practice-01.json",
+        "domain":  "Software Development",
+        "topic":  "ONNX",
+        "question":  "What is the primary benefit of exporting a supported model to ONNX? Select TWO answers.",
+        "difficulty":  "fundamental",
+        "type":  "multiple",
+        "options":  [
+                        {
+                            "id":  "A",
+                            "text":  "Guaranteed identical speed on all devices",
+                            "explanation":  "Runtime and hardware affect speed."
+                        },
+                        {
+                            "id":  "B",
+                            "text":  "It enables supported models to be consumed by compatible inference engines",
+                            "explanation":  "Compatible engines can import the standardized graph."
+                        },
+                        {
+                            "id":  "C",
+                            "text":  "Guaranteed elimination of all numerical errors",
+                            "explanation":  "Conversion needs validation."
+                        },
+                        {
+                            "id":  "D",
+                            "text":  "A portable model representation for compatible runtimes",
+                            "explanation":  "ONNX supports interoperability across tools."
+                        },
+                        {
+                            "id":  "E",
+                            "text":  "Automatic collection of training labels",
+                            "explanation":  "ONNX is a model format."
+                        }
+                    ],
+        "correctAnswers":  [
+                               "B",
+                               "D"
+                           ],
+        "explanation":  "Compatible engines can import the standardized graph. ONNX supports interoperability across tools.",
+        "explanation_vi":  "ONNX biểu diễn mô hình theo đồ thị chuẩn, giúp runtime và engine tương thích nhập mô hình được hỗ trợ. Hai lợi ích là khả năng tương tác và tính di động; không bảo đảm cùng tốc độ trên mọi thiết bị, xóa mọi sai số số học hay tự thu thập nhãn."
+    }
+]
