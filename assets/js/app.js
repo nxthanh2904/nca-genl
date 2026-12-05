@@ -1014,6 +1014,28 @@
             }
         };
 
+        function getPracticeTranslationVi(item, mode) {
+            const source = item.sourceId
+                ? Object.values(PRACTICE_EXAMS).filter(exam => !exam.composite)
+                    .flatMap(exam => exam.data).find(q => q.id === item.sourceId)
+                : item;
+            if (!source) return null;
+            const translated = PRACTICE_QUESTIONS_VI[source.id];
+            const prompt = source.questionVi || translated?.[0];
+            const options = item.options.map(opt => ({
+                letter: opt.id,
+                text: source.options.find(original => original.id === opt.id)?.textVi
+                    || translated?.['ABCDE'.indexOf(opt.id) + 1]
+                    || PRACTICE_05_OPTIONS_VI[source.id]?.['ABCDE'.indexOf(opt.id)]
+            }));
+            if (!prompt || options.some(opt => !opt.text)) return null;
+            return {
+                prompt,
+                options,
+                explanation: `<strong>Đáp án đúng: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanationVi || PRACTICE_EXAMS[mode].explanationsVi[item.id]}`
+            };
+        }
+
         function getQuizDurationSeconds(mode) {
             return PRACTICE_EXAMS[mode]?.durationSeconds || (mode === 'set30' ? 1800 : 3600);
         }
@@ -1022,6 +1044,7 @@
             if (mode === 'reference_all_en') {
                 const blueprint = parseMockQuestions('set50').map((q, idx) => ({
                     ...q,
+                    translationVi: { prompt: q.prompt, options: q.options, explanation: q.explanation },
                     prompt: EXAM_50_BILINGUAL[idx].q_en,
                     options: ['A', 'B', 'C', 'D'].map(letter => ({ letter, text: EXAM_50_BILINGUAL[idx].options_en[letter] }))
                 }));
@@ -1030,6 +1053,7 @@
                     const translation = QUICK_PRACTICE_EN[num];
                     return {
                         ...q,
+                        translationVi: { prompt: q.prompt, options: q.options, explanation: q.explanation },
                         prompt: translation.prompt,
                         options: translation.options.map((text, idx) => ({ letter: 'ABCD'[idx], text }))
                     };
@@ -1059,8 +1083,9 @@
                     num: idx + 1,
                     title: `Question ${idx + 1} (${item.topic} · ${item.difficulty})`,
                     domain: item.domain,
-                    prompt: item.questionVi ? `${item.question}<br/><em>VI: ${item.questionVi}</em>` : item.question,
-                    options: item.options.map(opt => ({ letter: opt.id, text: opt.textVi ? `${opt.text} — ${opt.textVi}` : opt.text })),
+                    prompt: item.question,
+                    options: item.options.map(opt => ({ letter: opt.id, text: opt.text })),
+                    translationVi: getPracticeTranslationVi(item, mode),
                     answer: [...item.correctAnswers].sort().join(','),
                     multiple: item.type === 'multiple',
                     explanation: `<strong>Correct Answer: ${item.correctAnswers.join(', ')}</strong><br/>${item.explanation}${item.explanationVi ? `<br/><strong>Giải thích:</strong> ${item.explanationVi}` : ''}<br/>${item.options.filter(opt => opt.explanation).map(opt => `<strong>${opt.id}.</strong> ${opt.explanation}`).join('<br/>')}`
@@ -1082,6 +1107,11 @@
                         title: isEn ? `Question ${item.num} (${item.topic})` : `Bài ${item.num} (${item.topic})`,
                         domain: item.domain,
                         prompt: isEn ? item.q_en : item.q_vi,
+                        translationVi: isEn ? {
+                            prompt: item.q_vi,
+                            options: ['A', 'B', 'C', 'D'].map(letter => ({ letter, text: item.options_vi[letter] })),
+                            explanation: `<strong>Đáp án đúng: ${item.ans}</strong><br/>${item.why_correct_vi}<br/>${item.why_wrong_vi}`
+                        } : null,
                         options,
                         answer: item.ans,
                         explanation
@@ -1792,6 +1822,7 @@
             sourceFilter: 'all',
             answered: {},
             pendingAnswers: {},
+            translated: {},
             flagged: {},
             submitted: false,
             score: 0,
@@ -1848,6 +1879,7 @@
                 sourceFilter,
                 answered: {},
                 pendingAnswers: {},
+                translated: {},
                 flagged: {},
                 submitted: false,
                 score: 0,
@@ -2136,6 +2168,8 @@
                         const chosen = quizState.answered[qIdx];
                         const selected = chosen || quizState.pendingAnswers[qIdx];
                         const isFlagged = !!quizState.flagged[qIdx];
+                        const translated = !!quizState.translated[qIdx] && !!q.translationVi;
+                        const displayed = translated ? q.translationVi : q;
                         return `
                             <div class="quiz-card" id="qcard-${qIdx}">
                                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
@@ -2143,16 +2177,21 @@
                                         <span class="brand-badge">${q.title}</span>
                                         <span class="domain-pill">${q.domain}</span>
                                     </div>
+                                    ${q.translationVi ? `
+                                        <button type="button" class="complete-btn quiz-translate-btn" id="qtranslate-${qIdx}" aria-pressed="${translated}" aria-controls="qprompt-${qIdx} qoptions-${qIdx} qexp-${qIdx}" onclick="toggleQuestionTranslation(${qIdx})">
+                                            ${translated ? '🇬🇧 Xem tiếng Anh' : '🇻🇳 Dịch sang tiếng Việt'}
+                                        </button>
+                                    ` : ''}
                                     ${strictMode && !quizState.submitted ? `
                                         <button class="complete-btn" id="qflag-${qIdx}" style="padding:4px 10px; font-size: calc(var(--reading-font-size, 1rem) * 0.76); ${isFlagged ? 'border-color:var(--accent-amber); color:var(--accent-amber);' : ''}" onclick="toggleFlagQuestion(${qIdx})">
                                             ${isFlagged ? (isEn ? '🚩 Flagged for Review' : '🚩 Đã đánh dấu xem lại') : (isEn ? '🏳️ Flag for Review' : '🏳️ Đánh dấu xem lại')}
                                         </button>
                                     ` : ''}
                                 </div>
-                                <div style="font-size: calc(var(--reading-font-size, 1rem) * 0.98); font-weight:600; color:var(--text-primary); margin-bottom:14px;">${marked.parseInline(q.prompt)}</div>
+                                <div id="qprompt-${qIdx}" lang="${translated || !isEn ? 'vi' : 'en'}" style="font-size: calc(var(--reading-font-size, 1rem) * 0.98); font-weight:600; color:var(--text-primary); margin-bottom:14px;">${marked.parseInline(displayed.prompt)}</div>
                                 ${!strictMode && q.multiple ? '<p style="color:var(--text-secondary); margin-bottom:10px;">Chọn tất cả đáp án đúng, rồi bấm <strong>Kiểm tra đáp án</strong>. Chỉ tính điểm khi chọn đúng toàn bộ.</p>' : ''}
-                                <div>
-                                    ${q.options.map(opt => {
+                                <div id="qoptions-${qIdx}" lang="${translated || !isEn ? 'vi' : 'en'}">
+                                    ${displayed.options.map(opt => {
                                         let cls = '';
                                         if (revealAnswers) {
                                             if (chosen) {
@@ -2168,14 +2207,14 @@
                                         return `
                                             <button class="quiz-option ${cls}" data-letter="${opt.letter}" aria-pressed="${!!selected && selected.split(',').includes(opt.letter)}" onclick="answerQuizQuestion(${qIdx}, '${opt.letter}', '${q.answer}')">
                                                 <strong style="color:var(--nv-green-light); min-width:24px;">${opt.letter}.</strong>
-                                                <span>${marked.parseInline(opt.text)}</span>
+                                                <span class="quiz-option-text">${marked.parseInline(opt.text)}</span>
                                             </button>
                                         `;
                                     }).join('')}
                                 </div>
                                 ${!strictMode && q.multiple ? `<button class="complete-btn" id="qcheck-${qIdx}" onclick="checkPracticeAnswer(${qIdx})" ${chosen || !selected ? 'disabled' : ''}>${chosen ? 'Đã kiểm tra' : 'Kiểm tra đáp án'}</button>` : ''}
                                 <div class="quiz-explanation ${(revealAnswers && (chosen || quizState.submitted)) ? 'visible' : ''}" id="qexp-${qIdx}">
-                                    ${marked.parseInline(q.explanation)}
+                                    ${marked.parseInline(displayed.explanation)}
                                 </div>
                             </div>
                         `;
@@ -2193,6 +2232,29 @@
 
             await postProcessRenderedDOM(container);
         }
+
+        window.toggleQuestionTranslation = async function(qIdx) {
+            const question = parseMockQuestions(quizState.mode)[qIdx];
+            const card = document.getElementById(`qcard-${qIdx}`);
+            if (!card || !question?.translationVi) return;
+            const translated = !quizState.translated[qIdx];
+            quizState.translated[qIdx] = translated;
+            const displayed = translated ? question.translationVi : question;
+            const prompt = document.getElementById(`qprompt-${qIdx}`);
+            prompt.innerHTML = marked.parseInline(displayed.prompt);
+            prompt.lang = translated ? 'vi' : 'en';
+            const options = document.getElementById(`qoptions-${qIdx}`);
+            options.lang = prompt.lang;
+            options.querySelectorAll('.quiz-option').forEach(button => {
+                const option = displayed.options.find(opt => opt.letter === button.dataset.letter);
+                button.querySelector('.quiz-option-text').innerHTML = marked.parseInline(option.text);
+            });
+            document.getElementById(`qexp-${qIdx}`).innerHTML = marked.parseInline(displayed.explanation);
+            const button = document.getElementById(`qtranslate-${qIdx}`);
+            button.textContent = translated ? '🇬🇧 Xem tiếng Anh' : '🇻🇳 Dịch sang tiếng Việt';
+            button.setAttribute('aria-pressed', String(translated));
+            await postProcessRenderedDOM(card);
+        };
 
         window.answerQuizQuestion = function(qIdx, selectedLetter, correctLetter) {
             const strictMode = isStrictExamMode(quizState.mode);

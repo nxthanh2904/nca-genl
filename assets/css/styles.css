@@ -1203,6 +1203,8 @@
         /* Quiz & Flashcards */
         .quiz-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
         .quiz-option { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; margin: 7px 0; background: var(--bg-card-alt); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.15s; text-align: left; width: 100%; color: var(--text-primary); font-family: inherit; font-size: calc(var(--reading-font-size, 1rem) * 0.9); }
+        .quiz-translate-btn { padding: 4px 10px; font-size: calc(var(--reading-font-size, 1rem) * 0.8); }
+        .quiz-translate-btn[aria-pressed="true"] { border-color: var(--nv-green); color: var(--nv-green-light); }
         .quiz-option:hover { border-color: var(--text-muted); background: var(--bg-hover); }
         .quiz-option.selected { border-color: var(--accent-blue); background: rgba(104, 155, 196, 0.14); font-weight: 600; }
         .quiz-option.correct { border-color: var(--nv-green); background: var(--nv-green-glow); }

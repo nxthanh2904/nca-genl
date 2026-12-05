@@ -1,5 +1,5 @@
 // Vietnamese explanations for docs/exams/nca-genl-practice-01.json, keyed by stable source ID.
-// These translations are used only in instant practice; the timed exam stays English.
+// Used in instant practice and per-question Vietnamese translation; exams default to English.
 const PRACTICE_01_EXPLANATIONS_VI = {
     'GENL-P01-001': 'Đây là học có giám sát vì mỗi tin nhắn có nhãn ý định do con người gán. Học tăng cường dùng phần thưởng; học không giám sát tìm cấu trúc không cần nhãn; học tự giám sát tạo mục tiêu từ chính dữ liệu.',
     'GENL-P01-002': 'K-means nhóm các khách hàng tương đồng mà không cần nhãn có sẵn. Phân loại có giám sát và Logistic Regression cần nhãn; Linear Regression dự đoán giá trị liên tục.',
