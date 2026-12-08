@@ -35,8 +35,8 @@ flowchart LR
 5. **Run Tests (Thực nghiệm kiểm thử trên dữ liệu thật):**
    * Chạy thử nghiệm trên chính tập dữ liệu thực tế của doanh nghiệp (Golden Dataset) bằng **k-Fold Cross-Validation** (khi ít dữ liệu) hoặc **A/B Testing / Canary Rollout** (trên môi trường Production).
 6. **Select Best (Chọn mô hình tối ưu nhất - The Golden Trade-off):**
-   * Ra quyết định dựa trên phương trình cân bằng đa mục tiêu (chứ không chỉ chọn mô hình điểm cao nhất mà quá đắt/quá chậm):
-     $$\text{Giá trị Tối ưu} = \text{Chất lượng (Accuracy)} + \text{Tốc độ (Latency/Throughput)} + \text{Chi phí (TCO)} + \text{Độ tin cậy \& Bảo mật}$$
+   * Khung dưới là **minh họa định tính**, không phải phép cộng accuracy, mili-giây và chi phí trực tiếp. Đặt ràng buộc SLA/bảo mật trước, rồi so chất lượng/chi phí; cần chuẩn hóa và gán trọng số nếu dùng một utility score:
+     $$\text{Chọn model}\ \longleftarrow\ \text{Chất lượng, hiệu năng, TCO, độ tin cậy và bảo mật}$$
 
 ---
 
@@ -44,49 +44,50 @@ flowchart LR
 
 ### 2.1. Small Language Model (SLM) vs. Large Language Model (LLM)
 > [!TIP]
-> **Góc nhìn Developer:** Không phải bài toán nào cũng vác "đại bác" LLM 70B/405B ra bắn! Nếu bạn chỉ cần phân loại ý định (Intent classification), trích xuất JSON đơn giản, kiểm duyệt nội dung hoặc chạy offline trên điện thoại/thiết bị IoT/xe tự hành, một chiếc **SLM** nhỏ gọn sẽ rẻ hơn hàng chục lần và phản hồi trong vài mili-giây.
+> **Góc nhìn Developer:** Thử model nhỏ cho tác vụ hẹp trước khi tăng quy mô. Đo trên cùng hardware, input/output length và concurrency: ít tham số thường giảm chi phí tính toán/lưu weights, nhưng không bảo đảm một mức latency hoặc chất lượng cố định.
 
 ```mermaid
 flowchart TD
-    subgraph SLM_Box["Small Language Model (SLM: <100M - ~8B params)"]
+    subgraph SLM_Box["Model nhỏ hơn (SLM: không có ngưỡng chung)"]
         direction LR
-        SLM_Icon["📱 Chạy trên Edge / Laptop / 1 GPU nhỏ<br/>⚡ Độ trễ cực thấp (Low Latency: vài ms)<br/>🚀 Thông lượng cực cao (High Throughput)<br/>🎯 Chuyên biệt hóa cho 1 tác vụ hẹp (Task-specific)<br/>🔒 Bảo mật dữ liệu cục bộ trên thiết bị (On-device Privacy)"]
+        SLM_Icon["Ít weights, thường dễ triển khai hơn<br/>Tác vụ hẹp: thử baseline và đo chất lượng<br/>Có thể chạy thiết bị biên nếu vừa tài nguyên<br/>Bảo mật còn cần cấu hình ứng dụng/hạ tầng"]
     end
 
-    subgraph LLM_Box["Large Language Model (LLM: 10B - Hàng trăm tỷ params)"]
+    subgraph LLM_Box["Model lớn hơn: cân năng lực, bộ nhớ và chi phí"]
         direction LR
-        LLM_Icon["🖥️ Đòi hỏi cụm Multi-GPU cao cấp (A100/H100/B200)<br/>🐢 Độ trễ cao hơn, tốn hàng trăm GB VRAM<br/>🧠 Đa năng, suy luận logic đa bước phức tạp (Complex Reasoning)<br/>💰 Chi phí hạ tầng & điện năng vận hành đắt đỏ"]
+        LLM_Icon["Thường tốn bộ nhớ/tính toán hơn<br/>Có thể cần sharding/offload/quantization<br/>Đánh giá đúng workload thay vì chỉ đếm tham số<br/>Chất lượng không tăng đều ở mọi tác vụ"]
     end
 ```
 
 | Tiêu chí | Small Language Model (SLM) | Large Language Model (LLM) |
 | :--- | :--- | :--- |
-| **Quy mô tham số (Parameters)** | Nhỏ: Dưới 100 triệu đến ~8 tỷ tham số (VD: *BERT ~110M, DistilBERT ~66M, Phi-3 Mini 3.8B, Mistral 7B, LLaMA-3 8B, Nemotron-Mini 4B*). | Khổng lồ: Từ 13 tỷ đến hàng trăm/nghìn tỷ tham số (VD: *LLaMA-3 70B/405B, Nemotron-4 340B, GPT-4, Claude 3.5*). |
-| **Độ trễ (Latency)** | **Rất thấp**, phản hồi tức thì (real-time, lý tưởng cho Voice Assistant, Game NPC, Autocomplete). | **Cao hơn đáng kể** do khối lượng phép nhân ma trận đồ sộ qua hàng chục tầng. |
-| **Thông lượng (Throughput)** | **Rất cao** (xử lý hàng nghìn tokens/giây trên cùng một phần cứng). | **Thấp hơn** (thường phải chia nhỏ mô hình qua nhiều GPU bằng Tensor Parallelism). |
-| **Yêu cầu phần cứng** | Chạy mượt trên CPU, NPU, thiết bị biên (**Edge, Mobile, IoT, Jetson**) hoặc 1 GPU phổ thông. | Đòi hỏi cụm máy chủ nhiều GPU Data Center (**A100, H100, B200**) với dung lượng VRAM cực lớn. |
-| **Tính đa năng (Versatility)** | Thường chuyên biệt hóa cho **một tác vụ hẹp cụ thể (Task-specific)** sau khi fine-tune hoặc chưng cất (Distillation). | Giải quyết **đa tác vụ (General-purpose)**, suy luận logic phức tạp, Zero-shot và Agentic workflows xuất sắc. |
-| **Chi phí vận hành (Cost)** | Rất rẻ cho từng tác vụ đơn lẻ (nhưng cần kiến trúc Model Router nếu quản lý nhiều SLM khác nhau). | Chi phí duy trì cụm server suy luận rất đắt đỏ, nhưng 1 mô hình trung tâm phục vụ được nhiều phòng ban. |
+| **Quy mô tham số** | Nhỏ hơn trong tập ứng viên; “SLM” không có ranh giới tuyệt đối. | Lớn hơn trong tập ứng viên; không suy ra số tham số của model đóng nếu chưa công bố. |
+| **Latency/throughput** | Thường thuận lợi hơn khi mọi điều kiện còn lại tương đương; cần benchmark thực. | Có thể tốn compute/memory hơn; batching, runtime và hardware có thể đổi kết quả. |
+| **Phần cứng** | Có thể vừa CPU/edge/một GPU, tùy dtype và context. | Có thể cần nhiều GPU hoặc tối ưu bộ nhớ; không mặc định luôn cần một loại GPU cụ thể. |
+| **Chất lượng** | Có thể đủ tốt sau tùy biến cho tác vụ hẹp. | Có thể mạnh hơn ở một số tác vụ; phải kiểm tra domain/ngôn ngữ và lỗi. |
+| **Chi phí** | Tính cả hạ tầng, phát triển và vận hành. | Tính theo cùng tải/SLA, không chỉ giá mỗi token hay số GPU. |
 
 ### 2.2. Mô hình Nguồn mở / Trọng số mở (Open-Weights) vs. Mô hình Độc quyền (Proprietary API)
 | Tiêu chí | Open-Weights Models (LLaMA-3, Mistral, DeepSeek, Nemotron) | Proprietary / Closed API Models (GPT-4o, Claude 3.5, Gemini Pro) |
 | :--- | :--- | :--- |
 | **Quyền kiểm soát & Bảo mật dữ liệu** | **Kiểm soát cao:** Có thể tải trọng số về triển khai trong hạ tầng nội bộ (On-prem / VPC) kèm chính sách bảo mật mạng và kiểm soát truy cập của tổ chức. | Dữ liệu được gửi qua mạng tới dịch vụ của nhà cung cấp bên thứ ba (cần đánh giá hợp đồng bảo mật, chính sách lưu trữ dữ liệu và tuân thủ của hãng). |
-| **Khả năng tùy biến sâu** | Cho phép can thiệp toàn diện: **Full Fine-Tuning, LoRA/QLoRA, Pruning, Quantization (`FP8`/`INT4`)**, sửa kiến trúc. | Bị giới hạn ở Prompt Engineering, RAG hoặc chỉ Fine-tune hộp đen qua giao diện web của nhà cung cấp. |
-| **Chi phí theo quy mô** | Tốn chi phí dựng server GPU ban đầu, nhưng **rẻ hơn rất nhiều khi lưu lượng request lớn và ổn định 24/7**. | Không tốn phí hạ tầng ban đầu (trả tiền theo mỗi 1 triệu tokens Input/Output), nhưng **rất đắt đỏ khi quy mô người dùng tăng vọt**. |
+| **Khả năng tùy biến** | Có thể sửa weights/kiến trúc theo license và toolchain hỗ trợ; open weights không tự đồng nghĩa open source. | Prompt/RAG và tùy biến qua các tính năng/API nhà cung cấp cho phép; khả năng thay đổi theo dịch vụ/phiên bản. |
+| **Chi phí theo quy mô** | TCO gồm hardware, utilization, nhân sự, điện và vận hành; có thể lợi ở một số tải. | TCO gồm phí dịch vụ, tokens, lưu trữ và tích hợp; cần tính cùng workload/SLA. |
 
 ### 2.3. Ba Chỉ số Đo lường Hiệu năng Suy luận LLM trên Production (Inference Latency Metrics)
 Khi triển khai LLM (với TensorRT-LLM / Triton / NIM), đề thi thường hỏi về 3 chỉ số đo tốc độ:
 1. **TTFT (Time To First Token – Thời gian sinh ra token đầu tiên):**
-   * Khoảng thời gian từ lúc User bấm gửi Prompt cho đến khi chữ đầu tiên xuất hiện trên màn hình (Pha **Prefill** — xử lý song song toàn bộ Prompt đầu vào để tạo KV Cache).
-   * *Bản chất phần cứng:* Phụ thuộc vào **năng lực tính toán ma trận của GPU (Compute-bound)** và độ dài của Input Prompt.
+   * Khoảng thời gian từ mốc gửi request đến token đầu theo công cụ đo; có thể gồm mạng, queue, tokenization, prefill và bước sinh đầu tiên, không đồng nhất với thời gian prefill.
+   * Prefill thường có arithmetic intensity cao hơn decode, nhưng compute/memory/communication bound tùy batch, sequence, kiến trúc và runtime.
 2. **ITL (Inter-Token Latency) / TPOT (Time Per Output Token – Thời gian giữa hai token liên tiếp):**
-   * Tốc độ nhả từng chữ tiếp theo sau khi chữ đầu tiên đã hiện ra (Pha **Decode** tự hồi quy). Để người dùng đọc mượt hơn tốc độ mắt người, TPOT cần đạt khoảng $10 - 30\text{ ms/token}$.
-   * *Bản chất phần cứng:* Phụ thuộc vào **băng thông bộ nhớ VRAM (Memory-bandwidth bound)** vì mỗi lần sinh 1 token mới lại phải đọc toàn bộ trọng số mô hình và KV Cache từ HBM lên nhân tính toán!
+   * TPOT là thời gian trung bình trên output token theo quy ước đo; ITL mô tả khoảng cách token streaming. Không đổi token thành “chữ” hoặc dùng một ngưỡng ms/token chung cho mọi ngôn ngữ/ứng dụng.
+   * Decode batch nhỏ thường chịu áp lực băng thông bộ nhớ, nhưng batch lớn/MoE/parallelism có thể đổi nút thắt. MoE chỉ kích hoạt một phần experts, không mặc định đọc mọi weight mỗi token.
 3. **Throughput (Thông lượng tổng thể – Tokens/second hoặc Requests/second):**
    * Tổng số lượng token mà máy chủ phục vụ được cho **tất cả người dùng đồng thời** trong 1 giây (Tối ưu hóa bằng *In-flight Batching / Dynamic Batching*).
 
 ---
+
+Nguồn về mốc đo TTFT/ITL/throughput: [NVIDIA — LLM benchmarking](https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts/). Cần công bố quy ước client/server và streaming khi so sánh.
 
 ## 3. Khái niệm Model Card & Các Bộ Benchmark Đánh giá LLM Chuẩn Quốc tế
 
@@ -137,9 +138,27 @@ flowchart TD
 | **2. Precision (Độ chuẩn xác / Độ tin cậy dương tính)** | $$\frac{TP}{TP + FP}$$ | *"Trong tất cả những trường hợp mô hình dự đoán là Dương tính, có bao nhiêu % là Dương tính thật?"* <br/>👉 **Ưu tiên khi chi phí của False Positive (FP - Bắt nhầm / Báo động giả) cao:** Ví dụ **Lọc Email Spam**, **Khóa tài khoản người dùng tự động**, **Gợi ý video an toàn cho trẻ em** (tránh tự động xóa nhầm email hợp đồng quan trọng của khách hàng). |
 | **3. Recall (Độ bao phủ / Độ nhạy - Sensitivity / TPR)** | $$\frac{TP}{TP + FN}$$ | *"Trong tất cả các ca Dương tính thực tế, mô hình phát hiện được bao nhiêu %?"* <br/>👉 **Ưu tiên khi chi phí của False Negative (FN - Bỏ sót positive) gây hậu quả nghiêm trọng:** Ví dụ **Sàng lọc bệnh hiểm nghèo**, **Phát hiện giao dịch gian lận/rửa tiền**, **Phát hiện xâm nhập mạng** (thường ưu tiên tối đa hóa Recall trong giới hạn khối lượng cảnh báo giả FP có thể xử lý được). |
 | **4. F1-Score (Điểm cân bằng Precision–Recall)** | $$2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$$ | Trung bình điều hòa (Harmonic Mean) giữa Precision và Recall (chỉ cao khi cả Precision và Recall đều cao). <br/>👉 **Hữu ích khi cần cân bằng giữa Precision và Recall tại một ngưỡng phân loại (threshold)** trên dữ liệu mất cân bằng. Tuy nhiên, không phải mọi bài toán mất cân bằng đều chọn F1 một cách máy móc — cần chọn metric theo **chi phí nghiệp vụ của FP và FN** (hoặc dùng $F_\beta$-score khi muốn đặt trọng số thiên về Recall hay Precision). |
-| **5. PR-AUC & ROC-AUC (Đánh giá qua nhiều ngưỡng cắt)** | • **ROC-AUC:** Diện tích dưới đường cong **TPR (Recall)** theo **FPR ($\frac{FP}{FP+TN}$)**<br/>• **PR-AUC:** Diện tích dưới đường cong **Precision – Recall** | • **PR-AUC (Precision-Recall AUC):** Đặc biệt hữu ích khi đánh giá lớp **positive rất hiếm** qua nhiều ngưỡng xác suất (thresholds).<br/>• **ROC-AUC:** Đo khả năng xếp hạng phân tách hai lớp (ngẫu nhiên = $0.5$, lý tưởng = $1.0$), nhưng khi số lượng Negative ($TN$) quá áp đảo so với Positive, FPR = $\frac{FP}{FP+TN}$ có thể giữ ở mức rất nhỏ khiến ROC-AUC trông quá lạc quan. |
+| **5. PR-AUC & ROC-AUC (Đánh giá qua nhiều ngưỡng cắt)** | • **ROC-AUC:** Diện tích dưới đường cong **TPR (Recall)** theo **FPR ($\frac{FP}{FP+TN}$)**<br/>• **PR-AUC:** Diện tích dưới đường cong **Precision – Recall** | • **PR-AUC (Precision-Recall AUC):** Đặc biệt hữu ích khi đánh giá lớp **positive rất hiếm** qua nhiều ngưỡng xác suất (thresholds).<br/>• **ROC-AUC:** Đo khả năng xếp hạng phân tách hai lớp (ngẫu nhiên = $0.5$, lý tưởng = $1.0$), không trực tiếp phản ánh precision hay số báo động giả ở ngưỡng vận hành. Nếu giữ nguyên phân phối score trong từng lớp, thay tỷ lệ hai lớp không tự thay ROC/AUC; PR/precision lại phụ thuộc prevalence. |
 
 ---
+
+**Prevalence và ROC/PR:** tại một threshold, nếu tỷ lệ lớp dương là $\pi$ thì
+$$\mathrm{Precision}=\frac{\pi\,\mathrm{TPR}}{\pi\,\mathrm{TPR}+(1-\pi)\,\mathrm{FPR}}.$$
+Ví dụ giữ TPR = 0.8, FPR = 0.01: prevalence 1% → precision ≈ 44.7%; prevalence 0.1% → precision ≈ 7.4%. ROC có thể như cũ khi phân phối score từng lớp giữ nguyên, dù precision đổi mạnh. Không gọi ROC-AUC cao là “sai” chỉ vì mất cân bằng. [Nguồn: scikit-learn — ROC và PR](https://scikit-learn.org/stable/modules/model_evaluation.html).
+
+#### Đặt nhãn dương trước, rồi mới đọc confusion matrix
+
+![Confusion matrix 100 giao dịch, hàng là thực tế và cột là dự đoán](../../assets/images/confusion-matrix.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/confusion-matrix.svg)
+
+Hình dùng cùng dữ liệu giả định ở mục 4.4: **gian lận là positive**, hàng = thực tế, cột = dự đoán. Đổi lớp positive thì TP/FP/FN/TN và precision/recall đổi ý nghĩa; thư viện có thể dùng thứ tự nhãn khác hình.
+
+**Chi phí minh họa tại ngưỡng hiện tại:** bỏ sót một gian lận tốn 100 đơn vị, báo nhầm tốn 1 → $100FN+FP=100(2)+4=204$. Nếu ngưỡng khác cho FN = 1, FP = 10 thì chi phí = 110 dù precision có thể thấp hơn. Chọn ngưỡng bằng validation; chi phí trong ví dụ không phải giá trị nghiệp vụ mặc định.
+
+**Multiclass:** macro-F1 lấy trung bình F1 mỗi lớp với trọng số bằng nhau; weighted-F1 cân theo số mẫu; micro-F1 gom counts trước khi tính. Điểm gộp cao vẫn có thể che một lớp hiếm kém. Nêu averaging và số mẫu mỗi lớp khi báo cáo.
+
+*Nguồn:* [scikit-learn — metrics và averaging](https://scikit-learn.org/stable/modules/model_evaluation.html).
 
 ### 4.2. Bộ Độ đo cho Bài toán Hồi quy (Regression Metrics: Dự đoán số liên tục)
 Khi mô hình dự đoán giá nhà, nhiệt độ, doanh số, đề thi có thể hỏi về 4 chỉ số sau:
@@ -215,6 +234,82 @@ flowchart TD
    * **Grounding / Faithfulness (Tính trung thực với ngữ cảnh - Chống Hallucination):** Câu trả lời của LLM có được hỗ trợ trực tiếp bởi các đoạn văn (context chunks) vừa truy xuất được không, hay mô hình tự suy diễn/bịa thêm thông tin ngoài ngữ cảnh?
    * **Answer Quality (Correctness & Relevance):** Câu trả lời cuối cùng có giải quyết đúng trọng tâm câu hỏi của người dùng (**Answer Relevance**) và khớp với đáp án chuẩn (**Answer Correctness** khi có ground truth) hay không?
    * **System & Operational Metrics:** Độ trễ (**Latency: TTFT, TPOT, End-to-end latency**), thông lượng (**Throughput**) và chi phí (**Cost per query**).
+
+---
+
+### 4.4. Bài tập metric: đọc số trước khi chọn mô hình
+
+**Phân loại gian lận — số liệu minh họa:** 100 giao dịch gồm 10 gian lận, model báo động 12; trong đó đúng 8. Khi xem gian lận là lớp dương: TP = 8, FP = 4, FN = 2, TN = 86.
+
+$$
+\text{Accuracy}=94/100=94\%,\quad
+P=8/12=66.7\%,\quad R=8/10=80\%,\quad
+F_1=\frac{2TP}{2TP+FP+FN}=\frac{16}{22}\approx72.7\%.
+$$
+
+Baseline luôn đoán bình thường đạt 90% accuracy nhưng recall = 0. Chọn threshold bằng validation theo chi phí bỏ sót/báo động giả; test giữ kín. ROC-AUC đo thứ tự phân biệt qua nhiều threshold, không chứng minh precision tốt ở ngưỡng vận hành. Với lớp dương hiếm, xem thêm PR curve; **average precision (AP) và diện tích PR tính bằng tích phân hình thang không luôn bằng nhau**.
+
+**Hồi quy — dự báo thời gian xử lý:** nhãn $[10,20,30]$ phút, dự đoán $[12,18,33]$ → sai số $[2,-2,3]$:
+
+| Metric | Kết quả | Cách hiểu |
+| :--- | :--- | :--- |
+| MAE | $7/3\approx2.33$ phút | Sai số tuyệt đối trung bình |
+| MSE | $17/3\approx5.67$ phút² | Phạt sai số lớn mạnh hơn |
+| RMSE | $\sqrt{17/3}\approx2.38$ phút | Cùng đơn vị nhãn |
+| MAPE | $(0.2+0.1+0.1)/3\approx13.33\%$ | Không dùng trực tiếp khi nhãn bằng 0; nhạy khi nhãn gần 0 |
+| $R^2$ | $1-17/200=0.915$ | So với dự đoán bằng trung bình nhãn trong công thức; có thể âm |
+
+**Truy xuất — một query:** có 3 tài liệu liên quan trong corpus; top-5 có nhãn liên quan $[0,1,1,0,0]$:
+
+- Precision@5 = $2/5=0.4$; Recall@5 = $2/3\approx0.667$.
+- Reciprocal rank = $1/2$; **MRR** là trung bình reciprocal rank của nhiều query (query không tìm được tài liệu đúng tính 0).
+- Với relevance nhị phân, $\text{DCG@5}=\sum_{i=1}^{5}rel_i/\log_2(i+1)\approx1.131$.
+- IDCG@5 đặt ba tài liệu đúng đầu tiên → khoảng 2.131; nDCG@5 ≈ 0.531. Với relevance nhiều mức có thể dùng gain $2^{rel_i}-1$; phải công bố quy ước.
+
+### 4.5. RAG evaluation: năm câu hỏi khác nhau
+
+![RAG: truy xuất đúng tài liệu khác với trả lời trung thực và đúng trọng tâm](../../assets/images/rag-evaluation.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/rag-evaluation.svg)
+
+| Metric | Đang hỏi điều gì? | Dữ liệu cần có tùy biến thể |
+| :--- | :--- | :--- |
+| Faithfulness / groundedness | Các khẳng định có được context hỗ trợ? | Response + retrieved context |
+| Answer / Response Relevancy | Có trả lời đúng trọng tâm câu hỏi? | Query + response; có thể dùng embedding/LLM judge |
+| Context Precision | Các context hữu ích có được xếp lên trước? | Ranked contexts và reference hoặc response tùy biến thể |
+| Context Recall | Context có đủ thông tin cần để trả lời? | Context và reference chứa thông tin cần thiết |
+| Answer Correctness / factual correctness | Nội dung có đúng so với đáp án chuẩn? | Response + reference; quy tắc chấm phải xác định |
+
+**Ví dụ nhân sự, dữ liệu giả định:** query “Nhân viên chính thức được nghỉ phép bao nhiêu ngày?”; context “Nhân viên chính thức được 12 ngày/năm”; reference “12 ngày/năm”.
+
+| Response | Relevancy | Faithfulness | Correctness |
+| :--- | :--- | :--- | :--- |
+| “20 ngày/năm” | Đúng chủ đề | Thấp: context không hỗ trợ số 20 | Sai theo reference |
+| “Công ty có văn phòng ở Hà Nội” | Lạc đề | Không được context này hỗ trợ | Không trả lời câu hỏi |
+| “12 ngày/năm” | Đúng trọng tâm | Được hỗ trợ | Đúng theo reference |
+
+Nếu tài liệu truy xuất đã lỗi thời, câu trả lời có thể **faithful nhưng sai với thực tế hiện hành**. Context Precision trong Ragas xét thứ tự theo dạng average precision; không đồng nhất với Precision@K đơn giản. Context Recall có thể xét các mệnh đề trong reference; cần nêu đơn vị đánh giá là document, chunk hay claim.
+
+LLM-as-judge có sai số: cố định model/prompt/rubric, kiểm tra mẫu với người chấm và đánh giá theo nhóm câu hỏi. Không tự gán một điểm số chính xác cho các ví dụ định tính trên.
+
+### 4.6. Metrics mở rộng và hiệu năng phục vụ
+
+| Nhóm | Metric | Giới hạn cần nhớ |
+| :--- | :--- | :--- |
+| Language model | Cross-entropy và $\mathrm{PPL}=e^{CE}$ với log tự nhiên | So sánh PPL cần cùng tokenizer, tập và cách tính loss |
+| Sinh văn bản | BLEU, ROUGE, BERTScore | Lexical/semantic overlap không bảo đảm đúng sự thật |
+| Sinh ảnh — mở rộng | FID | So sánh phân phối feature ảnh thật/sinh; thấp hơn thường tốt hơn, nhạy số mẫu và extractor |
+| Ảnh–text — mở rộng | CLIPScore | Độ tương hợp ảnh–text theo CLIP; không đủ đánh giá mọi lỗi ảnh |
+| Sinh code | pass@k | Xác suất ít nhất một trong k mẫu vượt test; không phải tỷ lệ token đúng |
+| An toàn | Toxicity rate, attack success rate | Cần định nghĩa bộ thử, tiêu chí thành công, mẫu số và khoảng bất định |
+
+Với n code samples và c mẫu vượt test, ước lượng pass@k thường dùng $1-\binom{n-c}{k}/\binom{n}{k}$, $n\ge k$ (giá trị bằng 1 nếu $n-c<k$). Điểm chỉ có ý nghĩa trong phạm vi test, ngân sách sinh và sampling đã công bố.
+
+**Ví dụ streaming:** token đầu ở 200 ms, token cuối ở 1,100 ms, có 10 output tokens → TTFT = 200 ms; TPOT trung bình sau token đầu = $(1100-200)/(10-1)=100$ ms/token. Server còn phải báo throughput tổng dưới tải đồng thời, p95/p99 end-to-end latency, input/output length, phần cứng và warmup. Các quy ước đo có thể khác giữa công cụ.
+
+**Tự kiểm tra:** retrieval recall tốt nhưng faithfulness thấp thì ưu tiên gì? **Kiểm tra generation/prompt và cách dùng context**, trước khi kết luận cần tăng kích thước vector index.
+
+Nguồn đối chiếu 2026-12-07: [scikit-learn — metrics](https://scikit-learn.org/stable/modules/model_evaluation.html), [Ragas — Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/), [Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/), [Context Recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/), [Ragas — danh mục metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/), [HumanEval và pass@k](https://arxiv.org/abs/2107.03374), [FID](https://arxiv.org/abs/1706.08500), [CLIPScore](https://arxiv.org/abs/2104.08718).
 
 ---
 

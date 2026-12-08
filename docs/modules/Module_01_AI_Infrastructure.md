@@ -104,7 +104,7 @@ flowchart LR
 * **CPU giống như một Chuyên cơ riêng (Private Jet) hoặc Xe đua F1:**
   * Ít chỗ ngồi (ít nhân: 8 – 64 nhân), nhưng khoang cực kỳ rộng rãi, sang trọng, linh hoạt, tốc độ phản ứng từng pha xử lý đơn lẻ cực nhanh.
   * Có thể cất cánh tức thì, bay tới bất kỳ sân bay nhỏ nào, xử lý các lịch trình thay đổi đột xuất (`if/else` phức tạp, quản lý hệ điều hành, ngắt I/O) cho một nhóm rất nhỏ khách VIP.
-  * **Mục tiêu tối ưu:** **Độ trễ thấp (Low Latency)** cho từng tác vụ tuần tự đơn lẻ (**SISD** - Single Instruction, Single Data).
+  * **Mục tiêu của phép ẩn dụ:** độ trễ thấp cho nhiều tác vụ điều khiển/tuần tự. CPU hiện đại vẫn có nhiều nhân, SIMD/vector và khả năng xử lý song song.
 * **GPU giống như một Chuyến bay thương mại khổng lồ (Airbus A380) hoặc Đoàn tàu cao tốc nhiều toa:**
   * Hàng nghìn chỗ ngồi (hàng nghìn nhân tính toán), ghế đơn giản xếp san sát nhau, bay theo tuyến cố định.
   * Không linh hoạt bằng chuyên cơ riêng khi chỉ chở 1 người, nhưng có khả năng vận chuyển hàng nghìn hành khách cùng một lúc với hiệu suất nhiên liệu trên mỗi đầu người cực kỳ tối ưu.
@@ -112,7 +112,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph CPU_Arch["Kiến trúc CPU (Low Latency - Xử lý Tuần tự / SISD)"]
+    subgraph CPU_Arch["CPU: điều khiển, latency và cả SIMD/đa nhân"]
         direction LR
         Control_CPU["Bộ điều khiển lớn<br/>(Branch Prediction & Out-of-Order Execution)"]
         ALU_CPU["Ít nhân lớn nhưng cực mạnh<br/>(4 - 64 Cores, xung nhịp cao)"]
@@ -145,13 +145,13 @@ flowchart TB
 ### 3.3. Giải phẫu bên trong GPU NVIDIA: SM, Warp, CUDA Cores vs. Tensor Cores
 Để hiểu sâu các câu hỏi về phần cứng GPU trong đề thi NCA-GENL, bạn cần nắm rõ cấu trúc phân cấp bên trong một GPU NVIDIA:
 1. **SM (Streaming Multiprocessor):** Là khối xây dựng nền tảng của GPU. Một chiếc GPU H100 có hơn 100 cụm SM. Mỗi cụm SM chứa bộ lập lịch lệnh, bộ nhớ đệm **L1 Cache / Shared Memory (SRAM)** siêu tốc, cùng hàng trăm **CUDA Cores** và nhiều **Tensor Cores**.
-2. **Warp (Đơn vị lập lịch 32 luồng):** GPU thực thi các luồng (threads) theo từng nhóm **32 threads gọi là 1 Warp** chạy cùng một câu lệnh tại cùng một thời điểm (**SIMT**).
+2. **Warp (Đơn vị lập lịch 32 luồng):** GPU thực thi các luồng (threads) theo từng nhóm **32 threads gọi là 1 Warp** theo mô hình SIMT. Khi branch divergence, các nhánh có thể chạy với active mask khác nhau; warp không đồng nghĩa 32 CPU cores độc lập.
 3. **Sự khác biệt cốt lõi giữa CUDA Cores và Tensor Cores:**
 
 | Đặc điểm | CUDA Cores (Nhân tính toán chuẩn) | Tensor Cores (Nhân ma trận chuyên dụng cho AI) |
 | :--- | :--- | :--- |
-| **Cơ chế toán học trên mỗi xung nhịp (Clock Cycle)** | Thực hiện **1 phép tính số học vô hướng (Scalar FMA)**: $d = a \times b + c$ trên từng cặp số đơn lẻ. | Thực hiện **phép nhân và cộng nguyên một khối ma trận con (Matrix Multiply-Accumulate - MMA)**: $$\mathbf{D} = \mathbf{A} \times \mathbf{B} + \mathbf{C}$$ (ví dụ ma trận $4 \times 4$ hoặc $16 \times 16$) chỉ trong **1 chu kỳ xung nhịp**! |
-| **Tốc độ cho Deep Learning** | Chuẩn (Baseline $1\times$). | Nhanh gấp **8x đến 32x** so với CUDA Cores khi chạy mạng nơ-ron và Transformer. |
+| **Loại phép toán** | Hỗ trợ các phép toán số học theo kiểu dữ liệu và tập lệnh của kiến trúc, ví dụ scalar FMA $d=a\times b+c$. | Chuyên cho nhân–cộng ma trận $\mathbf D=\mathbf A\mathbf B+\mathbf C$. Tile shape, throughput và latency của lệnh phụ thuộc kiến trúc/dtype; không coi toàn bộ ma trận luôn xong trong một chu kỳ. |
+| **Hiệu năng Deep Learning** | Hữu ích cho nhiều phép toán thông thường/element-wise. | Có thể tăng throughput các phép toán hỗ trợ; speedup end-to-end phụ thuộc kernel, dtype, shape, dữ liệu và nút thắt. |
 | **Độ chính xác hỗ trợ** | `FP32`, `FP64`, `INT32`. | Hỗ trợ **Mixed Precision (Độ chính xác hỗn hợp)**: `TF32`, `FP16`, `BF16`, `FP8` (Transformer Engine), `INT8`, `INT4`. |
 | **Ứng dụng chính** | Đồ họa 3D, Ray Tracing phụ trợ, mô phỏng vật lý, các phép toán element-wise (như ReLU, LayerNorm, Softmax). | Các lớp **Linear / Fully Connected, Self-Attention ($Q \times K^T$), Convolution** trong Deep Learning và LLM. |
 
@@ -161,14 +161,16 @@ Một câu hỏi rất phổ biến trong kỳ thi là sự khác biệt giữa 
 | Định dạng | Số Bit | Cấu trúc Bit (Sign - Exponent - Mantissa) | Đặc điểm kỹ thuật & Khi nào sử dụng? |
 | :--- | :---: | :---: | :--- |
 | **`FP32` (Single Precision)** | 32-bit | $1\text{ (Dấu)} + 8\text{ (Mũ)} + 23\text{ (Định trị)}$ | Độ chính xác chuẩn truyền thống (4 bytes/tham số). Rất chính xác nhưng tốn VRAM và băng thông bộ nhớ. |
-| **`TF32` (TensorFloat-32)** | 19-bit | $1\text{ (Dấu)} + 8\text{ (Mũ)} + 10\text{ (Định trị)}$ | Định dạng đặc biệt trên Tensor Cores của NVIDIA (từ Ampere A100): giữ **miền giá trị (8-bit mũ) giống hệt FP32** kết hợp độ chính xác của FP16, tự động tăng tốc phép nhân ma trận FP32 lên gấp nhiều lần mà không cần sửa code! |
+| **`TF32` (TensorFloat-32)** | Precision tính toán, không phải kiểu lưu 19-bit | 1 dấu + 8 mũ + 10 phần trị cho toán hạng tính toán | Chế độ toán Tensor Cores cho một số phép FP32; tensor lưu FP32 vẫn thường chiếm 4 bytes/phần tử. Việc bật TF32 phụ thuộc framework/cấu hình; không mặc định tiết kiệm VRAM trọng số. |
 | **`FP16` (Half Precision)** | 16-bit | $1\text{ (Dấu)} + 5\text{ (Mũ)} + 10\text{ (Định trị)}$ | Giảm 50% VRAM (2 bytes/tham số). Tuy nhiên vì chỉ có **5-bit số mũ** nên miền giá trị hẹp ($\pm 65,504$), dễ bị tràn số (**Overflow/Underflow**) khi tính Gradient, cần dùng kèm kỹ thuật **Loss Scaling**. |
 | **`BF16` (Bfloat16 - Brain Float)** | 16-bit | $1\text{ (Dấu)} + \mathbf{8\text{ (Mũ)}} + 7\text{ (Định trị)}$ | **Định dạng phổ biến để Pre-train và Fine-tune LLM hiện nay.** `BF16` dùng 1 bit dấu, 8 bit số mũ và 7 bit phần trị. Nhờ số bit mũ bằng `FP32`, `BF16` giữ được dải động (Dynamic Range) rộng hơn `FP16`, thường giảm nhu cầu loss scaling trong mixed-precision training. Tuy nhiên, `BF16` **không loại bỏ hoàn toàn overflow/underflow** và có độ chính xác phần trị (mantissa precision) thấp hơn `FP16`. |
+| **`FP8` (8-bit Floating Point)** | 8-bit | `E4M3` (4 mũ, 3 lẻ) hoặc `E5M2` (5 mũ, 2 lẻ) | Được quản lý tự động bởi **Transformer Engine** trên GPU **Hopper (H100)** và **Blackwell (B200)**: dùng `E4M3` (chính xác hơn) cho Forward Pass/Inference và `E5M2` (dải rộng hơn) cho Backward Gradients, hiệu năng và độ ổn định phụ thuộc GPU, recipe scaling và kernel, cần đo lại. |
+| **`INT8` / `INT4` (Integer)** | 8 / 4-bit | Số nguyên lượng tử hóa | Dùng trong cấu hình quantization được runtime hỗ trợ; bytes trọng số lý tưởng giảm 4×/8× so FP32, chưa gồm scales/metadata. NF4 trong QLoRA là lượng tử phi tuyến 4-bit, không đồng nhất INT4. |
 
 > [!NOTE]
-> **Gợi ý ôn tập (`FP16` vs. `BF16`):** `FP16` có độ chính xác phần trị (mantissa) cao hơn (10-bit vs. 7-bit), trong khi `BF16` có dải động (dynamic range) rộng hơn nhờ 8-bit số mũ giống `FP32`.
-| **`FP8` (8-bit Floating Point)** | 8-bit | `E4M3` (4 mũ, 3 lẻ) hoặc `E5M2` (5 mũ, 2 lẻ) | Được quản lý tự động bởi **Transformer Engine** trên GPU **Hopper (H100)** và **Blackwell (B200)**: dùng `E4M3` (chính xác hơn) cho Forward Pass/Inference và `E5M2` (dải rộng hơn) cho Backward Gradients, tăng tốc gấp đôi so với 16-bit! |
-| **`INT8` / `INT4` (Integer)** | 8 / 4-bit | Số nguyên lượng tử hóa | Chuyên dùng cho **Suy luận (Inference Quantization - PTQ/AWQ/GPTQ)** hoặc nén mô hình gốc trong **QLoRA (`NF4`)**, giúp giảm 4x–8x dung lượng VRAM so với FP32. |
+> **`FP16` vs. `BF16`:** FP16 có 10-bit phần trị, BF16 có 7-bit nhưng dải động rộng hơn. Không định dạng nào tự bảo đảm mô hình giữ nguyên chất lượng.
+
+**GB và GiB:** $1\text{ GB}=10^9$ bytes, $1\text{ GiB}=2^{30}$ bytes. Chỉ tính weights 8B tham số BF16: 16 GB ≈ 14.90 GiB; tổng inference còn có KV, workspace và bộ đệm runtime. Nguồn: [PyTorch — TF32](https://docs.pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices), [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/index.html).
 
 > [!TIP]
 > **Công thức Ước lượng Dung lượng VRAM cho LLM (Trọng số, KV Cache khi Suy luận & Bộ nhớ khi Full Fine-Tuning):**
@@ -184,12 +186,12 @@ Một câu hỏi rất phổ biến trong kỳ thi là sự khác biệt giữa 
 >   $$\text{VRAM}_{\text{KV Cache}} = 2 \times B \times S \times L \times n_{\text{kv\_heads}} \times d_{\text{head}} \times b_{\text{kv}}\text{ (bytes)}$$
 >   *(Hệ số $2$ tương ứng với hai tensor Key và Value).*
 > * **Ví dụ tính thực tế (Mô hình 8B kiểu LLaMA-3 dùng GQA ở `BF16`):** Giả sử $L = 32$ tầng, $n_{\text{kv\_heads}} = 8$ đầu KV (nhờ GQA nén từ 32 đầu Query), $d_{\text{head}} = 128$, $b_{\text{kv}} = 2\text{ bytes}$ (`BF16`):
->   * Mỗi token tiêu tốn: $2 \times 32 \times 8 \times 128 \times 2 = 131,072\text{ bytes} \approx \mathbf{0.125\text{ MB/token}}$.
->   * Với `batch_size` $B = 1$, ngữ cảnh ngắn $S = 4,096$ tokens: $\text{KV Cache} \approx 0.5\text{ GB}$ ($\implies$ tổng VRAM Inference $\approx 16\text{ GB (Weights)} + 0.5\text{ GB (KV)} + \sim 1.5\text{ GB (Activations/CUDA context)} \approx \mathbf{18\text{ GB}}$).
->   * Ngược lại, khi phục vụ nhiều người dùng với $B = 16$ và ngữ cảnh dài $S = 32,768$ tokens: $\text{KV Cache} \approx 16 \times 32,768 \times 0.125\text{ MB} = \mathbf{64\text{ GB}}$ (lớn gấp 4 lần dung lượng trọng số 16 GB!). Nếu mô hình dùng MHA truyền thống ($n_{\text{kv\_heads}} = 32$) thì KV Cache ở cấu hình này sẽ lên tới **256 GB**.
+>   * Mỗi token: $2\times32\times8\times128\times2=131072$ bytes = 0.125 MiB.
+>   * Với $B=1,S=4096$: KV = 0.5 GiB ≈ 0.537 GB. Nếu giả định thêm 1.5 GB activations/runtime overhead, tổng khoảng $16+0.537+1.5=18.037$ GB; overhead này chỉ minh họa.
+>   * Với $B=16,S=32768$: KV = 64 GiB ≈ 68.72 GB. Nếu dùng 32 KV heads như MHA, cache = 256 GiB ≈ 274.88 GB. Không cộng trực tiếp con số GiB với weights đo bằng GB.
 >
 > **3. Ngân sách Bộ nhớ (Memory Budget) khi `Full Fine-Tuning` với Mixed Precision (`BF16`/`FP16`) và Optimizer `Adam` / `AdamW`:**
-> * Khi huấn luyện toàn bộ $N$ tỷ tham số bằng `AdamW` chuẩn (có lưu `FP32` master weights), tổng VRAM không chỉ gấp vài lần trọng số một cách chung chung mà bao gồm 4 thành phần cụ thể:
+> * Trong công thức bytes bên dưới, $N$ là **số tham số** (ví dụ $8\times10^9$), khác cách viết “N tỷ” của quy tắc GB ở trên. Giả sử mixed-precision AdamW có FP32 master weights, bộ nhớ gồm:
 >   1. **Trọng số mô hình (Model Weights ở `BF16`/`FP16`):** $2N\text{ bytes}$.
 >   2. **Đạo hàm (Gradients ở `BF16`/`FP16`):** $2N\text{ bytes}$ (hoặc $4N\text{ bytes}$ nếu tích lũy ở `FP32`).
 >   3. **Trạng thái Optimizer `AdamW` (ở `FP32`):** Bản sao Master Weights ($4N$) + Momentum bậc 1 $m_t$ ($4N$) + Variance bậc 2 $v_t$ ($4N$) $= \mathbf{12N\text{ bytes}}$.
@@ -264,6 +266,21 @@ flowchart TD
 
 * **Thư viện giao tiếp tập thể NVIDIA NCCL (NVIDIA Collective Communications Library):** Là thư viện phần mềm lõi của NVIDIA cung cấp các phép toán đồng bộ dữ liệu giữa nhiều GPU (`All-Reduce`, `Broadcast`, `Reduce`, `All-Gather`, `Reduce-Scatter`), tự động nhận diện cấu trúc topology của **NVLink, PCIe và InfiniBand** để đạt băng thông cao nhất.
 
+#### Ví dụ: cùng bốn GPU nhưng chia công việc khác nhau
+
+![Data, tensor và pipeline parallelism chia dữ liệu, phép tính hoặc tầng](../../assets/images/parallelism-basics.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/parallelism-basics.svg)
+
+- **Data parallel:** mỗi GPU có bản sao model, nhận các mẫu khác nhau; đồng bộ gradient trước cập nhật. Giả sử hai GPU cùng `w=1`, batch bằng nhau, gradient trung bình lần lượt 2 và 6 → gradient toàn cục 4; SGD với learning rate 0.1 cập nhật cả hai bản sao thành 0.6.
+- **Tensor parallel:** chia một phép tính/tensor giữa GPU; ví dụ chia các cột output của ma trận linear, rồi ghép hoặc reduce theo cách phân chia.
+- **Pipeline parallel:** GPU giữ các nhóm tầng khác nhau; activation đi từ stage trước tới stage sau. Micro-batches giúp lấp pipeline nhưng vẫn có bubble và communication.
+- **ZeRO/FSDP:** sharding các trạng thái huấn luyện theo cơ chế của từng stage/cấu hình; không đồng nghĩa với tự gộp mọi VRAM thành một vùng nhớ phẳng.
+
+**Tự kiểm tra:** model không vừa một GPU, chỉ bật data parallel thông thường có giải quyết được không? **Không**, mỗi replica vẫn cần chứa model và trạng thái tương ứng; cần sharding/model parallel hoặc biện pháp giảm bộ nhớ phù hợp.
+
+*Nguồn đối chiếu 2026-12-07:* [PyTorch — DistributedDataParallel](https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html), [Tensor Parallel](https://docs.pytorch.org/docs/stable/distributed.tensor.parallel.html).
+
 ### 4.2. Phân biệt Kết nối Nội bộ Máy chủ (NVLink) vs. Kết nối Giữa các Máy chủ (InfiniBand & Spectrum-X)
 Để các chiến lược song song trên không bị nghẽn mạng, NVIDIA sử dụng 2 tầng kết nối tốc độ cao:
 1. **Bên trong cùng 1 máy chủ (Intra-node / Scale-up): NVLink & NVSwitch**
@@ -335,6 +352,37 @@ flowchart LR
 | **Bảo mật & Chủ quyền dữ liệu (Data Sovereignty)** | Phụ thuộc vào mô hình trách nhiệm chung (Shared Responsibility Model) và cấu hình bảo mật trên Cloud (có thể kết hợp *Confidential Computing* để bảo vệ dữ liệu *in use*). | **Quyền kiểm soát trực tiếp cao:** Doanh nghiệp tự quản lý hạ tầng vật lý và mạng nội bộ (có thể thiết kế cách ly mạng / *air-gapped* nếu cần). Tuy nhiên, **đặt máy tại chỗ (on-premises) không tự động đồng nghĩa với air-gapped hay bảo mật tuyệt đối** nếu thiếu kiểm soát truy cập, phân vùng mạng, vá lỗi và giám sát an ninh. | Giữ dữ liệu nhạy cảm (PII, bệnh án, tài chính) ở On-Premise; xử lý dữ liệu công khai hoặc tải tính toán không nhạy cảm trên Cloud. |
 | **Bảo trì & Vận hành (Maintenance)** | Nhà cung cấp Cloud quản lý phần cứng vật lý, mạng cơ sở và duy trì SLA hạ tầng. | Doanh nghiệp cần đội ngũ kỹ sư Data Center để vận hành, cấp nguồn, làm mát và bảo trì phần cứng. | Đòi hỏi công cụ quản trị đồng nhất (như Kubernetes, NVIDIA Base Command, NIM) để điều phối cả hai môi trường. |
 | **Khi nào nên chọn?** | **Startup, R&D ban đầu**, dự án ngắn hạn, tải công việc biến động mạnh (Spiky workloads) hoặc cần thử nghiệm nhanh. | **Doanh nghiệp lớn, Ngân hàng, Y tế, Cơ quan nhà nước** có yêu cầu tuân thủ nghiêm ngặt về nơi lưu trữ dữ liệu và tải công việc AI chạy liên tục 24/7 ổn định. | Doanh nghiệp vừa và lớn muốn cân bằng giữa kiểm soát dữ liệu cốt lõi và sự linh hoạt mở rộng. |
+
+---
+
+## 6.1. Đọc nút thắt trước khi nâng cấp GPU
+
+**Trọng tâm:** tìm công đoạn làm GPU phải chờ. **Mở rộng:** roofline là mô hình giới hạn hiệu năng kernel, không phải phép đo toàn bộ ứng dụng.
+
+![Pipeline dữ liệu: đọc đĩa, xử lý CPU, truyền dữ liệu và tính toán GPU](../../assets/images/data-pipeline.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/data-pipeline.svg)
+
+*Hình tự biên soạn; thời gian là minh họa, không phải benchmark phần cứng.*
+
+| Nút thắt | Dấu hiệu cần đo | Hướng thử nghiệm |
+| :--- | :--- | :--- |
+| I/O-bound | Chờ đọc file, GPU rảnh giữa các batch | Cache dữ liệu, gom file nhỏ, prefetch, cải thiện storage |
+| CPU-bound | CPU giải mã ảnh/tokenize lâu | Tiền xử lý trước, điều chỉnh workers, xem DALI khi tác vụ được hỗ trợ |
+| Transfer-bound | Host-to-device chiếm phần lớn timeline | Giảm copy, giữ tensor trên GPU, pinned buffers và overlap phù hợp |
+| Memory-bound | Kernel phải đọc nhiều bytes cho mỗi phép tính | Tái sử dụng dữ liệu, kernel fusion, giảm precision nếu chất lượng cho phép |
+| Compute-bound | Thời gian chủ yếu trong tính toán kernel | Kernel/Tensor Cores phù hợp, precision và kích thước bài toán |
+| Communication-bound | Nhiều thời gian chờ collective đa GPU | Đo NCCL, topology mạng, cách phân chia model và batch |
+
+**Pageable / pinned / unified:** pinned là RAM host được khóa trang, không biến thành VRAM. Unified Memory cung cấp không gian địa chỉ được quản lý, dữ liệu có thể di chuyển theo truy cập; page faults và di chuyển trang vẫn gây chi phí. Pinned memory không tự bảo đảm copy chồng lấp với compute: còn phụ thuộc streams, dependency và khả năng thiết bị.
+
+**Ví dụ:** đọc đĩa 40 ms + CPU 20 ms + copy 10 ms + GPU 10 ms = 80 ms/batch nếu chạy tuần tự. GPU nhanh gấp đôi chỉ giảm còn 75 ms. Nếu cache giảm đọc đĩa xuống 5 ms thì còn 45 ms. Khi pipeline chồng lấp lý tưởng, chu kỳ ổn định bị giới hạn bởi công đoạn chậm nhất; thực tế có thêm contention và overhead.
+
+**Roofline (mở rộng):** arithmetic intensity $I=\text{FLOPs}/\text{bytes}$; giới hạn xấp xỉ $P \le \min(P_{\text{peak}}, BW \times I)$. Giả sử $BW=100$ GB/s và $I=2$ FLOPs/byte thì trần do bộ nhớ là 200 GFLOP/s dù trần compute cao hơn. Cần dùng đúng loại bộ nhớ/băng thông đang phân tích.
+
+**Tự kiểm tra:** GPU utilization thấp có chứng minh thiếu GPU không? **Không.** Dùng Nsight Systems xem timeline CPU–copy–GPU, rồi Nsight Compute khi cần phân tích kernel.
+
+Nguồn đối chiếu 2026-12-07: [CUDA Best Practices — truyền dữ liệu và pinned memory](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html), [Nsight Compute — roofline](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html).
 
 ---
 

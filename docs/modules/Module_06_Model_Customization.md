@@ -40,7 +40,7 @@ flowchart LR
 | **Có cập nhật Trọng số (Weights) của LLM không?** | **KHÔNG** | **KHÔNG** | **CÓ** (Cập nhật Adapter LoRA hoặc toàn bộ Weights) | **CÓ** (Khởi tạo và học mới 100% từ con số 0) |
 | **Giải quyết bài toán gì tốt nhất?** | Định hướng nhanh hành vi, định dạng đầu ra hoặc suy luận logic ngay trong cửa sổ ngữ cảnh. | Bổ sung **tri thức sự kiện mới (External Facts), dữ liệu nội bộ thay đổi liên tục**, giảm ảo giác và cần **trích dẫn nguồn (Citations)**. | Dạy mô hình **hành vi mới, văn phong/giọng điệu đặc thù, cấu trúc đầu ra phức tạp cố định**, hoặc ngôn ngữ chuyên ngành sâu. | Xây dựng mô hình nền tảng cho một ngôn ngữ hoàn toàn mới hoặc dữ liệu khoa học đặc biệt (DNA/Protein/Khí hậu) chưa có Base Model. |
 | **Tần suất dữ liệu thay đổi** | Tức thì theo từng câu lệnh. | **Thay đổi liên tục theo từng giây/phút** (chỉ cần cập nhật Vector DB, không cần train lại model!). | Dữ liệu tĩnh, ít thay đổi (mỗi lần muốn nạp quy luật mới phải chạy lại job Fine-tune). | Dữ liệu nền tảng tĩnh (cố định tại thời điểm Knowledge Cutoff). |
-| **Nguy cơ Ảo giác (Hallucination)** | Trung bình – Cao nếu hỏi kiến thức ngoài luồng. | **Thấp nhất** (vì câu trả lời bị neo chặt vào đoạn văn bản truy xuất được). | Trung bình (Fine-tuning dạy *cách trả lời* tốt hơn là dạy *nhớ chính xác sự kiện mới*). | Phụ thuộc chất lượng dữ liệu gốc. |
+| **Nguy cơ Ảo giác (Hallucination)** | Trung bình – Cao nếu hỏi kiến thức ngoài luồng. | Có thể giảm hallucination khi context đúng/đủ; retrieval sai, context cũ hoặc generation bỏ qua bằng chứng vẫn gây lỗi. | Trung bình (Fine-tuning dạy *cách trả lời* tốt hơn là dạy *nhớ chính xác sự kiện mới*). | Phụ thuộc chất lượng dữ liệu gốc. |
 | **Dữ liệu cần thiết** | 0 đến vài ví dụ mẫu (Few-shot). | Kho tài liệu thô (PDF, Wiki, Word, SQL) không cần gắn nhãn. | Hàng nghìn đến hàng trăm nghìn cặp `(Instruction, Ideal Response)` đã gắn nhãn sạch. | Hàng nghìn tỷ (Trillions) tokens dữ liệu thô + Cụm hàng nghìn GPU. |
 
 > [!TIP]
@@ -58,7 +58,7 @@ flowchart LR
 | **1. Zero-shot Prompting** | Đặt câu hỏi hoặc giao nhiệm vụ **trực tiếp mà không kèm theo bất kỳ ví dụ mẫu nào**. | *"Phân loại cảm xúc câu sau thành Tích cực hoặc Tiêu cực: 'Bộ phim này hay ngoài mong đợi.' $\to$ Đáp án:"* | Các tác vụ phổ thông, đơn giản mà LLM đã hiểu rõ bản chất từ lúc Pre-train/SFT. |
 | **2. One-shot Prompting** | Cung cấp **đúng 1 ví dụ mẫu hoàn chỉnh (1 cặp Input-Output)** trước khi đưa ra câu hỏi chính. | *"Ví dụ: 'Giao hàng chậm' -> Tiêu cực. Hãy phân loại: 'Đóng gói rất kỹ' -> ?"* | Khi muốn mô hình bắt chước chính xác một định dạng đầu ra đơn giản mà không tốn nhiều token. |
 | **3. Few-shot Prompting** | Cung cấp từ **2 đến $N$ ví dụ mẫu đa dạng** ngay trong prompt để dạy mô hình quy luật ánh xạ tại chỗ (**In-context learning**). | Đưa 3–5 ví dụ chuyển đổi câu nói tự nhiên thành mã JSON chuẩn của công ty trước khi yêu cầu xử lý câu mới. | Khi tác vụ có định dạng đặc thù hoặc cần phân biệt các trường hợp biên phức tạp mà chưa muốn fine-tune. |
-| **4. Chain-of-Thought (CoT)** | Yêu cầu mô hình **trình bày rõ từng bước lập luận trung gian** trước khi chốt đáp án cuối cùng (*"Let's think step by step"*). | *"Lan có 5 quả táo, mua thêm 2 túi mỗi túi 3 quả... Hãy suy nghĩ từng bước một trước khi đưa ra kết quả."* | Cực kỳ hiệu quả cho bài toán **Toán học, Logic, Lập trình và Suy luận đa bước** (kết hợpได้ với cả Zero-shot CoT và Few-shot CoT). |
+| **4. Chain-of-Thought (CoT)** | Yêu cầu mô hình **trình bày rõ từng bước lập luận trung gian** trước khi chốt đáp án cuối cùng (*"Let's think step by step"*). | *"Lan có 5 quả táo, mua thêm 2 túi mỗi túi 3 quả... Hãy suy nghĩ từng bước một trước khi đưa ra kết quả."* | Cực kỳ hiệu quả cho bài toán **Toán học, Logic, Lập trình và Suy luận đa bước** (có thể kết hợp với cả Zero-shot CoT và Few-shot CoT). |
 | **5. Self-Consistency** | Mở rộng của CoT: Cho mô hình sinh ra **nhiều luồng suy luận CoT độc lập khác nhau** (với Temperature > 0), sau đó lấy **biểu quyết đa số (Majority Vote)** cho đáp án cuối cùng. | Sinh 5 cách giải cho cùng 1 bài toán phức tạp; nếu 4/5 cách đều ra đáp số `42`, chọn `42`. | Khi bài toán suy luận cực khó, một luồng CoT đơn lẻ vẫn có nguy cơ tính nhầm ở bước giữa. |
 | **6. ReAct (Reason + Act)** | Mô hình lặp đi lặp lại chu trình: **Suy nghĩ (`Thought`) $\to$ Gọi công cụ bên ngoài (`Action`: Search API, SQL, Calculator) $\to$ Quan sát kết quả (`Observation`)** cho đến khi giải xong bài toán. | *"Thought: Cần tìm giá cổ phiếu NVDA hôm nay -> Action: gọi YahooFinance API -> Observation: \$140 -> Answer..."* | Nền tảng cốt lõi để xây dựng **AI Agents & Tool Calling / Function Calling**. |
 | **7. System Prompt (Role / Persona)** | Câu lệnh nền định nghĩa **vai trò (Persona), quy tắc ứng xử, giới hạn bảo mật và định dạng đầu ra** của toàn bộ cuộc hội thoại. | *"Bạn là trợ lý tài chính của ngân hàng X. Chỉ trả lời bằng tiếng Việt lịch sự về lãi suất, từ chối mọi câu hỏi chính trị..."* | Định hình hành vi tổng thể của ứng dụng; có **độ ưu tiên cao hơn User Prompt** để giữ nhất quán và chống bẻ khóa. |
@@ -78,7 +78,7 @@ flowchart TD
         Docs["Tài liệu Doanh nghiệp<br/>(PDF, Word, Wiki, HTML, SQL)"] -->|1. Parsing & Cleaning| Clean["Văn bản & Bảng biểu<br/>đã làm sạch"]
         Clean -->|"2. Chunking<br/>(Cắt đoạn + Chunk Overlap)"| Chunks["Các đoạn văn nhỏ<br/>(Semantic Chunks)"]
         Chunks -->|"3. Embedding Model<br/>(Bi-Encoder: NeMo Retriever)"| Vecs["Dense Vectors<br/>(VD: 1024 chiều)"]
-        Vecs -->|"4. Indexing (HNSW / IVF)"| VDB[("Vector Database<br/>(Milvus / cuVS, FAISS, Pinecone)")]
+        Vecs -->|"4. Indexing (HNSW / IVF)"| VDB[("Vector DB / index<br/>(Milvus, Pinecone; thư viện FAISS/cuVS có thể làm thành phần)")]
     end
 
     subgraph Online["PHA 2: ONLINE RETRIEVAL, RERANKING & GENERATION (Khi User đặt câu hỏi)"]
@@ -87,7 +87,7 @@ flowchart TD
         QVec <-->|"2a. Hybrid Search (Vector Cosine + BM25)<br/>Lấy nhanh Top-25 Chunks ứng viên"| VDB
         VDB -->|"2b. Reranker (Cross-Encoder)<br/>Chấm điểm ngữ cảnh sâu chọn Top-3 chuẩn nhất"| Aug["3. Prompt Augmentation<br/>Gộp: System Prompt + Top-3 Chunks + User Query"]
         Aug -->|"4. Generation"| LLM["Mô hình LLM<br/>(Temperature thấp ~ 0.1)"]
-        LLM --> Ans["Câu trả lời chính xác<br/>+ Trích dẫn nguồn (Citations)"]
+        LLM --> Ans["Câu trả lời và nguồn<br/>Cần kiểm tra grounding/correctness"]
     end
 ```
 
@@ -106,6 +106,23 @@ flowchart TD
    * **Bi-Encoder (Embedding Model) vs. Cross-Encoder (Reranker Model):**
      * *Bước 1 (Bi-Encoder):* Nhúng độc lập câu hỏi và tài liệu để quét nhanh qua hàng triệu bản ghi trong Vector DB, lọc ra **Top-25 đến Top-50 ứng viên**.
      * *Bước 2 (Cross-Encoder Reranker - ví dụ trong **NVIDIA NeMo Retriever**):* Đưa đồng thời từng cặp `(Câu hỏi + Chunk ứng viên)` vào mạng Transformer Cross-Encoder để tính Self-Attention chéo giữa các từ của câu hỏi và tài liệu, chấm điểm mức độ liên quan sâu rồi lọc lấy **Top-3 đến Top-5 đoạn phù hợp nhất** đưa vào LLM.
+
+#### Ví dụ: cắt đúng số token nhưng mất điều kiện chính sách
+
+![Chunking giữ điều kiện đi cùng quyền lợi; reranker chỉ xếp lại tài liệu đã lấy được](../../assets/images/rag-chunking.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/rag-chunking.svg)
+
+**Tài liệu giả định:** “Nhân viên chính thức được 12 ngày phép/năm. Nhân viên thử việc chưa áp dụng quyền lợi này.” Nếu context chỉ chứa câu đầu và mất câu sau, chatbot có thể trả sai cho người thử việc dù đoạn tìm được có nhiều từ khớp.
+
+- Giữ tiêu đề, điều kiện, hàng/cột bảng và hiệu lực đi cùng chunk; overlap không bảo đảm cứu mọi vết cắt.
+- Chunk nhỏ có thể thiếu điều kiện; chunk quá lớn pha loãng embedding và tốn context. Thử một vài cấu hình trên cùng bộ query có nhãn, đo retrieval, faithfulness và latency.
+- **Reranker chỉ sắp xếp lại candidates.** Tài liệu đúng không có trong top-50 ban đầu thì rerank top-50 không thể tự bổ sung nó.
+- Hybrid search giúp mã chính xác như `HD-2026-007` qua lexical match, trong khi dense search có thể tìm cách diễn đạt đồng nghĩa. Cần hiệu chỉnh cách gộp điểm/rank; cosine và BM25 không mặc định cùng thang điểm.
+
+**Prompt đơn giản cho bài toán:** nêu người đang hỏi thuộc nhóm nào, cung cấp các đoạn có nguồn, yêu cầu trả lời theo đúng điều kiện và nêu thiếu bằng chứng khi cần. Đó vẫn là hướng dẫn hành vi; quyền xem tài liệu phải được kiểm tra ở ứng dụng trước retrieval.
+
+*Nguồn đối chiếu 2026-12-07:* [Sentence Transformers — Retrieve & Re-Rank](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html), [NVIDIA RAG Blueprint](https://docs.nvidia.com/rag/latest/).
 
 ### 4.3. Đánh giá, Gỡ lỗi (Troubleshooting) và Vận hành An toàn Hệ thống RAG
 Để đánh giá và vận hành RAG trong thực tế sản xuất, kỹ sư cần tách bạch rõ bộ chỉ số của **khâu Truy xuất (Retrieval)** và **khâu Sinh câu trả lời (Generation)**:
@@ -290,6 +307,61 @@ def build_rag_prompt(question: str, retrieved_chunks: list[str]) -> str:
         f"Câu hỏi: {question}\nTrả lời:"
     )
 ```
+
+---
+
+## 6.4. Ma trận cập nhật trọng số và quyết định tùy biến
+
+| Kỹ thuật | Cập nhật trọng số base? | Thành phần học thêm / thay đổi |
+| :--- | :--- | :--- |
+| Zero/few-shot | Không | Prompt chứa chỉ dẫn/ví dụ |
+| RAG | Không trong bước retrieval + generation thông thường | Kho tài liệu, index; retriever có thể được huấn luyện riêng |
+| Soft prompt tuning | Đóng băng | Vector virtual tokens ở input |
+| Prefix tuning | Đóng băng | Prefix học được cho các tầng attention |
+| LoRA | Thường đóng băng | Ma trận hạng thấp; có cấu hình mở thêm một số tham số |
+| QLoRA | Đóng băng, base được lượng tử hóa | LoRA adapters; vẫn có activation và overhead |
+| Full fine-tuning | Có | Toàn bộ trọng số |
+| Continued pretraining | Thường có; có thể dùng PEFT | Tiếp tục objective pretraining trên dữ liệu miền |
+
+**Ví dụ:** chính sách sản phẩm đổi mỗi tuần → thử RAG; cần giọng văn nhất quán → prompt/few-shot rồi đánh giá fine-tuning; model chưa hiểu nhiều thuật ngữ miền → cân nhắc continued pretraining khi có đủ dữ liệu, chi phí và bài đánh giá. Có thể phối hợp RAG với fine-tuning, không buộc chọn duy nhất một kỹ thuật.
+
+## 6.5. RAG vận hành: viết lại query và cập nhật index
+
+```mermaid
+flowchart LR
+    Q["Câu hỏi: còn bao nhiêu ngày?"] --> R["Rewrite bằng lịch sử: ngày phép năm hiện tại"]
+    R --> F["Lọc tenant và ACL từ danh tính xác thực"]
+    F --> S["Hybrid search và rerank"]
+    S --> G["Sinh câu trả lời có nguồn"]
+```
+
+- **Query rewriting:** làm rõ tham chiếu/viết tắt, giữ nguyên ý định. Ví dụ “còn bao nhiêu?” cần lịch sử để biết đang hỏi phép năm hay ngân sách. Đo recall trước/sau; rewrite cũng có thể đổi sai ý.
+- **Metadata filtering:** tenant, quyền truy cập, ngôn ngữ, phiên bản hiệu lực. ACL lấy từ hệ thống xác thực; không tin tenant ID do model tự suy ra.
+- **Incremental indexing:** dùng document ID ổn định + version/hash; chỉ chunk/embed lại phần thay đổi, xóa chunk của tài liệu bị xóa hoặc hết quyền. Cập nhật metadata và vector nhất quán.
+- **Đổi embedding model:** thường phải tạo lại vector tài liệu; không truy vấn embedding mới vào index cũ rồi mặc định khoảng cách vẫn có nghĩa.
+- **Ví dụ lỗi:** sửa tài liệu từ 12 thành 15 ngày nhưng giữ cả chunk cũ và mới → retriever có thể lấy câu trả lời lỗi thời. Lưu effective date và loại phiên bản cũ theo chính sách.
+
+## 6.6. Structured output và tool calling: kiểm tra ở từng ranh giới
+
+```mermaid
+flowchart LR
+    L["LLM đề xuất JSON hoặc tool call"] --> V["Parse và kiểm tra schema"]
+    V --> P["Kiểm tra quyền và quy tắc nghiệp vụ"]
+    P --> E["Ứng dụng thực thi công cụ cho phép"]
+    E --> O["Kiểm tra kết quả trước khi trả lời"]
+```
+
+**Bốn mức khác nhau:** JSON parse được → đúng schema → đúng nghiệp vụ → an toàn để thực thi. Schema có thể chấp nhận số ngày phép = 999 nếu chỉ khai báo integer, nhưng nghiệp vụ không chấp nhận.
+
+1. Chọn constrained decoding/structured output nếu backend hỗ trợ schema yêu cầu; xử lý cả refusal/truncation.
+2. Parse và validate tại ứng dụng; số tiền không âm, mã đơn tồn tại, ngày kết thúc không trước ngày bắt đầu.
+3. Nếu lỗi, retry có giới hạn kèm lỗi validation tối thiểu; quá số lần thì trả lỗi có kiểm soát/chuyển người xử lý.
+4. Tool call chỉ là **đề xuất tên hàm và arguments**. Ứng dụng quyết định gọi hàm nào, với quyền nào; dùng allowlist, timeout và idempotency cho thao tác ghi.
+5. Không dùng eval hoặc chạy code/SQL tùy ý từ JSON model sinh. Trước thao tác có tác động cần đúng luồng phê duyệt của ứng dụng.
+
+**Tự kiểm tra:** JSON đúng schema có chứng minh hóa đơn đúng không? **Không**; phải đối chiếu dữ liệu nguồn và quy tắc nghiệp vụ.
+
+Nguồn đối chiếu 2026-12-07: [Hugging Face PEFT — soft prompts](https://huggingface.co/docs/peft/main/en/conceptual_guides/prompting), [NVIDIA RAG Blueprint](https://docs.nvidia.com/rag/latest/), [JSON Schema — validation](https://json-schema.org/understanding-json-schema/reference), [OWASP — Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).
 
 ---
 

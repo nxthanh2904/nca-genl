@@ -1057,7 +1057,7 @@
         "sourceExam":  2,
         "sourceFile":  "nca-genl-practice-02.json",
         "domain":  "Experimentation",
-        "topic":  "Context precision",
+        "topic":  "Retrieval precision",
         "question":  "A retriever returns ten passages, of which only two are relevant. Which metric directly measures the fraction of relevant retrieved passages?",
         "difficulty":  "intermediate",
         "type":  "single",

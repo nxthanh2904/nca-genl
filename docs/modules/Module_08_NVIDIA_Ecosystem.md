@@ -150,12 +150,12 @@ flowchart LR
         G6["⚡ cuVS / RAFT<br/>(GPU Vector Search cho RAG)"]
     end
 
-    P1 ==>|"Thay thế tương đương (Drop-in)"| G1
-    P2 ==>|"Thay thế tương đương"| G2
-    P3 ==>|"Thay thế tương đương"| G3
-    P4 ==>|"Thay thế tương đương"| G4
-    P5 ==>|"Thay thế tương đương"| G5
-    P6 ==>|"Thay thế tương đương"| G6
+    P1 ==>|"API tương tự; kiểm tra hỗ trợ và overhead"| G1
+    P2 ==>|"Vai trò tương ứng; không luôn drop-in"| G2
+    P3 ==>|"Vai trò tương ứng; không luôn drop-in"| G3
+    P4 ==>|"Vai trò tương ứng; không luôn drop-in"| G4
+    P5 ==>|"Vai trò tương ứng; không luôn drop-in"| G5
+    P6 ==>|"Vai trò tương ứng; không luôn drop-in"| G6
 ```
 
 ### Bảng đối chiếu thư viện CPU vs. NVIDIA RAPIDS (Khái niệm đáng ôn theo Blueprint)
@@ -201,7 +201,7 @@ features["segment"] = kmeans.fit_predict(features)
 * **5 Kỹ thuật tối ưu ngầm của TensorRT (Rất hay hỏi trong đề thi):**
   1. **Layer & Tensor Fusion (Gộp tầng và tensor):** Hợp nhất nhiều lớp mạng liên tiếp theo chiều dọc và chiều ngang (ví dụ: `Convolution` + `BatchNorm` + `Bias` + `ReLU`) thành **1 nhân tính toán CUDA (Single Fused Kernel) duy nhất**. Nhờ đó, GPU chỉ cần đọc dữ liệu từ VRAM lên bộ nhớ đệm SRAM 1 lần, tính liền mạch cả 4 bước rồi mới ghi kết quả ra VRAM $\to$ Giảm mạnh độ trễ truy xuất bộ nhớ!
   2. **Precision Calibration / Quantization (Lượng tử hóa độ chính xác):** Hạ độ chính xác từ `FP32` xuống `FP16`, `BF16`, `FP8` hoặc `INT8` (kèm bước Calibration tự động) để tận dụng tối đa sức mạnh của **Tensor Cores**.
-  3. **Kernel Auto-Tuning (Tự động tinh chỉnh nhân theo phần cứng):** TensorRT kiểm tra chính xác mã chip GPU đang cắm trên máy chủ (ví dụ H100 khác với A100 hay L4), chạy thử nghiệm hàng loạt thuật toán nhân ma trận khác nhau và chọn ra kernel chạy nhanh nhất trên đúng dòng GPU đó! *(Lưu ý: Do đặc tính này nên file TensorRT `.engine` biên dịch trên GPU A100 không đem chạy trực tiếp sang GPU H100 được mà cần build trên đúng kiến trúc mục tiêu).*
+  3. **Kernel Auto-Tuning (Tự động tinh chỉnh nhân theo phần cứng):** TensorRT kiểm tra chính xác mã chip GPU đang cắm trên máy chủ (ví dụ H100 khác với A100 hay L4), chạy thử nghiệm hàng loạt thuật toán nhân ma trận khác nhau và chọn ra kernel chạy nhanh nhất trên đúng dòng GPU đó! *(Engine có ràng buộc về môi trường; hardware/version compatibility mở rộng khả năng dùng lại trong điều kiện được hỗ trợ. Kiểm tra support matrix trước khi chuyển GPU/runtime.)*
   4. **Dynamic Tensor Memory:** Cấp phát bộ nhớ VRAM vừa khít đúng thời điểm từng tensor cần dùng và tái sử dụng ngay lập tức cho các tầng sau, giảm tối đa dung lượng VRAM tiêu thụ.
   5. **Multi-Stream Execution:** Xử lý song song nhiều luồng dữ liệu đầu vào cùng lúc.
 
@@ -217,7 +217,7 @@ flowchart LR
         Opt4["4. Dynamic Tensor Memory (Tái sử dụng bộ nhớ VRAM tối đa)"]
     end
 
-    Engine["TensorRT Engine (.plan / .engine)<br/>⚡ Độ trễ thấp nhất & Thông lượng cao nhất trên GPU NVIDIA"]
+    Engine["TensorRT Engine (.plan / .engine)<br/>Tối ưu inference cho cấu hình phần cứng/runtime mục tiêu"]
 
     InputModel ==> TRT ==> Engine
 ```
@@ -226,17 +226,35 @@ flowchart LR
 Đối với các mô hình LLM (như LLaMA-3, Mistral, Nemotron, GPT), quá trình sinh văn bản diễn ra lặp đi lặp lại theo kiểu tự hồi quy từng token một (Autoregressive). **TensorRT-LLM** là bộ thư viện mã nguồn mở cung cấp Python API để biên dịch LLM thành TensorRT Engine với các kỹ thuật tối ưu hóa tiên tiến nhất:
 1. **In-Flight Batching (Continuous / Iteration-level Batching):**
    * *Static Batching cũ:* Nếu gom 4 câu hỏi vào 1 Batch, trong đó Câu 1 chỉ sinh 10 chữ là xong (`<EOS>`), còn Câu 2 sinh bài văn dài 500 chữ, thì GPU ở vị trí Câu 1 phải ngồi chơi không 490 bước chờ Câu 2 viết xong mới được nhận khách mới!
-   * *In-Flight Batching của TensorRT-LLM:* Ngay tại khoảnh khắc Câu 1 vừa sinh ra token kết thúc `<EOS>`, hệ thống lập tức trả kết quả Câu 1 cho User và **chèn ngay một câu hỏi mới đang đợi trong hàng chờ vào đúng khe trống đó ngay ở vòng lặp token tiếp theo** $\to$ Tăng thông lượng GPU lên gấp **2x – 5x**!
+   * *In-Flight Batching của TensorRT-LLM:* Ngay tại khoảnh khắc Câu 1 vừa sinh ra token kết thúc `<EOS>`, hệ thống lập tức trả kết quả Câu 1 cho User và **chèn ngay một câu hỏi mới đang đợi trong hàng chờ vào đúng khe trống đó ngay ở vòng lặp token tiếp theo** $\to$ Có thể tăng throughput, mức tăng cần đo theo độ dài request, tải và backend.
 2. **PagedAttention & Quantized KV Cache:**
-   * Phân bổ bộ nhớ đệm **KV Cache** thành các khối trang nhớ không liên tục (Non-contiguous memory blocks giống bộ nhớ ảo của Hệ điều hành), xóa bỏ hoàn toàn sự lãng phí phân mảnh VRAM và cho phép nén cả KV Cache xuống chuẩn **`FP8` / `INT8`**.
+   * Phân bổ bộ nhớ đệm **KV Cache** thành các khối trang nhớ không liên tục (Non-contiguous memory blocks giống bộ nhớ ảo của Hệ điều hành), giảm lãng phí do cấp phát và phân mảnh, vẫn có overhead/quy định quản lý block và cho phép nén cả KV Cache xuống chuẩn **`FP8` / `INT8`**.
 3. **Multi-GPU / Multi-Node Inference Parallelism:** Hỗ trợ sẵn **Tensor Parallelism** và **Pipeline Parallelism** để chạy mượt các mô hình khổng lồ như LLaMA-3 405B qua nhiều GPU kết nối NVLink.
 4. **Speculative Decoding (Giải mã suy đoán):** Dùng một mô hình nháp nhỏ (Draft model) đoán nhanh trước 4–5 token, rồi cho mô hình lớn kiểm tra toàn bộ 5 token đó chỉ trong 1 bước song song duy nhất.
+
+#### Ví dụ: chuyển model từ máy phát triển tới server
+
+| Artifact / cấu hình | Điều phải kiểm tra khi chuyển |
+| :--- | :--- |
+| PyTorch weights + code | Kiến trúc, tokenizer/preprocessing, dtype và dependency |
+| ONNX graph | Opset, operator, shape/dynamic dimensions, runtime và execution provider |
+| TensorRT engine | Version, GPU/hardware compatibility mode, plugin và profile shape |
+| Container | Driver/runtime host, quyền GPU, artifact đi kèm và health/readiness |
+| Triton/NIM deployment | Backend/profile thực dùng, model support và giới hạn request |
+
+**Tình huống minh họa:** engine có profile batch 1–8, input request batch 16 → không mặc định chạy được chỉ vì model có dynamic shape. Cần engine/profile phù hợp hoặc chia batch theo hợp đồng serving, rồi đo numerical parity, latency và memory.
+
+Engine TensorRT thường tối ưu cho môi trường build. **Version compatibility và hardware compatibility là tính năng có điều kiện**, không phải mọi engine luôn chuyển được hoặc luôn không chuyển được giữa GPU. Xem support matrix của phiên bản đang dùng.
+
+**RAPIDS:** DataFrame vài trăm dòng có thể chạy CPU đơn giản hơn vì overhead chuyển dữ liệu/lập lịch; dữ liệu lớn với nhiều phép toán liên tiếp trên GPU có thể hưởng lợi hơn. Đo end-to-end cùng dữ liệu và điều kiện cache, không chỉ thời gian một kernel.
+
+*Nguồn đối chiếu 2026-12-07:* [TensorRT — engine compatibility](https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/engine-compatibility.html), [support matrix](https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/support-matrix.html), [dynamic shapes](https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/work-dynamic-shapes.html).
 
 ### 5.3. Bảng phân biệt ONNX vs. TensorRT (Câu hỏi so sánh kinh điển)
 | Tiêu chí | ONNX (Open Neural Network Exchange) | NVIDIA TensorRT / TensorRT-LLM |
 | :--- | :--- | :--- |
 | **Mục tiêu cốt lõi** | **Tính tương thích & Di động (Portability / Interoperability):** Định dạng trung gian giúp chuyển đổi mô hình dễ dàng giữa các framework khác nhau. | **Hiệu năng suy luận cực đại (Maximum Inference Performance):** Đạt độ trễ thấp nhất (Low latency) và thông lượng cao nhất (High throughput). |
-| **Phụ thuộc phần cứng** | Độc lập phần cứng: Chạy trên mọi hãng (CPU Intel/AMD/Arm, GPU, NPU). | **Độc quyền tối ưu sâu ở mức phần cứng chỉ dành riêng cho GPU NVIDIA**. |
+| **Phụ thuộc phần cứng** | Định dạng độc lập phần cứng; khả năng thực thi còn phụ thuộc runtime, execution provider và operator hỗ trợ. | **Độc quyền tối ưu sâu ở mức phần cứng chỉ dành riêng cho GPU NVIDIA**. |
 
 ---
 
@@ -341,6 +359,44 @@ print(response.choices[0].message.content)
 * **NVIDIA AI Enterprise (NVAIE):** Bộ phần mềm đám mây nguyên bản cấp doanh nghiệp (Enterprise-grade Software Suite) bao gồm bản quyền thương mại của NIM, NeMo, RAPIDS, Triton, TensorRT cùng cam kết hỗ trợ kỹ thuật dài hạn (SLA, патch bảo mật CVE) từ chuyên gia NVIDIA.
 * **NVIDIA Container Toolkit (`nvidia-docker`):** Công cụ cầu nối cho phép các container **Docker** nhìn thấy và sử dụng trực tiếp phần cứng GPU của máy chủ Host mà không cần cài lại NVIDIA Driver bên trong từng container.
 * **NVIDIA GPU Operator (Dành cho Kubernetes):** Tự động hóa hoàn toàn việc cài đặt và quản lý toàn bộ ngăn xếp phần mềm GPU (NVIDIA Driver, Container Toolkit, Device Plugin, MIG Manager, công cụ giám sát DCGM) trên hàng trăm node trong cụm **Kubernetes (K8s)**.
+
+---
+
+## 7.4. Bản đồ chọn công cụ theo vấn đề
+
+![Ba vai trò khác nhau: engine inference, serving và microservice đóng gói](../../assets/images/nvidia-stack.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/nvidia-stack.svg)
+
+*Hình khái niệm; các lớp không bắt buộc luôn ghép thành một chuỗi. Backend cụ thể phụ thuộc NIM/model/profile và phiên bản.*
+
+| Nhu cầu | Công cụ | Phân biệt cần nhớ |
+| :--- | :--- | :--- |
+| Viết tính toán GPU | CUDA | Nền tảng lập trình, không phải model server |
+| Nhân ma trận / phép toán neural network | cuBLAS / cuDNN | Thư viện tính toán cho ứng dụng/framework |
+| All-reduce và collective đa GPU | NCCL | Giao tiếp, không thay optimizer |
+| DataFrame / ML cổ điển trên GPU | RAPIDS cuDF / cuML | Đo cả chi phí chuyển dữ liệu, không mặc định luôn nhanh hơn CPU |
+| Vector search trên GPU | cuVS | Không phải LLM sinh câu trả lời |
+| Nạp, decode, preprocess dữ liệu | DALI | Pipeline được hỗ trợ, không phải mọi preprocessing đều chạy GPU |
+| Tối ưu và chạy inference | TensorRT / TensorRT-LLM | Engine/runtime; LLM có KV cache và scheduling đặc thù |
+| Phục vụ nhiều model, HTTP/gRPC, batching | Triton Inference Server | Serving layer, dùng backend phù hợp |
+| Microservice inference đóng gói | NIM | Xem support matrix; không mặc định mọi NIM dùng cùng runtime |
+| Huấn luyện/tùy biến model | NeMo Framework | Khác với serving và guardrails |
+| Kiểm soát luồng ứng dụng LLM | NeMo Guardrails | Không thay authentication hay ACL |
+| Container, model và tài nguyên AI | NGC | Catalog, không phải thư viện toán |
+| Timeline CPU–GPU / chi tiết CUDA kernel | Nsight Systems / Nsight Compute | Profiling để tìm nguyên nhân |
+| Quản lý GPU stack trên Kubernetes | GPU Operator | Cài/quản lý các thành phần hạ tầng |
+| Theo dõi GPU fleet, health, telemetry | DCGM | Giám sát vận hành; khác profiling từng kernel |
+
+### Dynamic batching khác batching lúc huấn luyện
+
+Triton có thể gom các **request inference độc lập** chờ trong queue thành batch để tăng throughput; chờ gom quá lâu có thể tăng latency. Dynamic batching thường dùng với model stateless, shape tương thích và cấu hình model hỗ trợ batching.
+
+**Ví dụ giả định:** bốn request tương thích đến gần nhau, server ghép batch 4 thay vì chạy lần lượt. Cần đo throughput và p95 latency ở cùng arrival rate; không kết luận từ một request. Với LLM, **in-flight/continuous batching** cho phép request vào/ra trong quá trình decode, phụ thuộc backend; không đồng nhất với dynamic batching thông thường.
+
+**Tự kiểm tra:** cần biết GPU chờ đọc file hay chờ kernel, chọn DCGM hay Nsight Systems? **Nsight Systems** cho timeline phân tích; DCGM hữu ích để theo dõi sức khỏe/tải lâu dài.
+
+Nguồn đối chiếu 2026-12-07: [Triton — batching](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html), [NIM — support matrix](https://docs.nvidia.com/nim/large-language-models/reference/support-matrix), [cuVS](https://docs.nvidia.com/cuvs/home), [DALI](https://developer.nvidia.com/dali), [GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/), [DCGM](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/feature-overview.html).
 
 ---
 

@@ -20,11 +20,12 @@ NCA-GENL/
 ├── AGENTS.md                 # Hướng dẫn bảo trì repository
 ├── index.html                # Mở trang học trực tiếp
 ├── docs/
-│   ├── modules/              # 11 module kiến thức
+│   ├── modules/              # 13 module: 11 module nền tảng + 2 module thực hành bổ sung
 │   ├── exams/                # Cẩm nang, đề 01–07 và references/ (câu hỏi tham khảo)
 │   └── reviews/              # Lịch sử rà soát tài liệu
 ├── assets/
 │   ├── css/                  # Giao diện trang học
+│   ├── images/               # Hình SVG minh họa lưu trong repo
 │   └── js/                   # Logic, dữ liệu nhúng và bản dịch lời giải
 └── scripts/                  # Script đồng bộ dữ liệu
 ```
@@ -68,6 +69,12 @@ Trang vẫn mở trực tiếp bằng trình duyệt, không cần build hoặc 
 | [09 · AI có trách nhiệm](./docs/modules/Module_09_Ethical_AI.md) | Sai lệch, bảo mật, quyền riêng tư và độ tin cậy |
 | [10 · Kiến thức bổ trợ](./docs/modules/Module_10_Additional_Topics.md) | Cơ chế học sâu, mô hình ảnh và công cụ liên quan |
 | [11 · Thực nghiệm và trực quan hóa](./docs/modules/Module_11_Experiment_Design_and_Data_Visualization.md) | Thiết kế thí nghiệm, đọc biểu đồ và tránh rò rỉ dữ liệu |
+| [12 · Python cho AI và dữ liệu](./docs/modules/Module_12_Python_for_AI_and_Data_Science.md) | NumPy shape, Pandas, Pipeline, PyTorch autograd, DataLoader và tích hợp |
+| [13 · Thiết kế và chẩn đoán hệ thống AI](./docs/modules/Module_13_AI_System_Design_and_Troubleshooting.md) | Tình huống GPU, RAG, latency, OOM, drift và rollout/rollback |
+
+Module 12–13 là tài liệu thực hành bổ sung của repository, không phải phân chia module chính thức của NVIDIA. Các module đã được bổ sung ví dụ tính tay, tình huống và 17 hình minh họa SVG cục bộ. Xem [kết quả đối chiếu gap analysis ngày 2026-12-07](./docs/reviews/NCA_GENL_GAP_ANALYSIS_RESOLUTION.md) để biết phần đã có, phần bổ sung và giới hạn rà soát.
+
+Đợt rà soát tiếp theo bổ sung ví dụ ngay trong phần lý thuyết cũ; xem [báo cáo theo từng chương](./docs/reviews/NCA_GENL_CHAPTER_CLARITY_REVIEW.md).
 
 **Luyện thi:** [Cẩm nang ôn thi và mẹo làm bài](./docs/exams/NCA_GENL_Exam_Guide_and_Tips.md) gồm chiến thuật và bảng tra cứu nhanh. Bộ 30 + 50 câu cũ được tách thành **câu hỏi tham khảo**; ngân hàng luyện tập chính chỉ gồm các đề gốc 01–05.
 

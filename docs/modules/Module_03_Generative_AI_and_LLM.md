@@ -15,7 +15,7 @@ Trong đề thi NCA-GENL, câu hỏi thường yêu cầu phân biệt sự khá
   * *Bản chất toán học:* Học **ranh giới quyết định (Decision Boundary)** phân chia giữa các lớp dữ liệu sẵn có, tức là tính xác suất có điều kiện $P(Y \mid X)$ (biết đặc trưng đầu vào $X$, dự đoán nhãn $Y$).
   * *Ví dụ:* Nhìn bức ảnh đoán xem đó là `"Chó"` hay `"Mèo"` (CNN ResNet); đọc email đoán xem là `"Spam"` hay `"Không Spam"` (BERT / Logistic Regression); dự đoán giá cổ phiếu ngày mai. Mô hình này chỉ biết phân loại hoặc chấm điểm chứ **không thể tự vẽ ra một bức ảnh con mèo mới**.
 * **Generative AI (Mô hình Tạo sinh):**
-  * *Bản chất toán học:* Học **phân phối xác suất nội tại của toàn bộ tập dữ liệu** $P(X)$ (hoặc phân phối đồng thời $P(X, Y)$), từ đó có khả năng lấy mẫu (Sample) từ phân phối đã học để **sáng tạo ra dữ liệu hoàn toàn mới và nguyên bản (Synthetic / Original Content)** mang đầy đủ đặc trưng của dữ liệu thật nhưng chưa từng tồn tại trước đó.
+  * *Bản chất toán học:* Học **phân phối xác suất nội tại của toàn bộ tập dữ liệu** $P(X)$ (hoặc phân phối đồng thời $P(X, Y)$), từ đó có khả năng lấy mẫu (Sample) từ phân phối đã học để **sinh mẫu từ phân phối đã học**. Mẫu có thể gần hoặc trùng dữ liệu train; generative không tự bảo đảm tính nguyên bản, đúng sự thật hay quyền sử dụng.
 
 ```mermaid
 flowchart TD
@@ -41,8 +41,8 @@ Trước và song song với Transformer, giới nghiên cứu đã phát triể
 | Họ Mô hình Tạo sinh | Cơ chế Hoạt động Cốt lõi | Ưu điểm & Nhược điểm | Ứng dụng Tiêu biểu |
 | :--- | :--- | :--- | :--- |
 | **1. GANs (Generative Adversarial Networks - 2014)** | Gồm 2 mạng đấu kháng nhau như trò chơi mèo vờn chuột:<br/>• **Generator (Kẻ làm tiền giả):** Cố sinh ra ảnh giả giống thật nhất.<br/>• **Discriminator (Cảnh sát):** Cố phân biệt ảnh thật hay ảnh giả. | • *Ưu:* Sinh ảnh rất nhanh và sắc nét.<br/>• *Nhược:* Rất khó huấn luyện ổn định, dễ bị sụp đổ chế độ (**Mode Collapse** - chỉ sinh đi sinh lại một vài mẫu giống nhau). | Tạo khuôn mặt người ảo (StyleGAN), nâng cấp độ phân giải ảnh (Super-Resolution), Deepfake thế hệ đầu. |
-| **2. VAEs (Variational Autoencoders)** | Gồm **Encoder** nén dữ liệu vào một **Không gian tiềm ẩn (Latent Space)** tuân theo phân phối chuẩn Gaussian, và **Decoder** tái tạo lại dữ liệu từ vector tiềm ẩn đó. | • *Ưu:* Huấn luyện rất ổn định, không gian Latent liên tục và dễ nội suy.<br/>• *Nhược:* Ảnh sinh ra trực tiếp thường hơi mờ (blurry). | Nén ảnh vào không gian Latent (thành phần cốt lõi bên trong **Stable Diffusion**), phát hiện bất thường. |
-| **3. Diffusion Models (Mô hình Khuếch tán)** | Học cách đảo ngược quá trình thêm nhiễu: bắt đầu từ màn hình nhiễu Gaussian trắng xóa và **khử nhiễu từng bước (Iterative Denoising)** theo hướng dẫn của Prompt. | • *Ưu:* Chất lượng hình ảnh/video nghệ thuật cực cao, đa dạng, không bị Mode Collapse.<br/>• *Nhược:* Tốc độ suy luận chậm hơn do phải lặp nhiều bước khử nhiễu. | **Stable Diffusion, Midjourney, DALL-E 3, OpenAI Sora, NVIDIA Edify / Picasso**. |
+| **2. VAEs (Variational Autoencoders)** | Encoder học phân phối latent có điều kiện; decoder tái tạo dữ liệu. VAE cơ bản thường dùng prior Gaussian và regularization để posterior gần prior, không mặc định latent thực tế khớp Gaussian hoàn hảo. | • *Ưu:* Không gian latent hỗ trợ lấy mẫu/nội suy.<br/>• *Nhược:* Chất lượng phụ thuộc objective, dữ liệu và decoder; một số VAE cho ảnh mờ. | Nén ảnh vào latent, ví dụ thành phần VAE của Stable Diffusion; phát hiện bất thường trong cấu hình phù hợp. |
+| **3. Diffusion Models (Mô hình Khuếch tán)** | Học đảo ngược quá trình thêm nhiễu; khi sinh thường khởi đầu từ nhiễu rồi **khử nhiễu từng bước**, có thể có điều kiện như text prompt. | • *Ưu:* Có thể sinh ảnh/video chất lượng và đa dạng; thường ổn định hơn huấn luyện GAN đối kháng.<br/>• *Nhược:* Nhiều bước khử nhiễu tốn thời gian; không bảo đảm miễn mọi vấn đề thiếu đa dạng hoặc học thuộc dữ liệu. | Stable Diffusion là ví dụ latent diffusion; runtime, số bước và kiến trúc quyết định tốc độ thực tế. |
 | **4. Autoregressive Transformers (Tự hồi quy)** | Mô hình hóa xác suất chuỗi bằng cách dự đoán phần tử (token) tiếp theo dựa trên toàn bộ các token đã sinh ra trước đó: $$P(w_1, \dots, w_T) = \prod_{t=1}^T P(w_t \mid w_{<t})$$ | • *Ưu:* Huấn luyện song song cực tốt trên GPU, mở rộng quy mô lên hàng nghìn tỷ tham số, suy luận logic xuất sắc.<br/>• *Nhược:* Sinh token tuần tự lúc Inference, chi phí Attention bậc hai $O(N^2)$ theo chiều dài chuỗi. | **GPT-4, LLaMA-3, Claude 3.5, Mistral, NVIDIA Nemotron**. |
 
 ---
@@ -60,7 +60,7 @@ Trước và song song với Transformer, giới nghiên cứu đã phát triể
 
 Khái niệm **Foundation Model** được định nghĩa và phổ biến bởi Viện HAI thuộc Đại học Stanford (2021):
 
-* **Định nghĩa chuẩn:** Là mô hình học sâu quy mô cực lớn (hàng tỷ đến hàng nghìn tỷ tham số) được **huấn luyện trước (Pre-trained)** trên tập dữ liệu khổng lồ, đa dạng và **không gắn nhãn (Massive Unlabeled Data)** thông qua phương pháp **Học tự giám sát (Self-Supervised Learning - SSL)**.
+* **Định nghĩa:** Mô hình được huấn luyện trên dữ liệu rộng ở quy mô lớn, có thể thích ứng cho nhiều tác vụ hạ nguồn. Không có ngưỡng số tham số tối thiểu chung. Self-supervised learning rất phổ biến; dữ liệu cũng có thể gồm cặp ảnh–chú thích hoặc các loại nhãn tùy objective.
   * *Làm rõ cơ chế Self-Supervised Learning cho Developer:* Tại sao dữ liệu không có nhãn do con người gán mà mô hình vẫn tính được hàm Loss để học? Vì thuật toán **tự động rút trích nhãn giám sát từ chính cấu trúc của dữ liệu thô**!
     * *Trong Ngôn ngữ (Autoregressive / Masked):* Lấy câu văn *"Trời hôm nay rất đẹp"* trên Internet, che chữ *"đẹp"* đi (`"Trời hôm nay rất ___"`), bắt mô hình đoán chữ tiếp theo rồi đối chiếu trực tiếp với chữ *"đẹp"* có sẵn trong văn bản gốc để tính Cross-Entropy Loss.
     * *Trong Thị giác (Contrastive / Masked Autoencoders):* Che 75% các ô vuông (patches) của một bức ảnh và bắt mô hình vẽ lại phần bị che.
@@ -69,9 +69,9 @@ Khái niệm **Foundation Model** được định nghĩa và phổ biến bởi
 
 ```mermaid
 flowchart TD
-    Data["Kho dữ liệu khổng lồ không gắn nhãn<br/>(Massive Unlabeled Data: Text, Images, Code, Audio, Video, Biology)"]
+    Data["Dữ liệu rộng, đa dạng<br/>(Có thể có cặp hoặc nhãn tùy objective)"]
     
-    FM["FOUNDATION MODEL (Mô hình Nền tảng)<br/>Pre-trained bằng Self-Supervised Learning trên hàng nghìn GPU"]
+    FM["FOUNDATION MODEL<br/>Huấn luyện quy mô lớn; thường dùng self-supervised learning"]
     
     T1["Tóm tắt văn bản<br/>(Summarization)"]
     T2["Dịch thuật đa ngôn ngữ<br/>(Translation)"]
@@ -79,19 +79,19 @@ flowchart TD
     T4["Sinh & Debug mã nguồn<br/>(Code Generation)"]
     T5["Phân tích dữ liệu khoa học<br/>(Protein / Weather / Medical Imaging)"]
 
-    Data ==>|"Pre-training (Tốn triệu USD)"| FM
+    Data ==>|"Pre-training: chi phí tùy quy mô"| FM
     FM -->|Adaptation / Fine-tuning / Prompting| T1 & T2 & T3 & T4 & T5
 ```
 
 ### 2.1. Định luật Mở rộng (Scaling Laws) & Năng lực Trỗi dậy (Emergent Abilities)
 1. **Định luật Mở rộng (Neural Scaling Laws - Kaplan et al. & Chinchilla Scaling Laws - Hoffmann et al.):**
-   * Phát hiện thực nghiệm quan trọng: Sai số (Cross-Entropy Loss) của mô hình ngôn ngữ giảm đều đặn theo hàm mũ (Power-law) khi ta tăng đồng thời **3 yếu tố**:
+   * Phát hiện thực nghiệm quan trọng: Sai số (Cross-Entropy Loss) của mô hình ngôn ngữ thường giảm theo quy luật lũy thừa (power law) trong miền khảo sát khi ta tăng đồng thời **3 yếu tố**:
      1. **Kích thước mô hình ($N$ - Số lượng tham số Parameters)**.
      2. **Kích thước tập dữ liệu huấn luyện ($D$ - Số lượng Tokens)**.
      3. **Ngân sách tính toán ($C$ - Compute FLOPs)**.
-   * **Định luật Chinchilla (Compute-Optimal Scaling):** Chỉ ra rằng thay vì chỉ chạy đua làm mô hình thật to mà học ít dữ liệu, để tối ưu hóa hiệu năng trên mỗi đồng chi phí GPU, khi tăng gấp đôi số lượng tham số mô hình ($N$), ta cũng phải tăng gấp đôi lượng dữ liệu huấn luyện ($D$), với tỷ lệ vàng xấp xỉ **$D \approx 20 \times N$** (ví dụ mô hình 70B tham số cần tối thiểu $\sim 1.4\text{ nghìn tỷ tokens}$, và ngày nay như LLaMA-3 8B/70B được train tới **15 nghìn tỷ tokens** để tối ưu hóa suy luận!).
+   * **Định luật Chinchilla (Compute-Optimal Scaling):** Chỉ ra rằng thay vì chỉ chạy đua làm mô hình thật to mà học ít dữ liệu, để tối ưu hóa hiệu năng trên mỗi đồng chi phí GPU, trong miền khảo sát, số tham số ($N$) và số token ($D$) nên tăng cân đối theo ngân sách compute, với quy tắc thực nghiệm xấp xỉ **$D \approx 20 \times N$** (ví dụ mô hình 70B tham số trong quy tắc này tương ứng $\sim 1.4\text{ nghìn tỷ tokens}$, và ngày nay như LLaMA-3 8B/70B được train tới **15 nghìn tỷ tokens** để tối ưu hóa suy luận!).
 2. **Năng lực Trỗi dậy (Emergent Abilities):**
-   * Là những kỹ năng phức tạp **không hề xuất hiện ở các mô hình nhỏ** (ví dụ dưới 1B tham số), nhưng đột nhiên xuất hiện mạnh mẽ khi quy mô mô hình vượt qua một ngưỡng tới hạn (ví dụ $10\text{B} - 100\text{B}$ tham số):
+   * Một số benchmark cho thấy điểm tăng mạnh theo quy mô, nhưng còn phụ thuộc metric và cách chấm; không có ngưỡng 1B/10B/100B chung cho mọi kỹ năng. Các năng lực thường được khảo sát gồm:
      * **In-Context Learning (Few-shot learning):** Học cách làm một nhiệm vụ mới toanh chỉ qua vài ví dụ ngay trong Prompt mà không cần cập nhật trọng số.
      * **Multi-step Arithmetic & Chain-of-Thought Reasoning:** Giải toán đố nhiều bước, lập luận logic nhân quả, viết code phức tạp.
 
@@ -112,11 +112,11 @@ Một Foundation Model hiện đại không chỉ giới hạn ở chữ viết 
 
 ```mermaid
 flowchart LR
-    S1["Giai đoạn 1: Pre-training<br/>(Huấn luyện trước Tự giám sát)<br/>📚 Đọc hàng nghìn tỷ token không nhãn<br/>🎯 Mục tiêu: Next-token Prediction (CLM)<br/>💰 Chi phí: 95-99% tổng ngân sách GPU<br/>👉 Tạo ra: BASE MODEL<br/>(Có tri thức rộng nhưng chỉ biết viết nối tiếp câu,<br/>chưa biết trả lời câu hỏi hay vâng lời)"]
+    S1["Giai đoạn 1: Pre-training<br/>(Huấn luyện trước Tự giám sát)<br/>📚 Đọc hàng nghìn tỷ token không nhãn<br/>🎯 Mục tiêu: Next-token Prediction (CLM)<br/>Ngân sách tùy dữ liệu, model và mục tiêu<br/>👉 Tạo ra: BASE MODEL<br/>(Có tri thức rộng nhưng chỉ biết viết nối tiếp câu,<br/>khả năng làm theo chỉ dẫn chưa được tối ưu)"]
     
-    S2["Giai đoạn 2: SFT<br/>(Supervised Fine-Tuning / Instruction Tuning)<br/>👩‍🏫 Học trên 10K - 1M cặp dữ liệu chất lượng cao:<br/>(Instruction Prompt -> Ideal Response)<br/>💰 Chi phí: Thấp hơn nhiều (Vài ngày)<br/>👉 Tạo ra: INSTRUCT MODEL<br/>(Biết đóng vai trợ lý và làm theo hướng dẫn)"]
+    S2["Giai đoạn 2: SFT<br/>(Supervised Fine-Tuning / Instruction Tuning)<br/>Học các cặp dữ liệu chỉ dẫn và đáp án:<br/>(Instruction Prompt -> Ideal Response)<br/>Số mẫu và thời gian tùy thiết kế<br/>👉 Tạo ra: INSTRUCT MODEL<br/>(Biết đóng vai trợ lý và làm theo hướng dẫn)"]
     
-    S3["Giai đoạn 3: Alignment (RLHF / DPO)<br/>(Căn chỉnh theo Giá trị & Sở thích Con người)<br/>⚖️ Học từ dữ liệu so sánh cặp (Chosen vs Rejected)<br/>theo 3 tiêu chí: Helpful, Honest, Harmless (3H)<br/>👉 Tạo ra: ALIGNED CHAT MODEL<br/>(An toàn, lịch sự, từ chối yêu cầu độc hại)"]
+    S3["Giai đoạn 3: Alignment (RLHF / DPO)<br/>(Căn chỉnh theo Giá trị & Sở thích Con người)<br/>⚖️ Học từ dữ liệu so sánh cặp (Chosen vs Rejected)<br/>theo 3 tiêu chí: Helpful, Honest, Harmless (3H)<br/>👉 Tạo ra: ALIGNED CHAT MODEL<br/>(Hướng tới hành vi hữu ích/an toàn; vẫn cần đánh giá)"]
 
     S1 ==> S2 ==> S3
 ```
@@ -126,13 +126,36 @@ flowchart LR
   * **Base Model (chỉ mới qua Giai đoạn 1):** Vì nó chỉ học hoàn thành văn bản giống trên mạng, nó có thể viết tiếp: *"Thủ đô của nước Đức là gì? Thủ đô của nước Ý là gì? (Trích đề thi Địa lý lớp 7)..."*!
   * **Instruct / Aligned Model (đã qua Giai đoạn 2 & 3):** Hiểu đây là một câu hỏi chỉ thị và trả lời ngay: *"Thủ đô của nước Pháp là Paris."*
 
+#### Máy có đáp án khi training, nhưng vì sao không được nhìn trước?
+
+![Causal LM: labels dịch một vị trí khi train; inference sinh nối tiếp token mới](../../assets/images/training-inference.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/training-inference.svg)
+
+Chuỗi token giả định `[BOS, Tôi, thích, AI, EOS]` tạo các cặp:
+
+| Tiền tố được phép dùng | Target |
+| :--- | :--- |
+| BOS | Tôi |
+| BOS Tôi | thích |
+| BOS Tôi thích | AI |
+| BOS Tôi thích AI | EOS |
+
+**Training:** toàn bộ chuỗi đã có nên có thể tính loss nhiều vị trí song song, nhưng causal mask ngăn vị trí dự đoán nhìn target tương lai. **Teacher forcing** dùng token đúng trong tiền tố train. Với masked LM, việc che token và quyền dùng ngữ cảnh khác causal LM.
+
+**Inference:** chưa có token đáp án tiếp theo; lấy token được chọn, nối vào tiền tố rồi lặp. KV cache tái sử dụng K/V trước đó; không biến autoregressive generation thành sinh độc lập mọi token cùng lúc. Tên BOS/EOS và việc có dùng chúng tùy tokenizer/model.
+
+**Giới hạn scaling:** $D\approx20N$ không phải “học ít hơn thì model không chạy”. Nó liên quan phân bổ ngân sách train trong nghiên cứu Chinchilla. Inference budget, chất lượng dữ liệu và domain còn ảnh hưởng lựa chọn thực tế.
+
+*Nguồn đối chiếu 2026-12-07:* [Hugging Face — causal LM](https://huggingface.co/docs/transformers/tasks/language_modeling), [Foundation Models](https://arxiv.org/abs/2108.07258), [Chinchilla](https://arxiv.org/abs/2203.15556), [giới hạn diễn giải emergent abilities](https://arxiv.org/abs/2304.15004).
+
 ### Phân biệt chuyên sâu ở Giai đoạn 3: RLHF (PPO) vs. DPO vs. RLAIF
 Trong đề thi NCA-GENL, bạn cần nắm rõ cách thức các kỹ sư căn chỉnh (Align) mô hình:
 
 | Phương pháp Căn chỉnh | Quy trình Kỹ thuật | Ưu điểm & Đặc điểm Nhận diện trong Đề thi |
 | :--- | :--- | :--- |
-| **1. RLHF (Reinforcement Learning from Human Feedback)** | Quy trình 2 pha phức tạp:<br/>• **Pha A:** Cho LLM sinh nhiều câu trả lời cho cùng 1 prompt; con người xếp hạng ($A > B > C$) để huấn luyện một **Mô hình Phần thưởng riêng biệt (Reward Model - RM)**.<br/>• **Pha B:** Dùng thuật toán học tăng cường **PPO (Proximal Policy Optimization)** để tối ưu LLM sao cho đạt điểm thưởng cao nhất từ RM (kèm hàm phạt **KL-Divergence** để LLM không bị biến dạng quá xa so với bản SFT). | Hiệu quả cao, tạo nên thành công của ChatGPT/GPT-4, nhưng **tốn rất nhiều VRAM** (phải nạp cùng lúc 4 mô hình vào bộ nhớ: Actor, Critic, Reference, Reward Model) và quá trình RL dễ mất ổn định. |
-| **2. DPO (Direct Preference Optimization)** | **Bỏ qua hoàn toàn việc huấn luyện Reward Model và không cần vòng lặp Reinforcement Learning (PPO)!** Dùng biến đổi toán học để tối ưu trực tiếp trọng số của LLM bằng hàm mất mát phân loại (Binary Cross-Entropy Loss) ngay trên tập dữ liệu cặp **(Câu trả lời được chọn `Chosen` vs. Câu trả lời bị loại `Rejected`)**. | **Đơn giản, cực kỳ ổn định, nhẹ VRAM và huấn luyện nhanh hơn RLHF rất nhiều!** Được dùng phổ biến để căn chỉnh LLaMA-3, Mistral, Zephyr. |
+| **1. RLHF (Reinforcement Learning from Human Feedback)** | Quy trình 2 pha phức tạp:<br/>• **Pha A:** Cho LLM sinh nhiều câu trả lời cho cùng 1 prompt; con người xếp hạng ($A > B > C$) để huấn luyện một **Mô hình Phần thưởng riêng biệt (Reward Model - RM)**.<br/>• **Pha B:** Dùng thuật toán học tăng cường **PPO (Proximal Policy Optimization)** để tối ưu LLM sao cho đạt điểm thưởng cao nhất từ RM (kèm hàm phạt **KL-Divergence** để LLM không bị biến dạng quá xa so với bản SFT). | Hiệu quả cao, tạo nên thành công của ChatGPT/GPT-4, nhưng **tốn rất nhiều VRAM** (thường phải quản lý actor/critic/reference/reward trong pipeline PPO; chia sẻ, offload và cách phân phối bộ nhớ tùy triển khai) và quá trình RL dễ mất ổn định. |
+| **2. DPO (Direct Preference Optimization)** | **Bỏ qua hoàn toàn việc huấn luyện Reward Model và không cần vòng lặp Reinforcement Learning (PPO)!** Dùng biến đổi toán học để tối ưu trực tiếp trọng số của LLM bằng hàm mất mát phân loại (Binary Cross-Entropy Loss) ngay trên tập dữ liệu cặp **(Câu trả lời được chọn `Chosen` vs. Câu trả lời bị loại `Rejected`)**. | Bỏ vòng reward-model + PPO riêng nên pipeline thường đơn giản hơn; VRAM/tốc độ và chất lượng vẫn phụ thuộc cấu hình, mô hình tham chiếu và dữ liệu. Được dùng phổ biến để căn chỉnh LLaMA-3, Mistral, Zephyr. |
 | **3. RLAIF (RL from AI Feedback)** | Thay vì thuê con người chấm điểm từng cặp câu trả lời tốn kém, sử dụng một **LLM khổng lồ thông minh hơn (như GPT-4 hoặc Nemotron-4 340B Reward)** làm giám khảo chấm điểm phản hồi tự động. | Mở rộng quy mô căn chỉnh lên hàng triệu mẫu với chi phí thấp và tốc độ nhanh. |
 
 ---
@@ -216,6 +239,45 @@ flowchart TD
 
 ---
 
+## 4.1. Bản đồ khái niệm: kiến trúc, dữ liệu và cách học
+
+Các tên dưới đây mô tả **những trục khác nhau**, nên có thể xuất hiện cùng nhau trong một hệ thống.
+
+| Trục | Khái niệm | Ví dụ dễ nhớ |
+| :--- | :--- | :--- |
+| Cách sinh | Autoregressive | Viết từng token dựa trên phần đã có |
+| Cách biểu diễn | Autoencoder (AE) | Nén ảnh rồi tái tạo; AE thường không tự tạo latent có thể lấy mẫu tốt |
+| Mô hình latent xác suất | VAE | Học phân phối latent và regularization để hỗ trợ lấy mẫu |
+| Cách huấn luyện tạo sinh | GAN | Generator và discriminator học đối kháng |
+| Cách sinh | Diffusion | Học khử nhiễu; không bảo đảm miễn mọi vấn đề thiếu đa dạng |
+| Không gian khử nhiễu | Latent diffusion | Khử nhiễu trong latent rồi decoder đưa về ảnh |
+| Loại đầu vào/đầu ra | Multimodal | Nhận ảnh hóa đơn và câu hỏi, trả lời bằng chữ |
+| Cách tổ chức mạng | Mixture of Experts (MoE) | Router chọn một số expert; không đồng nghĩa với multimodal |
+
+**Ví dụ kết hợp:** hệ thống có thể vừa multimodal, vừa dùng MoE, vừa sinh văn bản autoregressive. Số tham số *active* không phải tổng tham số phải lưu; routing và communication còn tạo overhead.
+
+### Một lộ trình phổ biến để tạo trợ lý
+
+```mermaid
+flowchart LR
+    P["Pretraining: học từ dữ liệu lớn"] --> S["SFT: học ví dụ chỉ dẫn và đáp án"]
+    S --> A["Preference alignment: RLHF hoặc DPO"]
+    A --> I["Inference: phục vụ người dùng"]
+```
+
+- **SFT:** học trên cặp chỉ dẫn–đáp án mẫu.
+- **RLHF theo pipeline reward-model + RL phổ biến:** học mô hình thưởng từ ưu tiên rồi tối ưu policy bằng RL.
+- **DPO:** tối ưu trực tiếp từ các cặp đáp án được thích/không được thích, thường cùng mô hình tham chiếu; không cần huấn luyện reward model riêng rồi chạy vòng RL như pipeline trên.
+- **Inference:** thường không cập nhật trọng số từ mỗi lượt chat. Kiến thức đưa thêm bằng RAG cũng không tự trở thành trọng số.
+
+Đây là lộ trình minh họa, không phải các bước bắt buộc của mọi model. Alignment giúp điều chỉnh hành vi, không bảo đảm mô hình luôn đúng hoặc an toàn.
+
+**Tự kiểm tra:** model nhìn ảnh và trả lời bằng chữ có bắt buộc dùng MoE không? **Không**, multimodal nói về modality, MoE nói về tổ chức tính toán.
+
+Nguồn đối chiếu 2026-12-07: [DPO — bài báo gốc](https://arxiv.org/abs/2305.18290), [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114).
+
+---
+
 ## 5. Lưu ý Ôn tập & Câu hỏi Luyện tập Minh họa (Review Notes & Practice Quiz)
 
 > [!WARNING]
@@ -223,18 +285,18 @@ flowchart TD
 > 1. **So sánh RNN vs. Transformer:** Tại sao Transformer huấn luyện hiệu quả hơn RNN trên GPU? $\to$ Vì trong quá trình huấn luyện, Transformer **loại bỏ sự phụ thuộc tuần tự theo bước thời gian giữa các vị trí token** của RNN, cho phép tính toán trên toàn bộ chuỗi huấn luyện **song song (in parallel)** và nắm bắt phụ thuộc tầm xa trực tiếp qua **Self-Attention**. (Lưu ý: lúc suy luận autoregressive, việc sinh từng token đầu ra vẫn diễn ra tuần tự).
 > 2. **Bẫy CBOW vs. Skip-gram (Word2Vec):** Dùng các từ xung quanh đoán 1 từ ở giữa $\to$ **CBOW**. Dùng 1 từ ở giữa đoán các từ ngữ cảnh xung quanh $\to$ **Skip-gram**.
 > 3. **Bẫy RLHF vs. DPO:** Phương pháp căn chỉnh (Alignment) nào giúp tinh chỉnh LLM theo sở thích con người một cách trực tiếp trên các cặp dữ liệu ưu tiên mà **không cần huấn luyện một mô hình phần thưởng (Reward Model) riêng biệt và không cần PPO**? $\to$ Chọn **DPO (Direct Preference Optimization)**.
-> 4. **Bẫy Foundation Model:** Foundation Model được huấn luyện ban đầu (Pre-trained) bằng phương pháp nào? $\to$ **Self-supervised learning trên tập dữ liệu khổng lồ không gắn nhãn (Massive unlabeled data)**.
+> 4. **Foundation model và objective:** self-supervised learning phổ biến trong pretraining LLM, nhưng không phải mọi foundation model chỉ dùng dữ liệu không nhãn; cần xem modality/objective và cách thích ứng cho nhiều tác vụ.
 
 ### Câu hỏi tự kiểm tra (Mini Quiz):
 1. **Câu 1:** Trong quá trình hoàn thiện một mô hình LLM, giai đoạn nào sử dụng phản hồi đánh giá của con người để điều chỉnh mô hình sao cho câu trả lời trở nên an toàn, hữu ích và không độc hại?
    * *Đáp án:* Giai đoạn **Alignment (Căn chỉnh)** sử dụng **RLHF (Reinforcement Learning from Human Feedback)** hoặc **DPO (Direct Preference Optimization)**.
 2. **Câu 2:** Đâu là sự khác biệt cơ bản giữa mô hình Discriminative AI (như phân loại ảnh) và mô hình Generative AI?
-   * *Đáp án:* Discriminative AI học ranh giới phân loại $P(Y \mid X)$ để trả về nhãn dự đoán cho dữ liệu có sẵn, trong khi Generative AI học phân phối xác suất của dữ liệu $P(X)$ để **sáng tạo ra nội dung mới và nguyên bản**.
+   * *Đáp án:* Discriminative AI học ranh giới phân loại $P(Y \mid X)$ để trả về nhãn dự đoán cho dữ liệu có sẵn, trong khi Generative AI học phân phối xác suất của dữ liệu $P(X)$ để **sinh mẫu từ phân phối đã học**, không bảo đảm mẫu khác mọi dữ liệu train hoặc đúng sự thật.
 3. **Câu 3:** Trong hai kiến trúc của thuật toán nhúng từ **Word2Vec**, kiến trúc nào nhận đầu vào là một từ đích duy nhất ở vị trí trung tâm và cố gắng dự đoán các từ ngữ cảnh xung quanh nó (đặc biệt hiệu quả cho các từ hiếm)?
    * *Đáp án:* **Skip-gram** (ngược lại với CBOW dùng các từ xung quanh để đoán từ trung tâm).
 4. **Câu 4:** Một nhóm nghiên cứu muốn huấn luyện trước (Pre-train) một Foundation Model từ hàng tỷ trang văn bản thu thập trên Internet nhưng không có kinh phí thuê người gắn nhãn cho từng câu. Phương pháp học máy nào cho phép mô hình tự che đi các từ trong câu hoặc tự lấy từ tiếp theo làm nhãn mục tiêu để học?
    * *Đáp án:* **Self-Supervised Learning (Học tự giám sát)**.
 5. **Câu 5:** Tại sao biểu diễn từ bằng **Static Word Embeddings (như Word2Vec)** lại gặp khó khăn khi xử lý câu văn: *"He went to the **bank** to deposit cash after walking along the river **bank**"*?
-   * *Đáp án:* Vì Word2Vec chỉ gán một **vector tĩnh cố định duy nhất** cho từ `"bank"` bất kể ngữ cảnh, nên không thể phân biệt được hai nghĩa hoàn toàn khác nhau ("ngân hàng" và "bờ sông") của từ đa nghĩa (Polysemy) này — vấn đề mà **Contextualized Embeddings** trong Transformer giải quyết triệt để.
-6. **Câu 6:** Theo **Định luật Mở rộng Chinchilla (Chinchilla Scaling Laws)**, để tối ưu hóa hiệu năng của một mô hình ngôn ngữ lớn trong một ngân sách tính toán cố định, khi tăng gấp đôi số lượng tham số của mô hình ($N$), kỹ sư cần làm gì với lượng dữ liệu huấn luyện ($D$)?
-   * *Đáp án:* Cần **tăng gấp đôi lượng dữ liệu huấn luyện (số lượng tokens $D$)** theo tỷ lệ cân bằng (xấp xỉ ~20 tokens cho mỗi tham số) thay vì chỉ tăng kích thước mô hình.
+   * *Đáp án:* Vì Word2Vec chỉ gán một **vector tĩnh cố định duy nhất** cho từ `"bank"` bất kể ngữ cảnh, nên không thể phân biệt được hai nghĩa hoàn toàn khác nhau ("ngân hàng" và "bờ sông") của từ đa nghĩa (Polysemy) này — **contextualized embeddings** giúp biểu diễn cùng token khác nhau theo ngữ cảnh, nhưng không bảo đảm giải hết mọi trường hợp mơ hồ.
+6. **Câu 6:** Trong quy tắc compute-optimal gần đúng của Chinchilla, khi đi tới một điểm trên đường scaling có số tham số $N$ và số token $D$ đều gấp đôi, compute huấn luyện thay đổi thế nào nếu $C\approx6ND$?
+   * *Đáp án:* $C'=6(2N)(2D)=4C$. **Ngân sách phải tăng khoảng bốn lần**, không giữ nguyên. Ở ngân sách cố định, tăng N buộc giảm D theo mô hình xấp xỉ này; cần tìm phân bổ tối ưu, không thể đồng thời tăng đôi cả hai mà vẫn giữ C.

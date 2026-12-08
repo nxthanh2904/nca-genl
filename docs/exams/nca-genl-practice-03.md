@@ -4,9 +4,7 @@ Independent practice material derived from the supplied quiz. Not verified as of
 
 25 questions | 30 minutes | English
 
-21 single-answer questions and 4 multiple-answer questions. English questions, options, order and answer keys are preserved from the source.
-
-Question 14 is ambiguous; the source key is retained and the limitation is explained in the answer section.
+21 single-answer questions and 4 multiple-answer questions. Question order and answer keys are retained. Questions 6, 9, 12, 13 and 14 were edited on 2026-12-07 to clarify lineage, gradient computation, validation, ONNX/runtime behavior and A/B-testing assumptions; this is an adapted practice set.
 
 ## Questions
 
@@ -58,7 +56,7 @@ What does the term 'hallucinations' refer to in the outputs of large language mo
 
 ### Question 6: Data lineage
 
-Which method helps verify the authenticity of content produced by AI models?
+Which approach records the origins and transformation history of datasets used by an AI model to support traceability?
 
 - A. Model interpretability
 - B. Data lineage tracking
@@ -85,7 +83,7 @@ Which description accurately captures diffusion models in the field of generativ
 
 ### Question 9: Backpropagation
 
-What method trains deep learning models by updating weights according to prediction errors?
+Which algorithm computes gradients of a neural network loss with respect to its parameters by applying the chain rule backward through the computation graph?
 
 - A. Gradient Boosting
 - B. Principal Component Analysis
@@ -112,7 +110,7 @@ Which option represents an activation function commonly applied in neural networ
 
 ### Question 12: Model evaluation
 
-For assessing a fine-tuned LLM on text classification with unbalanced data, which validation method provides reliable performance metrics?
+A labeled classification dataset has independent examples and imbalanced classes. Which validation procedure rotates held-out folds so each development example is validated once while approximately preserving class proportions in each fold?
 
 - A. Simple hold-out with a static test set
 - B. Stratified k-fold cross-validation
@@ -121,21 +119,21 @@ For assessing a fine-tuned LLM on text classification with unbalanced data, whic
 
 ### Question 13: ONNX interoperability
 
-Select two benefits of utilizing ONNX in machine learning workflows. (Select two.)
+A team exports a supported model to ONNX and uses a compatible optimized runtime. Which TWO statements describe potential benefits without treating faster inference or compression as automatic results of export? (Select two.)
 
-- A. Reducing model training duration
-- B. Lowering inference latency
-- C. Compressing model size
-- D. Enabling model sharing across frameworks
+- A. Exporting to ONNX alone reduces the completed training time
+- B. Runtime optimizations may reduce inference latency, which must be measured
+- C. ONNX serialization alone guarantees compression of model weights
+- D. A standardized graph enables model exchange between compatible tools
 
 ### Question 14: A/B testing
 
-Choose two key advantages provided by A/B testing in AI development. (Select two.)
+An online A/B test randomly assigns independent users to two model variants, with a prespecified primary metric and analysis plan. Which TWO capabilities does this design provide? (Select two.)
 
-- A. Determining the top-performing model
-- B. Identifying optimal hyperparameters
-- C. Finding best data preprocessing methods
-- D. Selecting ideal hardware setups
+- A. Compare the two variants on the prespecified metric in the tested population
+- B. Estimate the effect of the assigned variant, with uncertainty under the analysis assumptions
+- C. Guarantee the globally best preprocessing method without testing alternatives
+- D. Eliminate the need for random assignment and control of confounding factors
 
 ### Question 15: ONNX format
 
@@ -273,7 +271,7 @@ What makes layer normalization vital in Transformer-based architectures?
 
 **Domain:** Trustworthy AI | **Difficulty:** fundamental
 
-**Overall:** Data lineage traces data origins and transformations and is the best available option. It supports auditing but cannot independently verify generated content; provenance and content verification may also be needed.
+**Overall:** Data lineage records data origins and transformations for traceability and auditing. It does not independently establish the truth or authenticity of generated content.
 
 ### Question 7 — B
 
@@ -291,7 +289,7 @@ What makes layer normalization vital in Transformer-based architectures?
 
 **Domain:** Core Machine Learning & AI Knowledge | **Difficulty:** fundamental
 
-**Overall:** Backpropagation computes gradients of the loss using the chain rule; an optimizer such as SGD or Adam applies the weight updates. The intended answer is backpropagation.
+**Overall:** Backpropagation computes loss gradients using the chain rule. A separate optimizer such as SGD or Adam applies parameter updates; computing gradients is distinct from updating weights.
 
 ### Question 10 — D
 
@@ -321,7 +319,7 @@ What makes layer normalization vital in Transformer-based architectures?
 
 **Domain:** Experimentation | **Difficulty:** fundamental
 
-**Overall:** The source expects A and B: A/B tests compare variants, including model configurations. However, preprocessing and hardware variants can also be compared under an appropriate design, and A/B testing cannot guarantee globally optimal hyperparameters. This question is ambiguous.
+**Overall:** A and B follow from the randomized comparison under its assumptions: compare the tested variants and estimate their effect with uncertainty. This does not guarantee a global optimum across untested models, hyperparameters, preprocessing or hardware. Randomization and an appropriate analysis remain essential.
 
 ### Question 15 — A
 

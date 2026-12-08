@@ -1,7 +1,7 @@
 # Module 4: Transformer Architecture (Kiến trúc Transformer Chuyên sâu)
 
 > [!IMPORTANT]
-> **Trọng tâm ôn thi NCA-GENL ở Module 4 (Chiếm tỷ trọng câu hỏi rất cao!):**
+> **Trọng tâm ôn thi NCA-GENL ở Module 4 (repo không gán tỷ trọng thi riêng cho chương):**
 > Thuộc lòng bài báo lịch sử **"Attention Is All You Need" (2017)**; nắm chắc **6 bước trong Pipeline xử lý đầu-cuối của Transformer** và giải phẫu bên trong 1 khối Transformer (**LayerNorm, Residual Connections, FFN/MLP**); hiểu sâu lý do dùng **Subword Tokenization (BPE, WordPiece, SentencePiece)**, **Positional Encoding (Sinusoidal & RoPE)**, bản chất toán học của **Self-Attention ($Q, K, V$), Masked Causal Attention, Cross-Attention** và sự tiến hóa **MHA $\to$ MQA $\to$ GQA + KV Cache + FlashAttention**; nắm rõ **các chiến lược và tham số điều khiển sinh văn bản (Greedy, Beam Search, Temperature, Top-K, Top-P)**; và đặc biệt là bảng phân loại **3 biến thể kiến trúc (Encoder-only vs. Decoder-only vs. Encoder-Decoder)** cùng kiến trúc **MoE (Mixture of Experts)**.
 
 ---
@@ -26,9 +26,9 @@ flowchart TD
     
     S1["Bước 1: Tokenization (Mã hóa phân đoạn)<br/>Cắt văn bản thành các mảnh Tokens (từ hoặc subword)<br/>['A', ' puppy', ' is', ' to', ' dog', ' as', ' kitten', ' is', ' to']"]
     
-    S2["Bước 2: Encoding (Ánh xạ sang Token IDs)<br/>Tra cứu trong Vocabulary cố định để lấy mảng số nguyên<br/>[101, 2166, 2003, 2000, 2670, 2004, 8392, 2003, 2000]"]
+    S2["Bước 2: Encoding (Ánh xạ sang Token IDs)<br/>Mảng ID giả định để minh họa, không thuộc tokenizer cụ thể<br/>[101, 2166, 2003, 2000, 2670, 2004, 8392, 2003, 2000]"]
     
-    S3["Bước 3: Token Embedding + Positional Encoding<br/>Biến mỗi ID thành Vector số thực dày đặc (VD: d_model = 4096 chiều)<br/>+ Cộng/Xoay với Vector Vị trí để bảo toàn thứ tự trước-sau"]
+    S3["Bước 3: Token Embedding + Positional Encoding<br/>Biến mỗi ID thành Vector số thực dày đặc (VD: d_model = 4096 chiều)<br/>Sinusoidal có thể cộng vào input; RoPE xoay Q/K trong attention"]
     
     S4["Bước 4: N × Transformer Blocks (Self-Attention Q,K,V + FFN + Residual + LayerNorm)<br/>Tính toán ma trận liên kết ngữ cảnh đa tầng:<br/>'kitten' liên kết ngữ nghĩa chặt chẽ với 'puppy' (con non) và 'dog' (loài vật)"]
     
@@ -46,12 +46,12 @@ Một mô hình như LLaMA-3 8B xếp chồng $N = 32$ khối Transformer giốn
 flowchart LR
     In["Vector Đầu vào của Tầng l<br/>(X)"]
     
-    LN1["1. LayerNorm / RMSNorm<br/>(Chuẩn hóa về Mean=0, Std=1)"]
+    LN1["1. LayerNorm / RMSNorm<br/>(Theo feature; RMSNorm không trừ mean)"]
     MHA["2. Multi-Head Self-Attention<br/>(Trộn thông tin NGỮ CẢNH giữa các Token với nhau)"]
     Add1(("Cộng (+) <br/>Residual / Skip Connection"))
     
     LN2["3. LayerNorm / RMSNorm"]
-    FFN["4. Feed-Forward Network (FFN / MLP)<br/>(Mạng 2-3 lớp Linear + GELU/SwiGLU xử lý ĐỘC LẬP từng Token:<br/>Mở rộng chiều d -> 4d -> d, nơi lưu trữ phần lớn TRI THỨC SỰ KIỆN!)"]
+    FFN["4. Feed-Forward Network (FFN / MLP)<br/>(Mạng 2-3 lớp Linear + GELU/SwiGLU xử lý ĐỘC LẬP từng Token:<br/>Ví dụ d -> d_ff -> d; kích thước và gating tùy model)"]
     Add2(("Cộng (+) <br/>Residual / Skip Connection"))
     
     Out["Vector Đầu ra truyền lên Tầng l+1<br/>(X_next)"]
@@ -67,7 +67,32 @@ flowchart LR
 > [!TIP]
 > **Góc nhìn Kiến trúc cho Developer:**
 > * **Khối Self-Attention:** Đóng vai trò là **"Bộ phận Giao tiếp (Communication)"** — giúp các token khác nhau trong câu nhìn thấy nhau và trao đổi thông tin ngữ cảnh.
-> * **Khối Feed-Forward Network (FFN / Position-wise MLP):** Đóng vai trò là **"Bộ phận Suy nghĩ & Kho lưu trữ Tri thức (Computation & Factual Memory)"** — sau khi mỗi token đã thu thập xong ngữ cảnh từ Attention, nó đi qua mạng FFN (chiếm tới ~2/3 tổng số tham số của mô hình!) để biến đổi phi tuyến và truy xuất tri thức đã học.
+> * **Khối Feed-Forward Network (FFN / Position-wise MLP):** Đóng vai trò là **bộ biến đổi phi tuyến theo vị trí (position-wise computation)** — sau khi mỗi token đã thu thập xong ngữ cảnh từ Attention, nó đi qua mạng FFN (tỷ lệ tham số tùy kiến trúc) để biến đổi biểu diễn. Không nên hiểu tri thức chỉ nằm trong FFN hoặc mỗi neuron tương ứng một sự kiện.
+
+---
+
+### 2.3. Theo dõi shape và kiểm tra normalization bằng số
+
+Ví dụ giả định vocabulary 4 token, embedding dimension 2:
+
+| ID | Token minh họa | Hàng embedding |
+| :--- | :--- | :--- |
+| 0 | BOS | [0.0, 0.0] |
+| 1 | Tôi | [1.0, 0.0] |
+| 2 | thích | [0.0, 1.0] |
+| 3 | AI | [0.5, 0.5] |
+
+Input IDs `[1,2]` → embedding shape (2,2). Attention/FFN biến đổi các vector này, LM head đưa mỗi vị trí về 4 logits (mỗi logit ứng với một token vocabulary). ID không phải tọa độ ngữ nghĩa; các vector trong bảng tự đặt để dễ đọc.
+
+**Attention vs FFN:** attention trộn thông tin **giữa token** trong mask cho phép; position-wise FFN dùng cùng bộ trọng số để biến đổi **từng vector token**. “Độc lập theo vị trí” không có nghĩa mất ngữ cảnh: vector đã mang ngữ cảnh sau attention.
+
+**LayerNorm vs RMSNorm, bỏ qua epsilon và affine để tính tay:** với $x=[1,3]$:
+
+- LayerNorm: mean = 2, variance = 1 → $(x-2)/1=[-1,1]$.
+- RMSNorm: RMS $=\sqrt{(1^2+3^2)/2}=\sqrt5$ → $[0.447,1.342]$, mean **không bằng 0**.
+- Khi có epsilon và scale/bias học được, đầu ra thực tế còn thay đổi. Sơ đồ 2.2 minh họa **pre-norm**; Transformer gốc dùng post-norm, không phải mọi model xếp lớp giống nhau.
+
+*Nguồn:* [PyTorch — LayerNorm](https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html), [RMSNorm](https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html), [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Xem [hình train/inference tại Module 03](./Module_03_Generative_AI_and_LLM.md) để nối từ token tới next-token prediction.
 
 ---
 
@@ -87,29 +112,31 @@ Khi thiết kế bộ Tokenizer (Bước 1), tại sao các kỹ sư không cắ
 * **Ví dụ kinh điển về Subword Tokenization:** Ba từ `unbelievable`, `unbreakable`, `unlikeable` không cần lưu thành 3 mục từ riêng biệt mà được lắp ghép từ 5 mảnh subword có nghĩa:
   $$\text{\texttt{un}} + \{\text{\texttt{believ}}, \text{\texttt{break}}, \text{\texttt{like}}\} + \text{\texttt{able}}$$
 * **Quy tắc ước lượng nhanh cho Developer:** Trong tiếng Anh, trung bình **$1\text{ token} \approx 0.75\text{ từ (words)} \approx 4\text{ ký tự}$** (tức là $100\text{ tokens} \approx 75\text{ từ}$).
-* **3 Thuật toán Subword Tokenizer tiêu chuẩn cần nhớ tên trong đề thi:**
+* **Các thuật toán và bộ công cụ Subword Tokenization cần phân biệt:**
   1. **BPE (Byte-Pair Encoding):** Bắt đầu từ các ký tự đơn lẻ, lặp đi lặp lại việc gộp cặp ký tự xuất hiện cùng nhau nhiều nhất thành token mới (Dùng trong **GPT-2/3/4 (`tiktoken`), LLaMA-3, RoBERTa**).
   2. **WordPiece:** Tương tự BPE nhưng chọn cặp gộp dựa trên việc tối đa hóa xác suất hợp lý (Likelihood) của dữ liệu huấn luyện, đánh dấu mảnh từ con bằng ký hiệu `##` như `play`, `##ing` (Dùng trong **BERT, DistilBERT**).
-  3. **SentencePiece / Unigram:** Coi khoảng trắng cũng là một ký tự thông thường (`_`), không phụ thuộc vào việc ngôn ngữ có dùng dấu cách hay không (rất mạnh cho tiếng Nhật, Trung, Đa ngôn ngữ; dùng trong **T5, XLNet, LLaMA-1/2, Mistral**).
+  3. **SentencePiece:** Bộ công cụ xử lý văn bản thô, hỗ trợ **Unigram và BPE**; thường biểu diễn khoảng trắng bằng ký hiệu `▁`. Không đồng nhất SentencePiece với thuật toán Unigram; loại model/tokenizer cần xem cấu hình cụ thể.
 
 ---
 
 ### 3.2. Positional Encoding (Mã hóa vị trí)
-* **Vấn đề kỹ thuật:** Vì Transformer nạp toàn bộ các từ trong câu vào GPU **cùng một lúc (song song)** thay vì đọc lần lượt từ trái sang phải như RNN, nên bản thân phép toán nhân ma trận trong Self-Attention có tính chất **bất biến với hoán vị (Permutation Invariant — tức là "mù vị trí")**. Nếu không có thông tin vị trí, mô hình sẽ nhìn câu văn như một "túi chứa từ" hỗn loạn (**Bag of Words**) và coi 2 câu hoàn toàn trái ngược nhau sau đây là giống hệt nhau:
+* **Vấn đề kỹ thuật:** Full self-attention không có positional information hay mask phụ thuộc vị trí là **tương đương theo hoán vị (permutation equivariant)**: hoán vị các hàng input thì các hàng output hoán vị theo, $f(PX)=Pf(X)$, bỏ qua dropout ngẫu nhiên. Đây không phải invariant $f(PX)=f(X)$. Pooling đối xứng như mean có thể làm biểu diễn toàn chuỗi trở thành invariant; causal mask phá giả định full-attention này. Vì vậy không nên nói mọi vector đầu ra của hai câu sau đều giống hệt:
   * Câu 1: *"The **cat** chased the **dog**."* (Mèo đuổi chó)
   * Câu 2: *"The **dog** chased the **cat**."* (Chó đuổi mèo)
+**Lưu ý:** quan hệ equivariant ở trên áp dụng cho full self-attention theo các giả định đã nêu, không phải mọi Transformer có causal mask, positional bias hoặc cách đọc output theo vị trí. [Nguồn: Set Transformer](https://arxiv.org/abs/1810.00825).
+
 * **Giải pháp – Positional Encoding:**
-  * Trước khi đưa vào tầng Transformer đầu tiên, thông tin tọa độ vị trí thứ $1, 2, 3, \dots, n$ của từng token được tiêm trực tiếp vào Vector Embedding.
+  * Thông tin vị trí được đưa vào qua embedding hoặc phép tính attention tùy kiến trúc; không phải mọi phương pháp đều cộng vị trí trước tầng đầu tiên.
   * **Các phương pháp Positional Encoding chính:**
     1. **Sinusoidal Positional Encoding (Bài báo Transformer gốc 2017):** Cộng trực tiếp một vector tạo bởi các hàm lượng giác $\sin$ và $\cos$ có tần số sóng khác nhau vào Word Embedding: $\text{Input} = \text{WordEmbedding}(x) + \text{PositionalEncoding}(pos)$.
-    2. **RoPE (Rotary Position Embedding - Chuẩn hiện đại trên LLaMA, Mistral, Nemotron):** Thay vì cộng vector vị trí, **RoPE xoay (rotate) trực tiếp vector Query ($Q$) và Key ($K$) một góc tỷ lệ với vị trí của chúng trong mặt phẳng phức**, giúp Attention tự nhiên phụ thuộc vào **khoảng cách tương đối (Relative Distance)** giữa hai từ và mở rộng cửa sổ ngữ cảnh (Context Window) lên tới 128K – 1M tokens dễ dàng!
+    2. **RoPE (Rotary Position Embedding):** Thay vì cộng vector vị trí, xoay từng cặp thành phần của Query ($Q$) và Key ($K$) theo vị trí, giúp dot product thể hiện quan hệ vị trí tương đối. Độ dài context sử dụng tốt còn phụ thuộc cấu hình, dữ liệu huấn luyện và kỹ thuật mở rộng; RoPE một mình không bảo đảm context dài chính xác.
 
 ---
 
 ### 3.3. Cơ chế Self-Attention (Tự chú ý) và Bộ ba Vector Query ($Q$), Key ($K$), Value ($V$)
 * **Phép ẩn dụ:** Self-Attention hoạt động giống như một **chiếc bút dạ quang thần kỳ (Magical Highlighter)** rà soát toàn bộ câu văn ngay lập tức. Khi xử lý đại từ `"it"` trong hai câu kinh điển sau:
-  * Câu A: *"The **animal** didn't cross the street because **it** was too **tired**."* $\to$ Điểm Attention của `"it"` tập trung mạnh nhất vào **`"animal"`** (vì con vật mới biết mệt!).
-  * Câu B: *"The animal didn't cross the **street** because **it** was too **wide**."* $\to$ Điểm Attention của `"it"` tự động chuyển sang tập trung mạnh nhất vào **`"street"`** (vì con đường mới rộng!).
+  * Câu A: *"The **animal** didn't cross the street because **it** was too **tired**."* $\to$ về nghĩa, `"it"` thường được hiểu là **animal**; đây là ví dụ giải thích quan hệ ngữ cảnh, không phải attention weights thực đo.
+  * Câu B: *"The animal didn't cross the **street** because **it** was too **wide**."* $\to$ về nghĩa, `"it"` thường được hiểu là **street**. Head/layer cụ thể có thể không cho trọng số lớn nhất đúng như ẩn dụ.
 
 #### Giải mã Toán học $Q, K, V$ theo góc nhìn Developer (Rất hay hỏi trong đề thi!):
 Để tính toán sự liên kết giữa các từ, mỗi vector đầu vào $X$ của một token sẽ được nhân với 3 ma trận trọng số học được ($W_Q, W_K, W_V$) để sinh ra **3 vector đóng 3 vai trò khác nhau** (giống hệt như khi bạn tìm kiếm video trên YouTube hoặc truy vấn Hash Map / Database):
@@ -136,7 +163,7 @@ flowchart LR
 * **Công thức Scaled Dot-Product Attention kinh điển (Cần hiểu từng thành phần):**
   $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
   1. **$QK^T$ (MatMul 1):** Nhân tích vô hướng giữa vector Query của từng từ với vector Key của tất cả các từ trong câu để tạo ra **Ma trận Điểm Tương đồng (Attention Scores Matrix)** kích thước $N \times N$ (với $N$ là số lượng token trong chuỗi).
-  2. **Chia cho $\sqrt{d_k}$ (Scale):** Tại sao phải chia cho căn bậc hai số chiều của vector Key? Vì khi số chiều $d_k$ lớn (ví dụ $d_k = 64$ hay $128$), tổng tích vô hướng $QK^T$ sẽ có phương sai rất lớn, đẩy hàm $\text{softmax}$ vào vùng bão hòa cực đoan (một số bằng $1$, các số khác bằng $0$), làm đạo hàm tiến về $0$ (**Vanishing Gradients**). Chia cho $\sqrt{d_k}$ giúp giữ phương sai bằng $1$ để đạo hàm luôn mượt mà!
+  2. **Chia cho $\sqrt{d_k}$ (Scale):** Nếu các thành phần của Q/K độc lập, trung bình 0, phương sai 1, dot product có phương sai $d_k$; chia $\sqrt{d_k}$ đưa phương sai về 1 dưới giả định này. Mục tiêu là hạn chế scores lớn làm softmax quá nhọn và gradient nhỏ; Q/K đã học không luôn thỏa các giả định lý tưởng.
   3. **$\text{softmax}(\cdot)$:** Chuyển hóa điểm số thô thành phân phối xác suất (**Attention Weights**) nằm trong khoảng $[0, 1]$ và tổng trên mỗi hàng bằng đúng $1.0$.
   4. **Nhân với $V$ (MatMul 2):** Nhân ma trận trọng số xác suất vừa tìm được với ma trận **Value ($V$)** để gom thông tin ngữ nghĩa về cho từng token.
 
@@ -170,9 +197,11 @@ flowchart TD
 ```
 
 * **Tối ưu hóa Attention trong LLM hiện đại (Kiến thức sát sườn với TensorRT-LLM ở Module 8):**
-  1. **KV Cache (Bộ nhớ đệm Key-Value lúc Inference):** Khi mô hình Decoder sinh token thứ $100$, các vector Key ($K$) và Value ($V$) của $99$ token trước đó hoàn toàn không thay đổi. Thay vì tính lại từ đầu cho cả $99$ token cũ, hệ thống lưu sẵn $K$ và $V$ của các token đã qua vào VRAM gọi là **KV Cache** $\to$ Giúp tăng tốc độ sinh token lên hàng chục lần!
-  2. **MHA $\to$ MQA (Multi-Query) $\to$ GQA (Grouped-Query Attention):** Khi chuỗi dài (ví dụ 128K tokens), bộ nhớ **KV Cache** phình to chiếm hết VRAM. **GQA** (dùng trong **LLaMA-3, Mistral, Nemotron**) cho phép một nhóm nhiều đầu Query (ví dụ 8 Query heads) dùng chung 1 đầu Key và 1 đầu Value, giúp **giảm kích thước KV Cache đi 4–8 lần** mà vẫn giữ nguyên độ thông minh như MHA!
-  3. **FlashAttention:** Thuật toán chia nhỏ (Tiling) ma trận $Q, K, V$ để tính toán trọn vẹn ngay bên trong bộ nhớ đệm siêu tốc **SRAM (Shared Memory)** trên chip GPU mà không cần ghi ma trận trung gian $N \times N$ ra bộ nhớ HBM chậm hơn, giúp tăng tốc độ huấn luyện và suy luận lên gấp nhiều lần.
+  1. **KV cache:** Trong decoder causal thông thường ở inference với weights/cấu hình cố định, lưu K/V các token trước giúp tránh tính lại chúng; token mới vẫn phải tương tác với context cho phép. Speedup phụ thuộc workload và backend, không có hệ số cố định.
+  2. **MHA/MQA/GQA:** GQA cho nhóm query heads dùng chung KV heads. Với các yếu tố còn lại như nhau, cache giảm theo tỷ lệ số KV heads, không mặc định luôn 4–8 lần; chất lượng cần đánh giá, không được bảo đảm giống hệt MHA.
+  3. **FlashAttention:** Attention exact theo công thức (có sai khác floating point) dùng tiling/online softmax để giảm HBM I/O và tránh materialize toàn bộ score matrix. Không phải sparse/approximate attention, không chứa cả chuỗi tùy dài trong SRAM cùng lúc và không đổi chi phí attention dense thành tuyến tính theo N.
+
+Nguồn: [GQA](https://arxiv.org/abs/2305.13245), [FlashAttention](https://arxiv.org/abs/2205.14135).
 
 ---
 
@@ -180,7 +209,7 @@ flowchart TD
 Ở Bước 5 của Pipeline, sau khi lớp Softmax tính ra xác suất cho toàn bộ từ điển, làm sao mô hình chọn ra từ tiếp theo?
 * **Các chiến lược chọn từ cơ bản:**
   * **Greedy Decoding (Giải mã tham lam):** Luôn chọn đúng 1 token có xác suất cao nhất ở mỗi bước ($\arg\max P(w_t)$). Nhanh, nhất quán nhưng dễ bị lặp câu từ máy móc.
-  * **Beam Search (Tìm kiếm chùm):** Duy trì đồng thời $B$ chuỗi ứng viên (Beams) tốt nhất ở mỗi bước rồi chọn chuỗi có tổng xác suất cả câu cao nhất (Rất hay dùng trong dịch máy hoặc tóm tắt cố định).
+  * **Beam search:** Giữ một số hữu hạn giả thuyết theo sequence score, thường là tổng log-probability có thể kèm length penalty. Trả ứng viên tốt nhất trong phần không gian đã tìm, **không bảo đảm tối ưu toàn cục**, và không cộng trực tiếp xác suất từng token thành xác suất chuỗi.
   * **Stochastic Sampling (Lấy mẫu ngẫu nhiên có kiểm soát):** Điều khiển qua **3 siêu tham số suy luận (`Temperature`, `Top-K`, `Top-P`)** dưới đây:
 
 | Tham số | Bản chất Toán học & Cơ chế | Khi giá trị THẤP | Khi giá trị CAO |
@@ -242,9 +271,57 @@ flowchart TD
 
 ### 4.2. Kiến trúc Chuyên gia Hỗn hợp: Mixture of Experts (MoE)
 Các mô hình lớn hiện đại (như **Mixtral 8x7B, DeepSeek-V3, GPT-4, DBRX**) sử dụng kiến trúc biến thể **Sparse Mixture of Experts (MoE)**:
-* Thay vì dùng 1 khối mạng Feed-Forward (FFN) khổng lồ duy nhất mà mọi token đều phải chạy qua 100% tham số (**Dense Model**), tầng MoE được chia thành nhiều mạng FFN con gọi là các **Chuyên gia (Experts)** (ví dụ 8 chuyên gia: chuyên gia Toán, chuyên gia Code, chuyên gia Văn học...) đứng sau một **Mạng Định tuyến (Router / Gating Network)**.
+* Thay vì dùng 1 khối mạng Feed-Forward (FFN) khổng lồ duy nhất mà mọi token đều phải chạy qua 100% tham số (**Dense Model**), tầng MoE được chia thành nhiều mạng FFN con gọi là các **Chuyên gia (Experts)** (ví dụ 8 expert networks; nhãn Toán/Code/Văn chỉ là ẩn dụ, không mặc định được gán trước hoặc chuyên môn hóa rõ ràng) đứng sau một **Mạng Định tuyến (Router / Gating Network)**.
 * Khi một token đi tới, **Router** chỉ chọn kích hoạt **Top-K chuyên gia phù hợp nhất (ví dụ $K = 2$ trên 8 chuyên gia)** để xử lý token đó!
 * **Lợi ích vàng:** Mô hình có tổng dung lượng tri thức của một mô hình rất lớn (ví dụ Mixtral 8x7B có tổng cộng **47B tham số**), nhưng tốc độ suy luận và chi phí tính toán FLOPs trên mỗi token lại nhẹ và nhanh ngang ngửa một mô hình nhỏ (**chỉ kích hoạt ~13B Active Parameters**)! *(Lưu ý: Dù chỉ kích hoạt 13B tham số lúc tính toán, nhưng toàn bộ 47B tham số vẫn phải được nạp sẵn vào VRAM).*
+
+---
+
+## 4.3. Tính attention và sampling bằng số nhỏ
+
+![Attention: query khớp hai key, softmax tạo trọng số rồi cộng các value](../../assets/images/attention-worked.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/attention-worked.svg)
+
+*Ví dụ số tự biên soạn, một query và hai key; không mô tả attention thực đo từ LLM.*
+
+Giả sử $q=[1,0]$, $k_1=[1,0]$, $k_2=[0,1]$, $d_k=2$; $v_1=[2,0]$, $v_2=[0,2]$:
+
+1. Dot product: $qk_1^\top=1$, $qk_2^\top=0$.
+2. Scale: logits attention $[1/\sqrt{2},0]\approx[0.707,0]$.
+3. Softmax: $[0.670,0.330]$.
+4. Tổng có trọng số: $0.670[2,0]+0.330[0,2]=[1.340,0.660]$.
+
+Nếu key thứ hai thuộc tương lai và bị causal mask, cộng $-\infty$ vào logit tương ứng → weights $[1,0]$ → output $[2,0]$. **Padding mask** loại vị trí đệm, còn **causal mask** loại vị trí tương lai; hai mục đích khác nhau.
+
+**Ví dụ temperature:** giữ nguyên logits vocabulary $z=[2,1,0]$:
+
+| Temperature $T>0$ | $P(A)$ | $P(B)$ | $P(C)$ |
+| :--- | ---: | ---: | ---: |
+| 0.5 | 0.867 | 0.117 | 0.016 |
+| 1 | 0.665 | 0.245 | 0.090 |
+| 2 | 0.506 | 0.307 | 0.186 |
+
+Tăng $T$ làm phân phối phẳng hơn. Ở $T=1$, top-k = 2 giữ A/B. Top-p = 0.8 cũng giữ A/B vì $0.665<0.8$ nhưng $0.665+0.245=0.910\ge0.8$; chuẩn hóa lại thành khoảng $[0.731,0.269]$. Không cắt đúng 20% khối xác suất trong mọi trường hợp. Công thức chia cho $T$ không dùng trực tiếp tại $T=0$; greedy là quy ước triển khai phổ biến.
+
+## 4.4. Tokenizer, vị trí và KV cache: phân biệt đúng
+
+| Chủ đề | Cốt lõi | Bẫy thường gặp |
+| :--- | :--- | :--- |
+| BPE | Học các phép gộp đơn vị con | Cách tách tùy vocabulary và preprocessing |
+| WordPiece | Học vocabulary subword theo tiêu chí thuật toán | Không đồng nhất mọi bước với BPE |
+| SentencePiece | Bộ công cụ huấn luyện/tokenize, hỗ trợ Unigram và BPE | Không phải một thuật toán duy nhất ngang hàng với BPE |
+| Token ID → embedding | ID là chỉ số hàng trong embedding matrix | ID 100 không có nghĩa gần ID 101 về ngữ nghĩa |
+| Absolute / relative position | Mã vị trí tuyệt đối / quan hệ vị trí | Không phải mọi model dùng cùng cách |
+| RoPE | Xoay Q/K theo vị trí để dot product mang quan hệ tương đối | RoPE một mình không bảo đảm mở rộng context chính xác |
+| MHA / GQA / MQA | KV riêng / nhóm query dùng chung KV / tất cả dùng một KV head | Cần xem số **KV heads**, không chỉ query heads |
+| KV cache | Lưu K/V của token trước để tránh tính lại | Cache tăng theo batch và chiều dài |
+
+Với cùng $B,S,L,d_{\text{head}}$ và bytes/phần tử, cache tỷ lệ với số KV heads. Ví dụ 8 query heads: MHA dùng 8 KV heads, GQA minh họa dùng 2, MQA dùng 1 → dung lượng KV tỷ lệ **8 : 2 : 1**. Xem công thức và ngân sách tại [Module 01, mục 3.4](./Module_01_AI_Infrastructure.md).
+
+**Tự kiểm tra:** tăng context gấp đôi, các yếu tố khác giữ nguyên, KV cache thay đổi thế nào? **Xấp xỉ gấp đôi** với cache thông thường không nén, không sliding window.
+
+Nguồn đối chiếu 2026-12-07: [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Hugging Face — tokenization](https://huggingface.co/docs/transformers/main/en/tokenizer_summary), [KV cache và MQA/GQA](https://huggingface.co/docs/transformers/llm_tutorial_optimization).
 
 ---
 
@@ -266,7 +343,7 @@ Các mô hình lớn hiện đại (như **Mixtral 8x7B, DeepSeek-V3, GPT-4, DBR
 1. **Câu 1:** Một lập trình viên đang tích hợp LLM để chuyển đổi câu hỏi tiếng Việt của nhân viên thành câu lệnh truy vấn SQL. Để giảm độ đa dạng ngẫu nhiên khi lấy mẫu token (sampling diversity), tham số `Temperature` thường được cấu hình như thế nào, và cần lưu ý gì thêm khi đưa vào vận hành?
    * *Đáp án:* Đặt **Temperature ở mức thấp (gần `0` hoặc bằng `0` cho greedy decoding)** để làm nhọn phân phối xác suất, ưu tiên các token có xác suất cao nhất. Tuy nhiên, vì `temperature=0` không tự động đảm bảo câu lệnh SQL luôn đúng sự thật, an toàn hay tái lập tuyệt đối trên mọi backend, lập trình viên cần kết hợp thêm bước kiểm tra schema, giới hạn quyền truy cập DB (read-only) và kiểm thử thực thi.
 2. **Câu 2:** Nếu loại bỏ hoàn toàn bước **Positional Encoding** khỏi kiến trúc Transformer (không có thông tin vị trí hay causal mask), cơ chế Self-Attention sẽ gặp phải hạn chế gì?
-   * *Đáp án:* Phép toán Self-Attention sẽ **mất khả năng phân biệt thứ tự vị trí của các từ trong câu** (tính chất bất biến hoán vị - coi câu văn như một tập hợp từ không thứ tự), dẫn đến không phân biệt được sự khác nhau về ngữ nghĩa khi đổi chỗ chủ ngữ và tân ngữ.
+   * *Đáp án:* Full self-attention không có thông tin thứ tự theo giả định nêu trong câu hỏi là **permutation equivariant**: hoán vị token thì output đổi thứ tự tương ứng. Không được gọi mọi output là invariant/giống hệt. Nếu tiếp tục mean-pooling, biểu diễn toàn chuỗi mới bất biến với hoán vị; xem mục 3.2.
 3. **Câu 3:** Tại sao các bộ Tokenizer hiện đại của LLM (như BPE hoặc WordPiece) lại sử dụng phương pháp **Subword Tokenization** thay vì Whole-word Tokenization?
    * *Đáp án:* Để giữ kích thước bộ từ điển (Vocabulary) hợp lý trong khi **giảm đáng kể vấn đề Out-of-Vocabulary (OOV)** đối với các từ hiếm, từ ghép phức tạp hoặc từ mới thông qua việc tách và ghép các mảnh từ con (và có thể kết hợp byte-level fallback để bao phủ rộng hơn tùy thiết kế tokenizer).
 4. **Câu 4:** Một công ty truyền thông muốn xây dựng một công cụ tự động phân loại hàng triệu bình luận của độc giả thành 3 nhãn: *Tích cực, Tiêu cực, Trung lập* (Sentiment Analysis), đồng thời trích xuất tên các nhân vật và địa danh được nhắc đến trong bài báo (NER). Biến thể kiến trúc Transformer nào là phù hợp và hiệu quả về mặt chi phí tính toán nhất?

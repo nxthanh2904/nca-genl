@@ -1054,6 +1054,7 @@
         }
 
         .markdown-body p { margin-bottom: 14px; color: var(--text-secondary); }
+        .markdown-body img { display: block; max-width: 100%; height: auto; margin: 18px auto; border-radius: 12px; }
         .markdown-body ul, .markdown-body ol { margin: 0 0 16px 24px; color: var(--text-secondary); }
         .markdown-body li { margin-bottom: 6px; }
         .markdown-body strong { color: var(--text-primary); font-weight: 600; }

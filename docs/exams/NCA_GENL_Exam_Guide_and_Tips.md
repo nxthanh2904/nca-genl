@@ -3,6 +3,9 @@
 > [!IMPORTANT]
 > Tài liệu gồm chiến thuật ôn thi và 10 bảng phản xạ nhanh. Các bộ 30 + 50 câu cũ được tách thành tài liệu tham khảo; đề 06–07 là đề tổng hợp từ Practice Exam 01–04.
 
+> [!NOTE]
+> **Scoring, đối chiếu 2026-12-07:** [NVIDIA Certification FAQ](https://www.nvidia.com/en-us/learn/certification/) nêu kết quả pass/fail. Các trang chính thức được kiểm tra trong lần này chưa xác nhận quy tắc “không trừ điểm câu sai”; không coi mẹo tự luyện hoặc mốc 70% của repo là quy tắc chấm thi thật.
+
 ---
 
 ## 1. Cấu trúc Kỳ thi, Chiến thuật Phân bổ Thời gian & 5 Miền Kiến thức Chính thức
@@ -17,7 +20,7 @@ flowchart LR
         I1["📋 Số lượng câu hỏi: 50–60 câu trắc nghiệm"]
         I2["⏱️ Thời gian làm bài: 60 phút (~1 phút / câu) | Thi trực tuyến có giám thị (Online Proctored)"]
         I3["💵 Lệ phí thi: $125 USD | Ngôn ngữ: Tiếng Anh | Hiệu lực: 2 năm kể từ ngày cấp"]
-        I4["🎯 Điểm cộng/trừ: Không trừ điểm câu sai (Không bỏ trống bất kỳ câu nào)"]
+        I4["Scoring: đối chiếu hướng dẫn thi hiện hành<br/>Không suy quy tắc thi thật từ mốc tự luyện"]
     end
 
     subgraph Blueprint["5 Miền Kiến thức Chính thức (Official Blueprint Domains)"]

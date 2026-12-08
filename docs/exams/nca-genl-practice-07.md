@@ -734,7 +734,7 @@ Theo [trang chứng chỉ NVIDIA](https://www.nvidia.com/en-us/learn/certificati
 
 **Source:** [GENL-P01-033](./nca-genl-practice-01.md) · Experimentation · intermediate
 
-### 29. Context precision — D
+### 29. Retrieval precision — D
 
 **EN:** Precision is relevant retrieved items divided by retrieved items.
 

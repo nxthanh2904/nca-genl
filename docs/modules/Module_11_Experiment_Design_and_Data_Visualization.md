@@ -69,13 +69,11 @@ Một thí nghiệm khoa học chỉ có giá trị khi người khác (hoặc c
 * **Thực hành chuẩn trong Python / PyTorch:**
 
 ```python
-import os
 import random
 import numpy as np
 import torch
 
 def set_reproducible_seed(seed: int = 42) -> None:
-    os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -83,10 +81,13 @@ def set_reproducible_seed(seed: int = 42) -> None:
     # Bật chế độ thuật toán xác định (lưu ý: có thể làm giảm nhẹ tốc độ trên một số CUDA ops)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    torch.use_deterministic_algorithms(True, warn_only=True)
+    torch.use_deterministic_algorithms(True, warn_only=False)
+    # PYTHONHASHSEED must be set before starting Python, not here.
 ```
 
 ---
+
+**Giới hạn của đoạn code trên:** đặt PYTHONHASHSEED trước khi khởi động Python mới tác động hash seed của process hiện tại. Gán biến này trong hàm sau khởi động không đổi hash seed đang dùng. warn_only=False làm PyTorch báo lỗi khi gặp phép toán không có implementation xác định; còn phải cấu hình backend/môi trường phù hợp và không bảo đảm bit-for-bit qua mọi phiên bản/nền tảng. [Nguồn: PyTorch Reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html), [Python — PYTHONHASHSEED](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONHASHSEED).
 
 ## 2. Phân tích & Trực quan hóa Dữ liệu (Data Analysis & Visualization)
 
@@ -116,7 +117,7 @@ flowchart TD
     
     subgraph G1["1. Phân phối của 1 Biến số (Univariate Distribution)"]
         H["📊 Histogram / KDE Plot:<br/>Xem hình dáng phân phối (Chuẩn, Lệch phải/trái, Đa đỉnh)<br/>Kiểm tra phân bố độ dài Token của tập Prompt"]
-        B["📦 Box Plot / Violin Plot:<br/>Tóm tắt 5 thông số (Min, Q1, Median, Q3, Max)<br/>So sánh phân phối & phát hiện Outliers giữa nhiều nhóm"]
+        B["📦 Box Plot / Violin Plot:<br/>Q1, median, Q3, whiskers và fliers; râu 1.5 IQR không mặc định là min/max<br/>So sánh phân phối & phát hiện Outliers giữa nhiều nhóm"]
     end
 
     subgraph G2["2. Mối quan hệ giữa 2 hay nhiều Biến (Bivariate / Multivariate)"]
@@ -125,8 +126,8 @@ flowchart TD
     end
 
     subgraph G3["3. Đánh giá Mô hình Phân loại (Model Evaluation Curves)"]
-        ROC["📉 ROC Curve (TPR theo FPR):<br/>Đánh giá tổng quát qua mọi ngưỡng cắt;<br/>dễ quá lạc quan khi lớp âm tính (TN) quá lớn"]
-        PR["🎯 Precision-Recall (PR) Curve:<br/>Tập trung trực tiếp vào lớp Dương tính (Positive);<br/>bản đồ chuẩn xác nhất khi dữ liệu mất cân bằng nặng!"]
+        ROC["ROC Curve: TPR theo FPR<br/>Đo khả năng xếp hạng; không trực tiếp cho precision<br/>Cần xem PR và threshold khi lớp dương hiếm"]
+        PR["🎯 Precision-Recall (PR) Curve:<br/>Tập trung trực tiếp vào lớp Dương tính (Positive);<br/>hữu ích với lớp hiếm; vẫn cần threshold và chi phí nghiệp vụ"]
     end
 
     Goal --> G1 & G2 & G3
@@ -137,9 +138,25 @@ flowchart TD
 | **1. Histogram (Biểu đồ tần suất cột liền)** | Biến số liên tục (như độ dài văn bản, độ tuổi, thu nhập) phân bố đối xứng hay bị lệch về một phía (**Right-skewed / Long-tailed**)? Có mấy đỉnh (**Bimodal/Multimodal**)? | Chọn số lượng khoảng chia (`bins`) quá ít làm mất chi tiết đa đỉnh, hoặc quá nhiều làm biểu đồ răng cưa nhiễu. |
 | **2. Box Plot (Biểu đồ hộp & râu)** | Trung vị (**Median** - vạch giữa hộp), độ phân tán (**IQR** - chiều dài hộp) và các **điểm ngoại lai (Outliers** - các chấm tròn nằm ngoài 2 đầu râu) giữa các nhóm khác nhau như thế nào? | Box Plot không hiển thị rõ được nếu dữ liệu bên trong hộp có 2 đỉnh tách biệt (khi đó nên dùng kèm **Violin Plot** hoặc **Histogram**). |
 | **3. Scatter Plot (Biểu đồ phân tán XY)** | Hai biến liên tục có tương quan dương, tương quan âm, quan hệ phi tuyến (hình parabol/logarit) hay tách thành các cụm rời nhau? | **Correlation $\neq$ Causation:** Thấy hai biến tăng cùng nhau trên Scatter Plot không chứng minh biến X là nguyên nhân gây ra biến Y! |
-| **4. ROC Curve vs. Precision-Recall (PR) Curve** | Khi thay đổi ngưỡng xác suất (Classification Threshold từ $0.0 \to 1.0$), sự đánh đổi giữa khả năng bắt trúng và báo động giả diễn ra như thế nào? | Trên tập dữ liệu **cực kỳ mất cân bằng** (ví dụ: 99% Negative, 1% Positive), vì mẫu số $TN$ trong $\text{FPR} = \frac{FP}{FP+TN}$ quá khổng lồ nên FPR vẫn rất nhỏ ngay cả khi có hàng nghìn báo động giả ($FP$). Khi đó, **PR Curve (Precision vs. Recall)** phản ánh hiệu năng thực tế trên lớp hiếm trung thực hơn nhiều so với ROC Curve! |
+| **4. ROC Curve vs. Precision-Recall (PR) Curve** | Khi thay đổi ngưỡng xác suất (Classification Threshold từ $0.0 \to 1.0$), sự đánh đổi giữa khả năng bắt trúng và báo động giả diễn ra như thế nào? | ROC/AUC đo xếp hạng qua TPR/FPR, không trực tiếp cho precision. Khi phân phối score theo từng lớp không đổi, thay tỷ lệ lớp không tự làm ROC-AUC tăng. Với positive hiếm, FPR thấp vẫn có thể tạo nhiều báo động giả so với TP; xem PR, counts và chi phí ở ngưỡng vận hành. |
 
 ---
+
+#### Đọc box plot bằng chín số
+
+![Box plot với Q1=2, median=3, Q3=4, whiskers 1 đến 5 và outlier 20](../../assets/images/boxplot-worked.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/boxplot-worked.svg)
+
+Dữ liệu latency giả định theo ms: `[1,2,2,3,3,4,4,5,20]`; dùng percentile nội suy tuyến tính. $Q_1=2,Q_2=3,Q_3=4$, IQR = 2. Fences là $2-1.5(2)=-1$ và $4+1.5(2)=7$. Râu kéo tới **quan sát** trong fences: 1 và 5; số 20 được vẽ riêng. Mean $44/9\approx4.89$ ms, median 3 ms.
+
+**20 không tự là dữ liệu lỗi.** Có thể là request dài, cold start hoặc sự cố thật. Điều tra trước khi xóa; bỏ nó tùy tiện có thể che đuôi latency.
+
+**Phân vị cần quy ước:** phần mềm có thể khác cách nội suy ở mẫu nhỏ. Với ít request, p95/p99 dễ dao động; báo sample size, thời gian đo, độ dài input và tải đồng thời.
+
+**Missingness:** thêm cờ missing có thể giúp dự đoán, nhưng không tự khắc phục MNAR hay biến dữ liệu thành không chệch. Cơ chế MAR/MNAR thường không thể phân biệt chắc chắn chỉ từ phần dữ liệu quan sát; cần hiểu cách thu thập và kiểm tra độ nhạy.
+
+*Nguồn:* [Matplotlib — boxplot, whis](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.boxplot.html), [scikit-learn — imputation](https://scikit-learn.org/stable/modules/impute.html).
 
 ### 2.4. Ngộ nhận Thống kê: Tương quan vs. Nhân quả & Nghịch lý Simpson
 1. **Tương quan không đồng nghĩa với Nhân quả (Correlation Does Not Imply Causation):**
@@ -211,6 +228,72 @@ cv_f1_scores = cross_val_score(clf_pipeline, X_train, y_train, cv=cv, scoring="f
 clf_pipeline.fit(X_train, y_train)
 test_predictions = clf_pipeline.predict(X_test)
 ```
+
+---
+
+## 3.3. Chọn kiểu chia dữ liệu theo điều sẽ gặp trong thực tế
+
+![Minh họa K-fold, Group split và Time-series split](../../assets/images/validation-splits.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/validation-splits.svg)
+
+*Các khối chỉ mô tả vai trò train/validation hoặc thứ tự thời gian; không phải tỷ lệ chia bắt buộc.*
+
+| Phương pháp | Khi dùng | Sai lầm cần tránh |
+| :--- | :--- | :--- |
+| Hold-out | Dữ liệu đủ lớn, chia theo đơn vị phù hợp | Một lần chia có biến động; không dùng test để chọn model |
+| K-fold | Mẫu tương đối độc lập/cùng phân phối | Shuffle không sửa phụ thuộc giữa các mẫu |
+| Stratified K-fold | Phân loại, muốn giữ tỷ lệ nhãn gần nhau | Không tự ngăn cùng bệnh nhân vào hai tập |
+| Group K-fold | Nhiều mẫu một người/khách hàng/tài liệu | Group không chồng giữa train/validation |
+| TimeSeriesSplit | Dự báo tương lai từ quá khứ | Không train trên tương lai; xem gap và thời điểm nhãn có sẵn |
+| Nested CV — mở rộng | Chọn hyperparameters và ước lượng tổng quát hóa | Inner chọn cấu hình, outer đánh giá toàn quy trình |
+| Bootstrap | Lấy mẫu có hoàn lại để ước lượng bất định | Không coi bản sao là quan sát độc lập mới |
+
+**Ví dụ:** 10 ảnh/người × 100 người. Nếu mục tiêu là nhận diện trên **người mới**, chia theo người; chia ngẫu nhiên từng ảnh có thể làm điểm cao giả. Nếu nhãn mất cân bằng cùng group, cân nhắc StratifiedGroupKFold khi dữ liệu cho phép.
+
+**K-fold 3 phần:** lần 1 train B+C/validation A, lần 2 train A+C/validation B, lần 3 train A+B/validation C. Khởi tạo và fit pipeline **mới** cho từng lần. Trung bình điểm là ước lượng hiệu năng; độ lệch chuẩn 3 fold không tự trở thành khoảng tin cậy 95% vì các training folds chồng nhau.
+
+**Nested CV:** với mỗi outer fold, chỉ dùng outer-train để chạy inner-CV chọn cấu hình; fit lại trên outer-train, đánh giá outer-validation. Giữ cấu trúc group/thời gian ở cả hai vòng. Không coi outer-validation là nơi tiếp tục tuning.
+
+## 3.4. P-value, confidence interval và bootstrap: hiểu bằng ví dụ
+
+**A/B giả định:** chia ngẫu nhiên theo user, cố định model/prompt; A có 500/1.000 user hoàn thành tác vụ, B có 540/1.000. Chênh lệch = 4 **điểm phần trăm**, tương đối = 8%.
+
+Với giả định user độc lập và xấp xỉ chuẩn phù hợp:
+
+$$
+SE(\hat p_B-\hat p_A)
+=\sqrt{\frac{0.54(1-0.54)}{1000}+\frac{0.50(1-0.50)}{1000}}
+\approx0.0223.
+$$
+
+Khoảng tin cậy Wald 95% minh họa: $0.04\pm1.96(0.0223)\approx[-0.0038,0.0838]$, tức **[-0.38; 8.38] điểm phần trăm**. Khoảng chứa 0 → dữ liệu này chưa cho bằng chứng đủ mạnh theo kiểm định hai phía thông thường ở mức 5%. Không có nghĩa hai phiên bản đã được chứng minh tương đương. Wald chỉ là xấp xỉ; tỷ lệ sát 0/1 hoặc mẫu nhỏ cần phương pháp thích hợp hơn.
+
+- **P-value:** dưới $H_0$ và các giả định, xác suất có thống kê ít nhất cực đoan như quan sát. Không phải xác suất $H_0$ đúng, cũng không phải xác suất kết quả do “may mắn”.
+- **Confidence interval 95%:** quy trình tạo khoảng có độ bao phủ 95% qua nhiều lần lấy mẫu theo giả định; không nói 95% user nằm trong khoảng.
+- **Practical significance:** trước thử nghiệm xác định mức cải thiện tối thiểu đáng triển khai, cùng guardrail latency/chi phí.
+- **Multiple testing/peeking:** không thử hàng trăm prompt hoặc dừng ngay lúc p < 0.05 rồi báo một lần thử; dùng thiết kế kiểm soát nhiều phép thử hoặc phương pháp tuần tự phù hợp.
+
+### Paired bootstrap cho cùng bộ câu hỏi
+
+Giả sử A và B cùng trả lời 200 query độc lập: giữ từng cặp kết quả theo query, lấy mẫu 200 query **có hoàn lại**, tính lại chênh metric; lặp nhiều lần bằng seed cố định, lấy các percentile theo phương pháp đã chọn. Nếu dữ liệu có nhiều query cùng user, cần resample theo user/group thay vì từng query độc lập. Báo dataset, số lần lặp, seed, metric và cách tính khoảng.
+
+## 3.5. Đọc biểu đồ để quyết định, không chỉ nhớ tên
+
+| Biểu đồ | Ví dụ cần đọc | Câu hỏi phản biện |
+| :--- | :--- | :--- |
+| Histogram | Độ dài prompt có đuôi phải | Bin/log scale có che đuôi dài gây OOM không? |
+| Scatter | Input tokens và TTFT | Có group/model khác nhau hay biến gây nhiễu? |
+| Box plot | Latency theo model | Râu thường theo 1.5 IQR; không luôn là min/max |
+| Line chart | Loss theo epoch | Validation thấp nhất ở checkpoint nào? |
+| Heatmap | Confusion matrix / correlation | Count hay tỷ lệ chuẩn hóa? Chuẩn hóa theo hàng hay cột? |
+| ROC / PR | Điểm đánh đổi theo threshold | Vận hành ở ngưỡng nào, prevalence lớp dương bao nhiêu? |
+
+**Benchmark contamination:** câu hoặc gần trùng đáp án test xuất hiện trong pretraining, dữ liệu fine-tune hoặc ví dụ prompt. Chống bằng tách theo nguồn/nhóm/thời điểm, dedup phù hợp, kiểm soát quyền truy cập test và tạo bộ thử mới khi cần; seed không sửa contamination.
+
+**Tự kiểm tra:** dùng cùng test để chọn prompt tốt nhất trong 100 prompt còn khách quan không? **Không**; test đã trở thành tín hiệu tuning. Dùng validation cho lựa chọn và test độc lập cho báo cáo cuối.
+
+Nguồn đối chiếu 2026-12-07: [scikit-learn — cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html), [nested CV](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html), [SciPy — bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html), [ASA — diễn giải p-value](https://doi.org/10.1080/00031305.2016.1154108).
 
 ---
 

@@ -660,7 +660,7 @@
       Confidential Computing TEE
       XAI SHAP/LIME & Garak`,
                 branches: [
-                    { title: "📌 Cấu trúc Đề thi", items: ["<strong>50 câu</strong> (bảng tổng quan) / <strong>50–60 câu</strong> (mô tả chi tiết) trong <strong>60 phút</strong>", "<strong>Không trừ điểm câu sai</strong> -> Không bỏ trống bất kỳ câu nào", "Thi Online Proctored ($125 USD), tiếng Anh, hiệu lực 2 năm"] },
+                    { title: "📌 Cấu trúc Đề thi", items: ["<strong>50–60 câu</strong> trong <strong>60 phút</strong>; đề tự luyện có số câu riêng", "Thi thật: xem hướng dẫn chấm hiện hành; không suy quy tắc từ đề tự luyện", "Thi Online Proctored ($125 USD), tiếng Anh, hiệu lực 2 năm"] },
                     { title: "🔥 3 Miền Trọng Tâm Nhất (76%)", items: ["<strong>Core ML & AI (30%):</strong> Hạ tầng GPU, ML/DL, Transformer, Diffusion", "<strong>Software Dev (24%):</strong> Python API, RAG, NeMo, Triton, TensorRT-LLM, NIM", "<strong>Experimentation (22%):</strong> Thiết kế thực nghiệm, Prompting, LoRA/QLoRA, Metrics"] },
                     { title: "⚡ 2 Miền Ăn Điểm Nhanh (24%)", items: ["<strong>Data Analysis & Vis (14%):</strong> EDA, Biểu đồ, Data Leakage, Imbalanced Data, RAPIDS", "<strong>Trustworthy AI (10%):</strong> Hallucination, Bias, NeMo Guardrails, Confidential Computing"] }
                 ]
@@ -719,7 +719,7 @@
                 branches: [
                     { title: "🎯 Supervised Learning (Có nhãn)", items: ["<strong>Regression (Dự đoán số thực):</strong> Linear Regression + MSE Loss", "<strong>Classification (Phân loại):</strong> Logistic Regression, SVM", "<strong>Random Forest (Bagging):</strong> Cây song song độc lập -> <strong>Giảm Variance (Giảm Overfitting)</strong>", "<strong>XGBoost (Boosting):</strong> Cây nối tiếp sửa lỗi -> <strong>Giảm Bias</strong>"] },
                     { title: "🔍 Unsupervised Learning (Không nhãn)", items: ["<strong>PCA (Principal Component Analysis):</strong> Giảm chiều dữ liệu (nén nhiều cột xuống các thành phần chính giữ nhiều phương sai nhất)", "<strong>K-Means:</strong> Phân cụm theo tâm K cụm", "<strong>DBSCAN:</strong> Phân cụm theo mật độ, tự động phát hiện điểm nhiễu (Outliers)"] },
-                    { title: "⚖️ Bias-Variance & Khái Niệm Cốt Lõi", items: ["<strong>Overfitting (High Variance):</strong> Train tốt, Val kém -> Xử lý bằng <strong>L2 (Weight Decay), Dropout, Thêm Data</strong>", "<strong>L1 (Lasso):</strong> Ép trọng số kém quan trọng về <strong>$0$</strong> (Chọn lọc đặc trưng)", "<strong>Algorithm</strong> (Công thức) -> Huấn luyện ra <strong>Model</strong> (Trọng số) -> Chạy <strong>Inference</strong> (Dự đoán)"] }
+                    { title: "⚖️ Bias-Variance & Khái Niệm Cốt Lõi", items: ["<strong>Overfitting (High Variance):</strong> Train tốt, Val kém -> Xử lý bằng <strong>L2, Dropout, Early Stopping, Thêm Data</strong>", "<strong>L1 (Lasso):</strong> Ép trọng số kém quan trọng về <strong>$0$</strong> (Chọn lọc đặc trưng)", "<strong>Algorithm</strong> (Công thức) -> Huấn luyện ra <strong>Model</strong> (Trọng số) -> Chạy <strong>Inference</strong> (Dự đoán)"] }
                 ]
             },
             mod03: {
@@ -956,6 +956,54 @@
                     { title: "🧪 Thiết Kế Thực Nghiệm Khoa Học (22%)", items: ["<strong>Kiểm soát biến ngoại lai (Confounding Variables):</strong> Chỉ thay đổi 1 biến độc lập khi so sánh với <strong>Baseline / Control</strong>", "<strong>Ablation Study:</strong> Tắt từng thành phần (VD: Reranker, Hybrid Search) để đo đóng góp thực tế về chất lượng & độ trễ", "<strong>Statistical vs. Practical Significance:</strong> $p < 0.05$ chưa đủ nếu mức tăng chất lượng quá nhỏ so với chi phí/độ trễ tăng vọt"] },
                     { title: "📊 Thống Kê & Chọn Biểu Đồ (14%)", items: ["<strong>Dữ liệu lệch (Skewed) / có Outliers:</strong> Dùng <strong>Median (Trung vị)</strong> và <strong>IQR ($Q_3 - Q_1$)</strong> thay vì Mean", "<strong>Chọn biểu đồ:</strong> Phân phối 1 biến $\\to$ <strong>Histogram</strong> | So sánh nhóm & Outliers $\\to$ <strong>Box Plot</strong> | Tương quan 2 biến $\\to$ <strong>Scatter Plot</strong> | Ma trận $\\to$ <strong>Heatmap</strong>", "<strong>Dữ liệu cực lệch:</strong> Ưu tiên <strong>PR Curve (`PR-AUC`)</strong> hơn `ROC-AUC`; không nhầm <strong>Correlation</strong> thành <strong>Causation</strong>"] },
                     { title: "🛡️ Quy Tắc Chống Data Leakage", items: ["<strong>Quy tắc cốt lõi:</strong> Luôn chia `Train / Val / Test` <strong>TRƯỚC</strong>, sau đó chỉ `.fit()` bộ `Scaler / Imputer / Tokenizer` trên <strong>Train</strong>", "<strong>Cross-Validation & SMOTE:</strong> Đặt `StandardScaler` và `SMOTE` bên trong `Pipeline` để chỉ chạy trên <strong>Training Fold</strong>", "<strong>Dữ liệu đặc thù:</strong> Chuỗi thời gian dùng `TimeSeriesSplit`; nhiều mẫu cùng 1 bệnh nhân/user dùng `GroupKFold`"] }
+                ]
+            },
+            mod12: {
+                root: "🐍 Module 12: Python cho AI và dữ liệu",
+                mermaid: `mindmap
+  root((Module 12: Python for AI))
+    NumPy
+      Shape, axis, broadcasting
+      Matmul khác element-wise
+    Pandas
+      Filter, groupby, merge
+      Kiểm tra khóa và thời điểm
+    scikit-learn
+      Split trước fit
+      Pipeline và baseline cùng folds
+    PyTorch
+      Device và autograd
+      Dataset, DataLoader, eval
+    Tích hợp
+      Tokenizer khớp model
+      Timeout, schema, version`,
+                branches: [
+                    { title: "Mảng và bảng", items: ["<strong>NumPy:</strong> kiểm tra shape trước khi tính loss; broadcasting có thể tạo kết quả ngoài ý muốn.", "<strong>Pandas:</strong> kiểm tra cardinality khi merge và thời điểm feature có sẵn."] },
+                    { title: "Huấn luyện đúng quy trình", items: ["<strong>Pipeline:</strong> fit imputer/scaler trong training fold; so với baseline trên cùng folds.", "<strong>PyTorch:</strong> backward tính gradient, optimizer cập nhật; eval khác inference_mode."] },
+                    { title: "Tích hợp có kiểm tra", items: ["Dùng tokenizer/model cùng phiên bản; ghi model card và cấu hình.", "API cần timeout, validation, retry có giới hạn; không log secret."] }
+                ]
+            },
+            mod13: {
+                root: "🧩 Module 13: Thiết kế và chẩn đoán hệ thống AI",
+                mermaid: `mindmap
+  root((Module 13: Troubleshooting))
+    Quy trình
+      Quan sát và baseline
+      Giả thuyết, phép thử, đo lại
+    GPU
+      Storage, CPU, copy, compute
+      OOM: weights, KV, activations
+    RAG
+      Retrieval khác generation
+      Version, ACL, faithfulness
+    Vận hành
+      TTFT, TPOT, p95
+      Drift, canary, rollback
+      Cache theo tenant và quyền`,
+                branches: [
+                    { title: "Đo trước khi sửa", items: ["Đo timeline CPU/copy/GPU; GPU utilization thấp chưa xác định nguyên nhân.", "OOM cần xem weights, KV cache, activation và workspace theo workload."] },
+                    { title: "Chẩn đoán RAG", items: ["Kiểm tra context có đáp án và còn hiệu lực; tách retrieval khỏi generation.", "So baseline và oracle context chỉ để chẩn đoán; giữ nguyên quyền truy cập."] },
+                    { title: "Phát hành và giám sát", items: ["So chất lượng, latency, chi phí cùng tải; xác định ngưỡng rollback.", "Version hóa bundle; cache phải xét tenant/quyền và invalidation."] }
                 ]
             },
             exam: {
@@ -1559,7 +1607,7 @@
                 <div class="module-hero">
                     <div>
                         <span class="brand-badge">BẢN ĐỒ TƯ DUY TOÀN DIỆN</span>
-                        <h2 style="font-size: calc(var(--reading-font-size, 1rem) * 1.5); font-weight:800; margin-top:6px;">🧠 Hệ Thống Mindmap Tổng Hợp Toàn Bộ 11 Modules & 5 Miền Kiến Thức</h2>
+                        <h2 style="font-size: calc(var(--reading-font-size, 1rem) * 1.5); font-weight:800; margin-top:6px;">🧠 Mindmap 13 Module & 5 Miền Kiến Thức</h2>
                         <p style="color:var(--text-secondary); margin-top:4px;">Nhìn toàn cảnh kiến thức NCA-GENL trên một trang duy nhất với sơ đồ nhánh hiện đại. Bấm vào từng Module để nhảy tới bài học.</p>
                     </div>
                 </div>
@@ -1712,7 +1760,7 @@
             const layerMap = { 8: 32, 13: 40, 34: 48, 70: 80, 340: 96, 405: 126 };
             const numLayers = layerMap[paramsB] || 32;
             const headDim = 128;
-            const kvBytes = bytesPerParam >= 2 ? 2 : 1; // BF16/FP16 KV cache (2B) or FP8/INT8 KV cache (1B)
+            const kvBytes = 2; // Illustrative BF16 KV cache; weight precision does not select cache precision.
 
             const weightGB = paramsB * bytesPerParam;
             let totalGB = weightGB;
@@ -1720,12 +1768,12 @@
             let gpuRec = "";
 
             if (mode === 'inference') {
-                // KV Cache = 2 * B * S * L * n_kv_heads * d_head * b_kv (in bytes -> GiB)
+                // Use decimal GB for both weights and KV cache before adding them.
                 const kvCacheBytes = 2 * batchSize * seqLen * numLayers * kvHeads * headDim * kvBytes;
-                const kvCacheGB = kvCacheBytes / (1024 ** 3);
+                const kvCacheGB = kvCacheBytes / 1e9;
                 const actOverheadGB = Math.max(0.8, weightGB * 0.05);
                 totalGB = weightGB + kvCacheGB + actOverheadGB;
-                breakdown = `Trọng số (<code>${paramsB}B × ${bytesPerParam}B</code>): <strong>${weightGB.toFixed(1)} GB</strong> + KV Cache (<code>2×B=${batchSize}×S=${seqLen}×L=${numLayers}×H=${kvHeads}×128×${kvBytes}B</code>): <strong>${kvCacheGB.toFixed(2)} GB</strong> + Activations/CUDA Context: <strong>~${actOverheadGB.toFixed(1)} GB</strong>`;
+                breakdown = `Trọng số (<code>${paramsB}B × ${bytesPerParam}B</code>): <strong>${weightGB.toFixed(1)} GB</strong> + KV Cache (giả định BF16, <code>2×B=${batchSize}×S=${seqLen}×L=${numLayers}×H=${kvHeads}×128×${kvBytes}B</code>): <strong>${kvCacheGB.toFixed(2)} GB</strong> + Activations/CUDA Context: <strong>~${actOverheadGB.toFixed(1)} GB</strong>`;
             } else if (mode === 'lora') {
                 const adapterAndActGB = Math.max(2.5, weightGB * 0.22 + (batchSize * seqLen / 4096) * 0.6);
                 totalGB = weightGB + adapterAndActGB;
@@ -1739,15 +1787,15 @@
             }
 
             if (totalGB <= 24) {
-                gpuRec = "✅ Chạy gọn trên <strong>1 GPU 24GB</strong> (RTX 4090 / L4) hoặc 1 phân vùng <strong>MIG</strong>.";
+                gpuRec = "Ước tính bộ nhớ nằm trong mức <strong>24 GB</strong>. Cần đo runtime thực tế, chừa headroom; nếu dùng MIG phải kiểm tra dung lượng profile.";
             } else if (totalGB <= 80) {
-                gpuRec = "✅ Chạy vừa trên <strong>1 GPU NVIDIA A100 (80GB) hoặc H100 (80GB)</strong>!";
+                gpuRec = "Ước tính bộ nhớ nằm trong mức <strong>80 GB</strong>; chưa bảo đảm model chạy được trên một GPU nếu runtime, workspace hoặc yêu cầu chất lượng khác giả định.";
             } else if (totalGB <= 640) {
                 const numGpus = Math.ceil(totalGB / 80);
-                gpuRec = `⚡ Vượt quá 1 GPU 80GB! Cần tối thiểu <strong>${numGpus} GPU H100 80GB</strong> (VD: trong 1 node 8-GPU DGX H100 kết nối qua <strong>NVLink + Tensor Parallelism / ZeRO</strong>).`;
+                gpuRec = `Ước tính ${numGpus} thiết bị × 80 GB nếu chỉ chia tổng dung lượng. Cần kiểm tra bộ nhớ mỗi rank, sharding, communication và headroom; VRAM không tự gộp thành một vùng chung.`;
             } else {
                 const numGpus = Math.ceil(totalGB / 80);
-                gpuRec = `🚀 Quy mô Cụm Đa Máy Chủ! Cần <strong>${numGpus}+ GPU H100/B200</strong> (hoặc rack-scale <strong>GB200 NVL72</strong>) kết nối qua <strong>NVLink + InfiniBand (GPUDirect RDMA) + 3D Parallelism + ZeRO/FSDP</strong>.`;
+                gpuRec = `Ước tính vượt mức ${numGpus - 1} × 80 GB. Đây chỉ là ngân sách minh họa; cần thiết kế phân tán và đo trên phần cứng/runtime đích trước khi chọn cụm GPU.`;
             }
 
             document.getElementById('vramCalcResult').innerHTML = `

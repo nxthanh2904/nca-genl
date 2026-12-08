@@ -25,6 +25,36 @@ flowchart LR
 
 ---
 
+### 1.1. Theo một dự án phân loại ticket từ đầu đến cuối
+
+![Dữ liệu đi qua training, evaluation và deployment; monitoring đưa thông tin về lần cải tiến sau](../../assets/images/ml-lifecycle.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/ml-lifecycle.svg)
+
+| Giai đoạn | Artifact cụ thể | Câu hỏi cần trả lời |
+| :--- | :--- | :--- |
+| Thu thập | Ticket + nhãn + thời điểm, nguồn và quyền sử dụng | Nhãn có đúng mục tiêu và có sẵn tại thời điểm dự đoán? |
+| Chuẩn bị | Split theo khách hàng/thời gian phù hợp, pipeline version | Có trùng khách/tài liệu hoặc dữ liệu tương lai qua các tập? |
+| Train | Baseline TF-IDF + logistic, model ứng viên, seed/config | Model mới cải thiện gì so baseline trên cùng validation? |
+| Evaluate | Metrics theo lớp, chi phí FN/FP, latency | Model có đạt yêu cầu trên các nhóm quan trọng? |
+| Deploy/monitor | Bundle model + preprocessing + schema, log hạn chế PII | Dịch vụ sẵn sàng, dữ liệu đúng schema, chất lượng có giảm? |
+
+Đây là **vòng đời có vòng phản hồi**, không phải xong train là xong dự án. Thông tin monitoring dùng để điều tra và lập lần đánh giá mới; không dùng test cũ làm tập tuning rồi tiếp tục coi điểm của nó là độc lập.
+
+### 1.2. Phân biệt giảm precision, lượng tử hóa và “ít tham số”
+
+**Ví dụ scalar tự đặt:** lượng tử hóa đối xứng với scale 0.1, zero-point 0; $q=\mathrm{round}(w/0.1)$, $\hat w=0.1q$ trong miền không bị clipping.
+
+| Trọng số gốc | Integer q | Giải lượng tử $\hat w$ | Sai số tuyệt đối |
+| ---: | ---: | ---: | ---: |
+| 0.12 | 1 | 0.10 | 0.02 |
+| -0.27 | -3 | -0.30 | 0.03 |
+| 0.91 | 9 | 0.90 | 0.01 |
+
+Số lượng trọng số vẫn là 3. Quantization đổi cách biểu diễn; pruning loại giá trị/cấu trúc; distillation tạo student học theo teacher. Scale, zero-point, group metadata và kernel dequantization làm bộ nhớ/latency thực tế khác phép tính bit lý tưởng. NF4 là định dạng lượng tử 4-bit phi tuyến, **khác INT4**.
+
+*Nguồn:* [TensorRT — quantized types](https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/work-quantized-types.html), [QLoRA](https://arxiv.org/abs/2305.14314).
+
 ## 2. Giai đoạn 1: Data Collection (Thu thập Dữ liệu)
 
 Chất lượng của mô hình phụ thuộc trực tiếp vào nguyên lý bất di bất dịch: **"Garbage In, Garbage Out"** (Dữ liệu rác đầu vào $\to$ Mô hình rác đầu ra). Có **3 nguồn dữ liệu chính**:
@@ -45,7 +75,7 @@ Chất lượng của mô hình phụ thuộc trực tiếp vào nguyên lý b�
 * **Phép ẩn dụ Y khoa (Medical Analogy):** Làm EDA trước khi huấn luyện mô hình giống hệt như **bác sĩ phải khám lâm sàng, xét nghiệm máu và chụp X-quang trước khi kê đơn hoặc phẫu thuật**. Bỏ qua EDA mà lao vào train mô hình ngay giống như mổ mà không chụp phim — tốn hàng nghìn giờ GPU vô ích!
 * **4 nhiệm vụ cốt lõi trong EDA & Tiền xử lý dữ liệu dạng bảng (Tabular Preprocessing):**
   1. **Xử lý dữ liệu khuyết thiếu (Missing Values / `NaN` / `Null`) & Trùng lặp (Duplicates):**
-     * Nếu tỷ lệ thiếu rất nhỏ: Xóa dòng bị thiếu (`dropna`).
+     * Chỉ xóa dòng (`dropna`) sau khi xem cơ chế khuyết và ảnh hưởng theo nhóm; tỷ lệ thiếu nhỏ không tự bảo đảm không gây chệch.
      * Nếu dữ liệu quý giá: Điền giá trị thay thế (**Imputation**) bằng giá trị **Trung bình (Mean)**, **Trung vị (Median - tốt hơn khi có Outliers)**, **Giá trị phổ biến nhất (Mode)** cho biến phân loại, hoặc dùng thuật toán k-NN Imputer.
   2. **Phát hiện và xử lý Điểm ngoại lai dị biệt (Outliers):**
      * Dùng biểu đồ hộp (**Box Plot / IQR - Interquartile Range**) hoặc điểm chuẩn **Z-score ($|Z| > 3$)** để phát hiện các điểm dữ liệu sai lệch bất thường (ví dụ nhập nhầm tuổi khách hàng = `999`).
@@ -56,7 +86,7 @@ Chất lượng của mô hình phụ thuộc trực tiếp vào nguyên lý b�
   4. **Chuẩn hóa Thang đo Đặc trưng (Feature Scaling: Normalization vs. Standardization):**
      * Khi cột *"Tuổi"* có giá trị từ `18 – 80` còn cột *"Thu nhập"* có giá trị từ `10,000,000 – 500,000,000`, thuật toán Gradient Descent và các thuật toán dựa trên khoảng cách (k-NN, SVM, K-Means, PCA) sẽ bị cột Thu nhập chi phối. Ta dùng 1 trong 2 cách (và lưu ý chỉ **`fit` tham số $x_{\min}, x_{\max}, \mu, \sigma$ trên tập Train**, sau đó dùng tham số đó để `transform` tập Validation/Test — tham khảo [scikit-learn Common Pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)):
        * **Min-Max Normalization:** Đưa giá trị trên tập train về đoạn **$[0, 1]$** theo công thức $x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}$.
-       * **Standardization (Z-Score Scaling):** Đưa phân phối về **Trung bình $\mu = 0$ và Độ lệch chuẩn $\sigma = 1$** theo công thức $z = \frac{x - \mu}{\sigma}$ (Ít bị ảnh hưởng bởi Outliers hơn Min-Max).
+       * **Standardization (Z-Score Scaling):** Đưa phân phối về **Trung bình $\mu = 0$ và Độ lệch chuẩn $\sigma = 1$** theo công thức $z = \frac{x - \mu}{\sigma}$ Mean/std vẫn nhạy với outliers; xem RobustScaler khi phù hợp. Dùng thống kê train nên validation/test không nhất thiết có mean 0 và std 1.
 
 ---
 
@@ -79,7 +109,7 @@ flowchart TD
 ```
 
 * **Lưu ý đặc biệt khi tiền xử lý cho LLM hiện đại vs. NLP cổ điển:**
-  * Trong **NLP cổ điển (Bag-of-Words / TF-IDF + Naive Bayes/SVM)**: Ta luôn xóa Stopwords (`"the"`, `"not"`, `"is"`) và đưa về chữ thường (Lowercasing) để giảm chiều vector.
+  * Trong **NLP cổ điển (Bag-of-Words / TF-IDF + Naive Bayes/SVM)**: Có thể thử lowercasing, stopword removal hoặc stemming rồi chọn bằng validation. Không tự xóa `"not"` khi phân tích cảm xúc vì `"good"` khác `"not good"`; n-grams có thể giữ thông tin phủ định.
   * Trong **LLM hiện đại (Transformer)**: Ta **KHÔNG xóa Stopwords** và **KHÔNG cắt Stemming** vì cơ chế Self-Attention cần đầy đủ từng từ dừng và chữ hoa/thường để hiểu trọn vẹn cấu trúc ngữ pháp và sinh câu văn tự nhiên! Thay vào đó, bước quan trọng nhất cho LLM là **Lọc rác bằng Regex, Ẩn danh hóa PII, và Khử trùng lặp (Deduplication)** bằng công cụ như **NVIDIA NeMo Curator**.
 
 ---
@@ -118,7 +148,7 @@ flowchart LR
     end
 
     subgraph OF["3. Overfitting (Quá khớp / Học vẹt - High Variance)"]
-        O1["📉 Training Loss: CỰC THẤP (Tiến sát về 0)<br/>📈 Validation Loss: QUAY ĐẦU TĂNG VỌT LÊN!<br/>🔧 Nguyên nhân: Mô hình quá lớn học thuộc lòng nhiễu của tập Train<br/>💡 Cách sửa: Thêm dữ liệu, Data Augmentation, bật Dropout, Weight Decay (L2), Early Stopping"]
+        O1["📉 Training Loss: CỰC THẤP (Tiến sát về 0)<br/>📈 Validation Loss: QUAY ĐẦU TĂNG VỌT LÊN!<br/>🔧 Nguyên nhân: Mô hình quá lớn học thuộc lòng nhiễu của tập Train<br/>💡 Cách sửa: Thêm dữ liệu, Data Augmentation, bật Dropout, L2 hoặc weight decay theo optimizer, Early Stopping"]
     end
 
     UF --> Good --> OF
@@ -137,8 +167,8 @@ flowchart LR
 * **Perplexity là gì?** Là lũy thừa tự nhiên của hàm mất mát Cross-Entropy trung bình trên tập kiểm thử:
   $$\text{Perplexity (PPL)} = \exp\left(-\frac{1}{N}\sum_{i=1}^N \log P(w_i \mid w_{<i})\right) = e^{\text{Cross-Entropy Loss}}$$
 * **Ý nghĩa trực quan:** Đo lường **mức độ "bối rối / không chắc chắn"** (Branching factor) của mô hình ngôn ngữ khi dự đoán token tiếp theo trên một bộ dữ liệu và bộ tokenizer xác định.
-* **Trực giác cho Developer:** Khi so sánh trên cùng một bộ tokenizer và tập test, nếu Mô hình A có $\text{Perplexity} = 8.5$ và Mô hình B có $\text{Perplexity} = 42.0$, điều đó có nghĩa là ở mỗi bước chọn từ tiếp theo, Mô hình A chỉ phân vân tương đương ~8 lựa chọn đều nhau, trong khi Mô hình B phân vân giữa ~42 lựa chọn.
-* **Quy tắc cần nhớ:** **Perplexity CÀNG THẤP (Lower is Better) $\to$ Cross-Entropy Loss càng thấp $\to$ Mô hình dự đoán phân phối ngôn ngữ trên tập test đó càng tốt.**
+* **Trực giác:** PPL có thể hình dung như effective branching factor trung bình; PPL 8.5 không có nghĩa mỗi bước thực sự có đúng khoảng 8 token đồng xác suất. Nó là exponent của mean NLL trên các token được chấm.
+* **Điều kiện so sánh:** cùng tokenizer, văn bản, masking token tính loss và context-window/stride. PPL thấp hơn nghĩa là mean next-token NLL thấp hơn trong phép đo đó; không tự chứng minh factuality/safety cao hơn. PPL autoregressive này không áp dụng trực tiếp cho BERT masked LM. [Nguồn: Hugging Face — perplexity](https://huggingface.co/docs/transformers/perplexity).
 
 ---
 
@@ -208,6 +238,51 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | **1. Data Drift (Covariate Shift / Feature Drift)** | Phân phối của **dữ liệu đầu vào $P(X)$ thay đổi** so với tập dữ liệu lúc huấn luyện, trong khi mối quan hệ $P(Y \mid X)$ có thể chưa đổi. | • Người dùng mạng xã hội bắt đầu dùng nhiều **từ lóng, viết tắt mới** mà lúc train mô hình chưa gặp.<br/>• Camera nhà máy bị mờ bụi hoặc thay đổi góc chiếu sáng khác với ảnh lúc train. | Thu thập dữ liệu đầu vào mới đại diện, gắn nhãn bổ sung và **huấn luyện lại (Retrain / Fine-tune)** hoặc cập nhật kho RAG. |
 | **2. Concept Drift (Sự trôi dạt khái niệm)** | Dữ liệu đầu vào $X$ có thể vẫn tương tự, nhưng **mối quan hệ giữa đầu vào và đầu ra mục tiêu $P(Y \mid X)$ đã thay đổi**. | • Cùng một mức thu nhập và lịch sử mua sắm đó, nhưng khi xảy ra **biến động kinh tế vĩ mô / lạm phát**, hành vi tiêu dùng và tỷ lệ vỡ nợ của khách hàng thay đổi.<br/>• Kẻ gian đổi sang phương thức gian lận mới. | Cần **cập nhật tập nhãn mới phản ánh quy luật hiện hành**, điều chỉnh đặc trưng và huấn luyện lại mô hình (**Continuous Learning**). |
+
+---
+
+## 6.4. Batch, bước cập nhật và optimizer: ví dụ bằng số
+
+Giả sử 1.024 mẫu, micro-batch = 16, gradient accumulation = 4, một GPU, không bỏ batch:
+
+- Một epoch có $1024/16=64$ micro-batch forward/backward.
+- Mỗi 4 micro-batch mới optimizer.step → 16 bước cập nhật/epoch.
+- Effective batch = 64 mẫu. Với D GPU data-parallel cùng cấu hình: effective batch = micro-batch × accumulation × D, nếu không có chia batch khác.
+- Chia loss theo số lần accumulation để gradient có thang phù hợp; xử lý batch cuối nếu không đủ nhóm. Không luôn tương đương batch lớn khi có BatchNorm hoặc ngẫu nhiên khác.
+
+| Thành phần | Vai trò | Nhầm lẫn cần tránh |
+| :--- | :--- | :--- |
+| SGD | Bước theo gradient; có thể thêm momentum | Backprop tính gradient, SGD mới cập nhật tham số |
+| Adam | Điều chỉnh bước bằng moment bậc một/hai | Không chỉ lưu một bộ trọng số |
+| AdamW | Adam với weight decay tách rời | Không đồng nhất với thêm L2 vào loss của Adam |
+| Scheduler | Thay learning rate theo step/epoch | Xác định step là micro-batch hay optimizer update |
+| Warmup | Tăng learning rate dần ở đầu quá trình | Không phải bước bắt buộc cho mọi bài toán |
+| Checkpoint | Lưu model và trạng thái để tiếp tục | Resume cần optimizer, scheduler, step, RNG và phiên bản dữ liệu |
+
+## 6.5. Từ artifact tới dịch vụ có thể rollback
+
+**Ví dụ phát hành model v2:** lưu model + tokenizer + preprocessing + schema input/output thành một phiên bản; container chứa môi trường thực thi. Kiểm tra trên tập validation cố định trước khi rollout.
+
+| Khái niệm | Dùng để làm gì? | Điều kiện / giới hạn |
+| :--- | :--- | :--- |
+| Serialization | Lưu trạng thái model | Không nạp pickle/joblib từ nguồn không tin cậy |
+| ONNX | Biểu diễn đồ thị để trao đổi/chạy trên runtime hỗ trợ | Phụ thuộc operator, dynamic shape; kiểm tra sai số sau export |
+| Docker | Đóng gói môi trường chạy | Host vẫn cần driver/GPU stack tương thích |
+| REST API / serving | Nhận request, kiểm tra input, inference, trả output | Cần timeout, giới hạn tải, theo dõi lỗi |
+| Model registry | Version artifact và trạng thái phát hành | Không thay thế lưu dữ liệu/experiment |
+| Experiment tracking | Params, metrics, seed, data/code version | Cùng metric khác dataset không so sánh trực tiếp |
+| Liveness / readiness | Process còn sống / sẵn sàng phục vụ | HTTP 200 không chứng minh chất lượng model |
+| Rollback | Chuyển về bản tốt đã biết | Khôi phục cả tokenizer, prompt, index tương thích |
+
+**Blue-green:** giữ hai môi trường blue/v1 và green/v2, kiểm tra green rồi chuyển traffic, giữ blue để quay lại. **Canary:** tăng dần traffic sang v2 theo ngưỡng lỗi/latency/chất lượng đã định. **Shadow:** v2 nhận bản sao request nhưng không trả kết quả cho user; phải ngăn v2 tạo tác dụng phụ như gửi email hoặc ghi thanh toán. Xem thêm [Module 05, mục 5.2](./Module_05_Model_Selection.md).
+
+**Drift không tự đồng nghĩa cần retrain:** data drift là phân phối input thay đổi; concept drift là quan hệ input–target thay đổi. Theo dõi cả metric kỹ thuật, chất lượng khi có nhãn và nhóm người dùng. Đổi định dạng input có thể cần sửa pipeline; thêm dữ liệu/retrain chỉ sau khi xác định nguyên nhân.
+
+**Nén model:** quantization giảm precision; pruning bỏ trọng số/cấu trúc; distillation huấn luyện student từ teacher. Cần đo lại accuracy, latency và memory trên runtime/phần cứng đích; sparsity không được kernel hỗ trợ có thể không tăng tốc.
+
+**Tự kiểm tra:** có 64 micro-batches và accumulation = 4 thì optimizer cập nhật mấy lần? **16 lần**, với giả định nêu trên.
+
+Nguồn đối chiếu 2026-12-07: [PyTorch — AdamW](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html), [lưu checkpoint](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), [ONNX Runtime](https://onnxruntime.ai/docs/), [scikit-learn — model persistence](https://scikit-learn.org/stable/model_persistence.html).
 
 ---
 

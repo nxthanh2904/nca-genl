@@ -2568,7 +2568,7 @@
   {
     "id": "GENL-P02-024",
     "domain": "Experimentation",
-    "topic": "Context precision",
+    "topic": "Retrieval precision",
     "question": "A retriever returns ten passages, of which only two are relevant. Which metric directly measures the fraction of relevant retrieved passages?",
     "difficulty": "intermediate",
     "type": "single",
@@ -2796,7 +2796,7 @@ const PRACTICE_03_DATA = [
         "id":  "GENL-P03-006",
         "domain":  "Trustworthy AI",
         "topic":  "Data lineage",
-        "question":  "Which method helps verify the authenticity of content produced by AI models?",
+        "question":  "Which approach records the origins and transformation history of datasets used by an AI model to support traceability?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
@@ -2820,7 +2820,7 @@ const PRACTICE_03_DATA = [
         "correctAnswers":  [
                                "B"
                            ],
-        "explanation":  "Data lineage traces data origins and transformations and is the best available option. It supports auditing but cannot independently verify generated content; provenance and content verification may also be needed."
+        "explanation":  "Data lineage records data origins and transformations for traceability and auditing. It does not independently establish the truth or authenticity of generated content."
     },
     {
         "id":  "GENL-P03-007",
@@ -2886,7 +2886,7 @@ const PRACTICE_03_DATA = [
         "id":  "GENL-P03-009",
         "domain":  "Core Machine Learning \u0026 AI Knowledge",
         "topic":  "Backpropagation",
-        "question":  "What method trains deep learning models by updating weights according to prediction errors?",
+        "question":  "Which algorithm computes gradients of a neural network loss with respect to its parameters by applying the chain rule backward through the computation graph?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
@@ -2910,7 +2910,7 @@ const PRACTICE_03_DATA = [
         "correctAnswers":  [
                                "D"
                            ],
-        "explanation":  "Backpropagation computes gradients of the loss using the chain rule; an optimizer such as SGD or Adam applies the weight updates. The intended answer is backpropagation."
+        "explanation":  "Backpropagation computes loss gradients using the chain rule. A separate optimizer such as SGD or Adam applies parameter updates; computing gradients is distinct from updating weights."
     },
     {
         "id":  "GENL-P03-010",
@@ -2976,7 +2976,7 @@ const PRACTICE_03_DATA = [
         "id":  "GENL-P03-012",
         "domain":  "Experimentation",
         "topic":  "Model evaluation",
-        "question":  "For assessing a fine-tuned LLM on text classification with unbalanced data, which validation method provides reliable performance metrics?",
+        "question":  "A labeled classification dataset has independent examples and imbalanced classes. Which validation procedure rotates held-out folds so each development example is validated once while approximately preserving class proportions in each fold?",
         "difficulty":  "fundamental",
         "type":  "single",
         "options":  [
@@ -3006,25 +3006,25 @@ const PRACTICE_03_DATA = [
         "id":  "GENL-P03-013",
         "domain":  "Software Development",
         "topic":  "ONNX interoperability",
-        "question":  "Select two benefits of utilizing ONNX in machine learning workflows.",
+        "question":  "A team exports a supported model to ONNX and uses a compatible optimized runtime. Which TWO statements describe potential benefits without treating faster inference or compression as automatic results of export?",
         "difficulty":  "fundamental",
         "type":  "multiple",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Reducing model training duration"
+                            "text":  "Exporting to ONNX alone reduces the completed training time"
                         },
                         {
                             "id":  "B",
-                            "text":  "Lowering inference latency"
+                            "text":  "Runtime optimizations may reduce inference latency, which must be measured"
                         },
                         {
                             "id":  "C",
-                            "text":  "Compressing model size"
+                            "text":  "ONNX serialization alone guarantees compression of model weights"
                         },
                         {
                             "id":  "D",
-                            "text":  "Enabling model sharing across frameworks"
+                            "text":  "A standardized graph enables model exchange between compatible tools"
                         }
                     ],
         "correctAnswers":  [
@@ -3037,32 +3037,32 @@ const PRACTICE_03_DATA = [
         "id":  "GENL-P03-014",
         "domain":  "Experimentation",
         "topic":  "A/B testing",
-        "question":  "Choose two key advantages provided by A/B testing in AI development.",
+        "question":  "An online A/B test randomly assigns independent users to two model variants, with a prespecified primary metric and analysis plan. Which TWO capabilities does this design provide?",
         "difficulty":  "fundamental",
         "type":  "multiple",
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Determining the top-performing model"
+                            "text":  "Compare the two variants on the prespecified metric in the tested population"
                         },
                         {
                             "id":  "B",
-                            "text":  "Identifying optimal hyperparameters"
+                            "text":  "Estimate the effect of the assigned variant, with uncertainty under the analysis assumptions"
                         },
                         {
                             "id":  "C",
-                            "text":  "Finding best data preprocessing methods"
+                            "text":  "Guarantee the globally best preprocessing method without testing alternatives"
                         },
                         {
                             "id":  "D",
-                            "text":  "Selecting ideal hardware setups"
+                            "text":  "Eliminate the need for random assignment and control of confounding factors"
                         }
                     ],
         "correctAnswers":  [
                                "A",
                                "B"
                            ],
-        "explanation":  "The source expects A and B: A/B tests compare variants, including model configurations. However, preprocessing and hardware variants can also be compared under an appropriate design, and A/B testing cannot guarantee globally optimal hyperparameters. This question is ambiguous."
+        "explanation":  "A and B follow from the randomized comparison under its assumptions: compare the tested variants and estimate their effect with uncertainty. This does not guarantee a global optimum across untested models, hyperparameters, preprocessing or hardware. Randomization and an appropriate analysis remain essential."
     },
     {
         "id":  "GENL-P03-015",
@@ -8938,7 +8938,7 @@ const PRACTICE_07_DATA = [
         "sourceExam":  2,
         "sourceFile":  "nca-genl-practice-02.json",
         "domain":  "Experimentation",
-        "topic":  "Context precision",
+        "topic":  "Retrieval precision",
         "question":  "A retriever returns ten passages, of which only two are relevant. Which metric directly measures the fraction of relevant retrieved passages?",
         "difficulty":  "intermediate",
         "type":  "single",

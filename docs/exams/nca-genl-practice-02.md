@@ -216,7 +216,7 @@ After preprocessing a dataset on a GPU, a data scientist wants to run GPU-accele
 - C. cuDF
 - D. cuML
 
-### Question 24: Context precision
+### Question 24: Retrieval precision
 
 A retriever returns ten passages, of which only two are relevant. Which metric directly measures the fraction of relevant retrieved passages?
 

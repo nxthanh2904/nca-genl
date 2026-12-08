@@ -47,7 +47,7 @@ flowchart LR
     
     Step3["Bước 3: Backpropagation<br/>(Lan truyền ngược)<br/>Áp dụng Chain Rule tính đạo hàm<br/>Gradient ∂L/∂W từ cuối về đầu mạng"]
     
-    Step4["Bước 4: Optimizer Step<br/>(Cập nhật Trọng số - AdamW)<br/>W_new = W_old - η · (∂L/∂W)<br/>Bước xuống đồi để giảm Loss!"]
+    Step4["Bước 4: Optimizer Step<br/>(Minh họa SGD cơ bản)<br/>W_new = W_old - η · (∂L/∂W)<br/>Adam/AdamW có thêm trạng thái và quy tắc cập nhật"]
 
     Step1 ==> Step2 ==> Step3 ==> Step4
     Step4 -.->|"Qua Mini-batch tiếp theo"| Step1
@@ -59,10 +59,10 @@ flowchart LR
    * *Bài toán Phân loại nhị phân (Binary Classification):* Dùng **Binary Cross-Entropy Loss (Log Loss)**.
    * *Bài toán Phân loại đa lớp & Dự đoán token tiếp theo trong LLM:* Dùng **Categorical Cross-Entropy Loss** (Negative Log-Likelihood của token đúng).
 3. **Backpropagation (Lan truyền ngược):** Áp dụng quy tắc đạo hàm hàm hợp (**Chain Rule**) trong giải tích để truyền ngược tín hiệu sai số từ tầng Output về lại từng tầng ẩn phía trước, tính toán chính xác vector đạo hàm riêng (**Gradients** $\nabla_W L = \frac{\partial L}{\partial W}$) cho từng trọng số trong mạng.
-4. **Optimizer (Thuật toán tối ưu hóa – SGD, Momentum, Adam, AdamW):** Sử dụng giá trị Gradient vừa tính được từ Backpropagation cùng với **Learning Rate ($\eta$)** để thực sự bước xuống đồi cập nhật trọng số:
+4. **Optimizer (Thuật toán tối ưu hóa – SGD, Momentum, Adam, AdamW):** Dùng Gradient và Learning Rate để cập nhật trọng số. Công thức dưới đây minh họa **SGD cơ bản**, không phải công thức đầy đủ của Adam/AdamW:
    $$W_{t+1} = W_t - \eta \cdot \nabla L(W_t)$$
    * **SGD (Stochastic Gradient Descent):** Bước xuống đồi với tốc độ học cố định cho mọi tham số; dễ bị dao động ở các hẻm núi hẹp.
-   * **Adam (Adaptive Moment Estimation) & AdamW (Adam with Decoupled Weight Decay):** **Bộ tối ưu hóa tiêu chuẩn vàng cho mọi mô hình Transformer và LLM hiện đại!** Nó lưu trữ cả trung bình trượt của đạo hàm bậc 1 (**Momentum** - giữ quán tính hướng đi) và đạo hàm bậc 2 (**Adaptive Variance** - tự động chia nhỏ bước nhảy cho những tham số biến động mạnh và tăng bước nhảy cho tham số thưa), kết hợp điều chuẩn trọng số **Weight Decay (L2)** chống Overfitting.
+   * **Adam (Adaptive Moment Estimation) & AdamW:** Các lựa chọn phổ biến cho Transformer. Adam dùng trung bình trượt gradient và bình phương gradient để điều chỉnh bước theo tham số; AdamW tách weight decay khỏi cập nhật thích nghi. Weight decay của AdamW **không tương đương tổng quát với L2 trong loss của Adam**; lựa chọn optimizer vẫn cần thực nghiệm.
 
 ---
 
@@ -113,10 +113,10 @@ Trong đề thi NCA-GENL, bạn cần phân biệt rõ khi nào dùng hàm kích
 ## 3. Kỹ thuật Chuẩn hóa Tầng (LayerNorm vs. BatchNorm) & Chống Học vẹt (Dropout)
 
 ### 3.1. Layer Normalization (LayerNorm / RMSNorm) vs. Batch Normalization (BatchNorm)
-* **Vấn đề kỹ thuật (Internal Covariate Shift):** Khi dữ liệu đi qua hàng chục tầng nhân ma trận trong mạng sâu, phân phối của các con số kích hoạt (activations) bị xô lệch liên tục — có tầng vọt lên hàng triệu, có tầng tụt xuống cực nhỏ, làm quá trình huấn luyện rất khó hội tụ.
-* **Bản chất của Layer Normalization (Chuẩn hóa Tầng):** Quy chuẩn hóa đầu ra của tất cả các đặc trưng bên trong **cùng một mẫu dữ liệu đơn lẻ tại một tầng** về phân phối chuẩn có **Trung bình bằng $0$ ($\mu = 0$)** và **Độ lệch chuẩn bằng $1$ ($\sigma = 1$)** (hầu hết các giá trị nằm gọn trong dải an toàn từ **$-3$ đến $+3$**).
+* **Động cơ của normalization:** hỗ trợ điều kiện số học và quá trình tối ưu. “Giảm internal covariate shift” là một cách giải thích lịch sử cho BatchNorm, không phải cơ chế duy nhất đã được xác lập cho mọi normalization; [nghiên cứu về tối ưu hóa của BatchNorm](https://arxiv.org/abs/1805.11604) chỉ ra vai trò của độ trơn landscape.
+* **LayerNorm:** Trừ mean và chia $\sqrt{\mathrm{Var}+\epsilon}$ trên các trục feature đã cấu hình, rồi áp dụng affine học được nếu có. Bước này **không biến phân phối thành Gaussian** và không bảo đảm output cuối có mean 0/std 1 hoặc nằm trong [-3,3]. Ví dụ tính tay ở [Module 04, mục 2.3](./Module_04_Transformer_Architecture.md); [công thức PyTorch](https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html).
 * **Phép ẩn dụ Điểm thi Đại học (School Exam Z-Score Analogy):**
-  Ba học sinh nộp điểm từ 3 trường có thang điểm khác nhau (Trường A chấm thang $50$, Trường B chấm thang $100$, Trường C chấm thang $200$). Nếu cộng gộp điểm thô sẽ gây sai lệch hoàn toàn. Quy đổi toàn bộ điểm số về **thang điểm chuẩn Z-Score ($\mu=0, \sigma=1$)** giúp so sánh công bằng và giữ cho mọi khối **Transformer** hội tụ ổn định.
+  Chuẩn hóa điểm giúp thấy phép trừ mean/chia độ lệch chuẩn, nhưng không tự làm bài thi các trường có độ khó tương đương. Đây chỉ là ẩn dụ số học; trong Transformer, LayerNorm hoạt động trên features của từng mẫu/token theo cấu hình, không chuẩn hóa điểm giữa các mẫu như StandardScaler.
 * **Phân biệt nhanh BatchNorm vs. LayerNorm (Hay hỏi nâng cao):**
   * **Batch Normalization (BatchNorm):** Chuẩn hóa dọc theo từng cột đặc trưng **qua tất cả các mẫu trong cùng một Mini-batch** $\to$ Phụ thuộc vào kích thước Batch Size, rất phổ biến trong **Mạng thị giác CNN (ResNet)**.
   * **Layer Normalization (LayerNorm) & RMSNorm:** Chuẩn hóa ngang theo các chiều ẩn của **từng token độc lập** mà không phụ thuộc vào Batch Size hay độ dài câu $\to$ **Tiêu chuẩn rất phổ biến cho các kiến trúc Chuỗi / NLP / Transformer / LLM**!
@@ -149,14 +149,14 @@ flowchart TD
         direction LR
         Noise["📺 Khung hình nhiễu ngẫu nhiên x_T<br/>+ Text Prompt: 'Một chú mèo đội mũ phi hành gia'"]
         Denoise["🎨 Mạng nơ-ron (U-Net / DiT) dự đoán lượng nhiễu ε_θ<br/>và trừ bỏ từng lớp nhiễu nhỏ qua từng bước"]
-        NewImg["🚀🐱 Bức ảnh mới nguyên bản x₀,<br/>sắc nét & khớp hoàn hảo với Prompt!"]
+        NewImg["🚀🐱 Bức ảnh mới nguyên bản x₀,<br/>Chất lượng/độ bám prompt cần đánh giá"]
         
         Noise ==>|"Khử nhiễu có định hướng (Guided Denoising)"| Denoise ==>|"Hoàn tất sau 20-50 bước"| NewImg
     end
 ```
 
 1. **Forward Diffusion Process (Khuếch tán xuôi – Pha Huấn luyện):** Bắt đầu từ một bức ảnh thật sắc nét ($x_0$), hệ thống **cộng thêm từng lượng nhỏ nhiễu chuẩn Gaussian (Gaussian Noise)** qua $T$ bước thời gian liên tiếp (ví dụ $T = 1000$) cho đến khi bức ảnh gốc bị phá hủy hoàn toàn, trở thành một màn hình tivi mất sóng nhiễu hạt trắng xóa ($x_T \sim \mathcal{N}(0, \mathbf{I})$).
-2. **Reverse Diffusion Process (Khuếch tán ngược / Denoising – Pha Suy luận tạo ảnh mới):** Bắt đầu từ một khung hình nhiễu ngẫu nhiên hoàn toàn ($x_T$), dưới sự dẫn dắt của câu lệnh **Text Prompt** (thông qua cơ chế Cross-Attention), mạng nơ-ron dự đoán chính xác phần nhiễu ở mỗi bước và **bóc tách/khử bỏ từng lớp nhiễu nhỏ** lặp đi lặp lại ($x_T \to x_{T-1} \to \dots \to x_0$) cho đến khi lộ ra một bức ảnh mới hoàn toàn, sắc nét và đúng như mô tả!
+2. **Reverse Diffusion Process (Khuếch tán ngược / Denoising – Pha Suy luận tạo ảnh mới):** Bắt đầu từ một khung hình nhiễu ngẫu nhiên hoàn toàn ($x_T$), dưới sự dẫn dắt của câu lệnh **Text Prompt** (thông qua cơ chế Cross-Attention), mạng nơ-ron ước lượng thành phần nhiễu/đại lượng mục tiêu tùy model ở mỗi bước và **bóc tách/khử bỏ từng lớp nhiễu nhỏ** lặp đi lặp lại ($x_T \to x_{T-1} \to \dots \to x_0$) cho đến khi lộ ra một bức ảnh được sinh theo conditioning; vẫn có thể sai chi tiết, thiếu đa dạng hoặc gần dữ liệu train.
 
 ### 4.2. Giải phẫu Kiến trúc Latent Diffusion Models (Stable Diffusion) & Tham số CFG Scale
 Nếu chạy quá trình khử nhiễu 50 bước trực tiếp trên ma trận điểm ảnh phân giải cao $1024 \times 1024 \times 3$ (**Pixel Space**), khối lượng tính toán sẽ cực kỳ khổng lồ và chậm chạp. **Latent Diffusion Model (LDM)** giải quyết bài toán này bằng sự phối hợp của **3 thành phần cốt lõi**:
@@ -166,25 +166,41 @@ flowchart LR
     Prompt["Text Prompt:<br/>'A cyberpunk city in the rain'"]
     CLIP["1. Text Encoder (CLIP / T5)<br/>Chuyển Prompt thành<br/>Text Conditioning Vectors"]
     
-    LatentNoise["Nhiễu ngẫu nhiên nhỏ gọn<br/>trong Không gian Tiềm ẩn<br/>(Latent Space: 64 × 64)"]
+    LatentNoise["Nhiễu ngẫu nhiên nhỏ gọn<br/>trong Không gian Tiềm ẩn<br/>(Ví dụ latent 128 × 128 × 4 cho ảnh 1024²)"]
     UNet["2. Denoising Network (U-Net / DiT)<br/>Khử nhiễu lặp 20-50 bước trong Latent Space<br/>(Nhận hướng dẫn từ CLIP qua Cross-Attention)"]
     CleanLatent["Biểu diễn Latent sạch<br/>đã khử hết nhiễu"]
     
-    VAE["3. VAE Decoder<br/>(Variational Autoencoder)<br/>Giải nén từ Latent Space (64×64)<br/>ra Pixel Space phân giải cao!"]
+    VAE["3. VAE Decoder<br/>(Variational Autoencoder)<br/>Giải nén từ Latent Space (ví dụ 128×128×4)<br/>ra Pixel Space phân giải cao!"]
     FinalImg["🖼️ Bức ảnh 1024 × 1024<br/>hoàn chỉnh!"]
 
     Prompt --> CLIP -->|"Cross-Attention (CFG Scale)"| UNet
     LatentNoise --> UNet --> CleanLatent --> VAE --> FinalImg
 ```
 
-1. **VAE (Variational Autoencoder):** Bộ **VAE Encoder** nén bức ảnh từ không gian điểm ảnh lớn (Pixel Space) xuống một **Không gian tiềm ẩn (Latent Space)** nhỏ gọn hơn 48 lần (nhưng vẫn giữ nguyên mọi đặc trưng cấu trúc) để huấn luyện; và sau khi khử nhiễu xong, **VAE Decoder** phóng đại ngược vector Latent đó ra bức ảnh độ phân giải cao hoàn chỉnh.
+1. **VAE (Variational Autoencoder):** Bộ **VAE Encoder** nén bức ảnh từ không gian điểm ảnh lớn (Pixel Space) xuống một **Không gian tiềm ẩn (Latent Space)** nhỏ gọn hơn 48 lần (có thể mất thông tin, tùy cấu hình VAE) để huấn luyện; và sau khi khử nhiễu xong, **VAE Decoder** phóng đại ngược vector Latent đó ra bức ảnh độ phân giải cao hoàn chỉnh.
 2. **U-Net hoặc DiT (Diffusion Transformer):** Trái tim thực hiện việc dự đoán và khử nhiễu từng bước ngay bên trong không gian Latent nhỏ gọn. *(Các mô hình thế hệ mới nhất như **Sora, Flux, Stable Diffusion 3** thay thế mạng tích chập U-Net bằng kiến trúc **DiT - Diffusion Transformer** để mở rộng quy mô tốt hơn).*
 3. **CLIP (Contrastive Language-Image Pre-training - Bộ mã hóa văn bản):** Mô hình đa phương thức (do OpenAI giới thiệu) được huấn luyện trên 400 triệu cặp `(Ảnh, Chú thích)` để căn chỉnh văn bản và hình ảnh vào cùng một không gian vector. Trong Diffusion, **CLIP Text Encoder** biến câu Prompt của người dùng thành vector ngữ nghĩa rồi tiêm vào mạng U-Net/DiT qua tầng **Cross-Attention** để dẫn đường cho việc khử nhiễu.
    * **Tham số `CFG Scale` (Classifier-Free Guidance Scale):** Điều chỉnh mức độ mô hình "nghe lời" câu lệnh Text Prompt:
      * *CFG thấp ($1 - 3$):* Mô hình tự do sáng tạo nhưng dễ bỏ sót chi tiết trong Prompt.
-     * *CFG cân bằng ($7 - 9$):* Bám sát mô tả của Prompt và ảnh đẹp tự nhiên.
-     * *CFG quá cao ($> 15$):* Ép bám sát Prompt thái quá làm ảnh bị cháy sáng và vỡ màu.
+     * *CFG khoảng $7-9$:* Một dải từng dùng trong một số pipeline Stable Diffusion; không phải mặc định tối ưu cho mọi model/scheduler.
+     * *CFG cao:* Có thể gây artifacts hoặc giảm đa dạng; ngưỡng cụ thể phụ thuộc pipeline.
 4. **Vision Transformer (ViT):** Cách áp dụng trực tiếp kiến trúc Transformer vào Thị giác máy tính — cắt bức ảnh thành một lưới các **ô vuông nhỏ cố định (Image Patches, ví dụ $16 \times 16$ pixels)**, trải phẳng mỗi ô vuông thành một vector rồi coi mỗi ô vuông đó giống hệt như **1 Token từ vựng** đưa vào Transformer Encoder!
+
+---
+
+### 4.3. Tính một phép convolution và hiểu latent image
+
+![Kernel 2×2 trượt trên ma trận 3×3 tạo feature map 2×2](../../assets/images/convolution-worked.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/convolution-worked.svg)
+
+Input $X=\left[\begin{smallmatrix}1&2&3\\4&5&6\\7&8&9\end{smallmatrix}\right]$, kernel $K=\left[\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right]$, stride 1, padding 0, bias 0 → output $\left[\begin{smallmatrix}6&8\\12&14\end{smallmatrix}\right]$. Ô đầu là $1(1)+2(0)+4(0)+5(1)=6$. Đây là **cross-correlation** theo cách gọi convolution thông dụng của thư viện DL (không lật kernel). Max pooling 2×2 trên output này cho giá trị 14.
+
+**Latent không phải ảnh thu nhỏ giữ nguyên mọi chi tiết.** Với VAE có spatial factor 8 và 4 latent channels, ảnh 512×512×3 có latent 64×64×4; ảnh 1024×1024×3 có latent 128×128×4. Đây là cấu hình minh họa, không đúng cho mọi VAE.
+
+Tỷ lệ số phần tử ở ví dụ là $512^2(3)/(64^2(4))=48$; khác tỷ lệ giảm mỗi chiều là 8. Nén có thể làm mất thông tin. Số bước denoising và guidance scale phù hợp phụ thuộc model/scheduler; không có một dải CFG đẹp nhất cho mọi pipeline.
+
+*Nguồn:* [PyTorch — Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html), [Diffusers — Stable Diffusion](https://huggingface.co/docs/diffusers/api/pipelines/stable_diffusion/text2img).
 
 ---
 
@@ -197,12 +213,14 @@ flowchart LR
 flowchart LR
     RawText["Câu nói tự nhiên (Unstructured Text):<br/>'Hãy lên lịch họp với Alex tại Favorite Cafe vào 5 giờ chiều ngày 22/10/2026'"]
     
-    NER_Model["Mô hình NER<br/>(Ví dụ: BERT Encoder Token Classification)"]
+    NER_Model["NER / token classification<br/>Tìm span người, nơi, thời gian"]
     
-    JSON_Out["Dữ liệu có cấu trúc (Structured JSON):<br/>{<br/>  action: 'schedule_meeting',<br/>  person: 'Alex',<br/>  location: 'Favorite Cafe',<br/>  time: '17:00',<br/>  date: '2026-10-22'<br/>}"]
+    JSON_Out["Entity spans minh họa:<br/>Alex: PERSON<br/>Favorite Cafe: LOCATION<br/>5 giờ chiều: TIME<br/>22/10/2026: DATE<br/>Nhãn thực tế tùy model/dataset"]
 
     RawText ==> NER_Model ==> JSON_Out
 ```
+
+**NER chưa phải workflow đặt lịch:** nhận ra `Alex` khác với suy ra intent `schedule_meeting`, chuẩn hóa `5 giờ chiều` thành `17:00` theo timezone, hoặc có quyền tạo event. Các bước intent detection, entity linking/date normalization và gọi công cụ phải được thiết kế riêng. [Nguồn: Hugging Face — token classification](https://huggingface.co/docs/transformers/tasks/token_classification).
 
 * **Phân biệt 2 phương pháp Tóm tắt văn bản (Text Summarization - Hay hỏi trong đề thi):**
   1. **Extractive Summarization (Tóm tắt Trích xuất):** Giống như dùng bút dạ quang **gạch chân và trích nguyên văn các câu quan trọng nhất** có sẵn trong bài viết gốc ghép lại (không tự viết thêm từ mới; thường dùng các mô hình Encoder như BERT).
@@ -235,6 +253,59 @@ ner_tagger = pipeline("ner", grouped_entities=True)
 print(ner_tagger("Jensen Huang founded NVIDIA in Santa Clara."))
 # Kết quả: [{'entity_group': 'PER', 'word': 'Jensen Huang'}, {'entity_group': 'ORG', 'word': 'NVIDIA'}, {'entity_group': 'LOC', 'word': 'Santa Clara'}]
 ```
+
+---
+
+## 5.3. Gradient, activation và mô hình chuỗi: minh họa nền tảng
+
+![Đồ thị minh họa sigmoid, tanh, ReLU và SiLU cùng vùng bão hòa](../../assets/images/activation-functions.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/activation-functions.svg)
+
+*Đồ thị các hàm toán học, không phải kết quả benchmark. GELU có dạng gần SiLU nhưng không đồng nhất.*
+
+### Một bước gradient tính bằng tay
+
+Mô hình $\hat y=wx$, một mẫu $x=2,y=4$, loss $L=(wx-y)^2$, khởi tạo $w=1$:
+
+- Forward: $\hat y=2$, loss = 4.
+- Backprop: $\partial L/\partial w=2(wx-y)x=-8$.
+- SGD với $\eta=0.1$: $w_{\text{new}}=1-0.1(-8)=1.8$.
+- Forward lại: $\hat y=3.6$, loss = 0.16.
+
+Công thức $w-\eta\nabla L$ trên là SGD đơn giản; **AdamW còn có moment, chuẩn hóa và weight decay tách rời**.
+
+**Vì sao gradient biến mất?** Nếu 10 tầng mỗi tầng nhân hệ số đạo hàm 0.1 thì tích = $10^{-10}$. Ngược lại, mỗi tầng nhân 2 thì tích = $2^{10}=1024$. Đây là minh họa chain rule vô hướng; mạng thực dùng tích Jacobian. Residual connections cung cấp đường truyền gradient bổ sung, không bảo đảm giải quyết mọi bất ổn.
+
+| Thành phần | Công thức / cách hiểu | Cần nhớ |
+| :--- | :--- | :--- |
+| Sigmoid | $1/(1+e^{-x})$ | Output (0,1), gradient nhỏ ở hai đầu |
+| Tanh | $\tanh(x)$ | Output (-1,1), cũng bão hòa |
+| ReLU | $\max(0,x)$ | Gradient 0 phía âm, có thể gặp dead neurons |
+| SiLU / Swish | $x\sigma(x)$ | Trơn; khác với cả ReLU và GELU |
+| GELU | $x\Phi(x)$ | $\Phi$ là CDF chuẩn; thường dùng trong Transformer |
+| SwiGLU | $\mathrm{SiLU}(xW_g)\odot(xW_u)$ rồi chiếu đầu ra | Khối gated feed-forward, không chỉ là tên khác của SiLU |
+| BCE | Loss cho nhị phân/multilabel theo giả định độc lập | Dùng BCEWithLogitsLoss trực tiếp với logits nếu API yêu cầu |
+| Multiclass CE | Loss cho một nhãn trong C lớp | CrossEntropyLoss của PyTorch nhận logits; không softmax trước |
+
+**Normalization:** BatchNorm tính thống kê theo batch và các trục không phải channel (tùy dạng input); LayerNorm theo các trục feature đã khai báo của từng mẫu/token; RMSNorm chuẩn hóa theo RMS, thường không trừ mean như LayerNorm. Không xem đây là phép chuẩn hóa dataset thay StandardScaler.
+
+### CNN, RNN, LSTM, GRU qua tác vụ
+
+| Kiến trúc | Cách xử lý | Ví dụ dễ nhớ |
+| :--- | :--- | :--- |
+| CNN | Kernel chia sẻ trọng số quét vùng cục bộ → feature maps | Kernel nhận cạnh ở nhiều vị trí ảnh |
+| Pooling | Tổng hợp max/average trong vùng | Giảm kích thước không gian; có thể mất chi tiết |
+| RNN | Cập nhật hidden state tuần tự theo thời gian | Đọc từng từ và giữ “ghi chú” trạng thái |
+| LSTM | Cổng điều khiển cùng cell state | Giữ/bỏ thông tin lâu hơn RNN đơn giản |
+| GRU | Cổng update/reset với cấu trúc gọn hơn LSTM | Một lựa chọn mô hình chuỗi khác |
+| Transformer | Attention giữa các vị trí | Huấn luyện theo chuỗi có thể song song; autoregressive decode vẫn tuần tự |
+
+**Ví dụ CNN:** ảnh đơn kênh 5×5, kernel 3×3, stride 1, padding 0 → một feature map 3×3. Hai output filters tạo 2 feature maps; không có nghĩa ảnh đầu vào có hai channel.
+
+**Tự kiểm tra:** backprop có trực tiếp cập nhật weight không? **Không:** nó tính gradient; optimizer dùng gradient để cập nhật.
+
+Nguồn đối chiếu 2026-12-07: [PyTorch — autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html), [torch.nn — activations, losses, normalization và CNN/RNN](https://docs.pytorch.org/docs/stable/nn.html), [AdamW](https://arxiv.org/abs/1711.05101).
 
 ---
 

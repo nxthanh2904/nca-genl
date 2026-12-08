@@ -116,6 +116,25 @@ flowchart TD
     ML --> Sup & Unsup & RL
 ```
 
+#### Cùng dữ liệu khách hàng, bốn cách đặt bài toán
+
+![Phân loại, hồi quy, phân cụm và học tăng cường qua đầu vào, tín hiệu học và đầu ra](../../assets/images/learning-tasks.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/learning-tasks.svg)
+
+| Câu hỏi | Tín hiệu dùng để học | Đầu ra và kiểm tra |
+| :--- | :--- | :--- |
+| Khách có rời dịch vụ tháng tới không? | Nhãn churn lịch sử đúng thời điểm | Classification; precision/recall theo chi phí |
+| Khách chi bao nhiêu tháng tới? | Số tiền thực đã chi | Regression; MAE/RMSE, so baseline |
+| Khách chia thành những nhóm nào? | Không cần nhãn nhóm có sẵn | Clustering; đánh giá cấu trúc, độ ổn định và ý nghĩa nghiệp vụ |
+| Nên chọn hành động ưu đãi nào theo thời gian? | Reward từ tương tác và trạng thái | RL nếu bài toán cần quyết định tuần tự; cân nhắc bandit/baseline đơn giản |
+
+**Self-supervised không có nghĩa không có target:** với văn bản “trời hôm nay đẹp”, chính token tiếp theo tạo nhãn học. **Semi-supervised** dùng cả một phần mẫu có nhãn và nhiều mẫu chưa có nhãn. Hai khái niệm khác nhau.
+
+Mô hình đã triển khai không tự thích ứng chỉ vì nhận dữ liệu mới. Inference dùng trạng thái đã học; cập nhật cần quy trình training/online learning được thiết kế và đánh giá riêng.
+
+*Nguồn:* [scikit-learn — supervised/unsupervised và semi-supervised](https://scikit-learn.org/stable/user_guide.html), [Hugging Face — causal LM](https://huggingface.co/docs/transformers/tasks/language_modeling). Ví dụ do repo biên soạn.
+
 ### 3.1. Chi tiết các Thuật toán Học Có Giám Sát (Supervised Learning) cần nhớ:
 1. **Linear Regression (Hồi quy tuyến tính) $\to$ Bài toán Regression:**
    * Tìm một đường thẳng (hoặc siêu phẳng) $\hat{y} = w_1 x_1 + w_2 x_2 + \dots + b$ khớp nhất với các điểm dữ liệu để dự đoán một **con số liên tục** (ví dụ: dự đoán giá nhà từ diện tích và số phòng ngủ), tối ưu bằng cách cực tiểu hóa hàm mất mát **MSE (Mean Squared Error)**.
@@ -154,7 +173,7 @@ flowchart TD
 * **Variance (Phương sai):** Độ nhạy cảm thái quá của mô hình với những biến động nhỏ/nhiễu trong tập dữ liệu huấn luyện. **High Variance $\to$ Overfitting (Học vẹt / Đúng 99.9% trên tập Train nhưng đoán sai bét trên tập Test)**.
 * **Kỹ thuật Điều chuẩn (Regularization - Cộng thêm thành phần phạt vào Loss Function để chống Overfitting):**
   * **L1 Regularization (Lasso):** Cộng thêm tổng trị tuyệt đối trọng số $\lambda \sum |w_i|$ vào hàm Loss. Có tính chất đặc biệt là **ép các trọng số của những đặc trưng kém quan trọng về đúng bằng $0$** $\to$ Giúp tạo mô hình thưa (**Sparse Model**) và tự động **chọn lọc đặc trưng (Feature Selection)**.
-  * **L2 Regularization (Ridge / Weight Decay trong Deep Learning):** Cộng thêm tổng bình phương trọng số $\lambda \sum w_i^2$ vào hàm Loss. Ép tất cả các trọng số phải nhỏ và phân bố đều, ngăn không cho một vài trọng số phình quá to chi phối mô hình (đây chính là chữ **W** trong thuật toán tối ưu **AdamW** dùng cho mọi LLM!).
+  * **L2 Regularization (Ridge):** Cộng thêm tổng bình phương trọng số $\lambda \sum w_i^2$ vào Loss, khuyến khích trọng số nhỏ hơn nhưng không bắt chúng phân bố đều. Với SGD cơ bản, L2 có thể tương đương weight decay theo quy ước hệ số; **AdamW dùng weight decay tách rời**, không tương đương tổng quát với thêm L2 vào loss của Adam.
 
 ---
 
@@ -177,7 +196,7 @@ flowchart TD
 ```
 
 * **Tiếp cận Lập trình truyền thống (Classical Programming):** Lập trình viên phải tự ngồi viết tay hàng nghìn quy tắc điều kiện (`if/else`). Khi quy mô dữ liệu lớn và hành vi kẻ gian/người dùng thay đổi theo từng ngày, các luật này nhanh chóng xung đột nhau, không thể bao quát hết trường hợp biên và cực kỳ tốn kém để bảo trì.
-* **Tiếp cận Machine Learning:** Đưa lịch sử mua sắm, lượt click và giỏ hàng (`Input Data + Historical Answers`) vào thuật toán ML để máy **tự động rút trích ra Mô hình chứa các quy tắc ẩn (`Trained Model`)**, tự thích ứng với hành vi theo mùa và phản hồi suy luận trong vài mili-giây.
+* **Tiếp cận Machine Learning:** Đưa lịch sử mua sắm, lượt click và giỏ hàng (`Input Data + Historical Answers`) vào thuật toán ML để máy **tự động rút trích ra Mô hình chứa các quy tắc ẩn (`Trained Model`)**, học quy luật từ dữ liệu lịch sử; muốn thích ứng theo mùa cần dữ liệu/quy trình cập nhật và đánh giá phù hợp. Độ trễ inference cần đo theo triển khai.
 
 ---
 
@@ -240,6 +259,48 @@ flowchart TD
     S4 -.->|"Lặp lại liên tục (Nhờ bước 5 & 6)"| S2
     S4 --> S5 --> S6 --> S7
 ```
+
+---
+
+## 6.1. Đọc đường loss và chọn cách sửa
+
+![Ba dạng đường loss theo epoch: underfitting, phù hợp và overfitting](../../assets/images/training-curves.svg)
+
+[Xem hình ở kích thước gốc](../../assets/images/training-curves.svg)
+
+*Hình khái niệm, đường cong tổng hợp theo epoch; không phải số liệu huấn luyện thực tế. Train và validation phải dùng cùng định nghĩa loss; dropout/augmentation có thể làm train loss cao hơn validation loss.*
+
+| Quan sát | Giả thuyết cần kiểm tra | Hướng xử lý |
+| :--- | :--- | :--- |
+| Train và validation đều cao | Underfitting, đặc trưng yếu, chưa hội tụ | Kiểm tra lỗi dữ liệu, baseline; tăng năng lực hoặc điều chỉnh optimizer/lịch học |
+| Train giảm, validation tăng trở lại | Overfitting | Early stopping theo validation, regularization, dữ liệu/augmentation phù hợp |
+| Cả hai giảm rồi ổn định gần nhau | Có thể tổng quát hóa tốt | So với baseline, kiểm tra các nhóm và test giữ kín |
+| Loss đột ngột tăng/NaN | Learning rate, dữ liệu hoặc số học bất ổn | Kiểm tra batch lỗi, gradient norm, precision và learning rate |
+
+**Hai loại biểu đồ dễ nhầm:** đường ở hình trên theo **epoch**; learning curve theo **số mẫu train** cho biết thêm dữ liệu có thể giúp hay không. Khoảng cách train–validation lớn thường gợi ý variance cao; hai đường cùng kém gợi ý bias cao. Đây là dấu hiệu chẩn đoán, không phải bằng chứng duy nhất.
+
+**L1, L2, dropout, early stopping:** L1 khuyến khích sparsity; L2 phạt bình phương trọng số; dropout ngẫu nhiên bỏ activation lúc train, được tắt lúc evaluation; early stopping chọn checkpoint bằng validation. Weight decay tách rời trong **AdamW không tương đương tổng quát với thêm L2 vào loss của Adam**.
+
+## 6.2. Những lựa chọn nền tảng còn dễ bỏ sót
+
+| Kỹ thuật | Hiểu qua ví dụ | Điều kiện và giới hạn |
+| :--- | :--- | :--- |
+| Stacking | Logistic regression học cách kết hợp dự đoán của cây và SVM | Meta-model học từ dự đoán **out-of-fold**, tránh dự đoán train đã bị học thuộc |
+| Hierarchical clustering | Gộp ticket gần nhau, đọc cây phân cấp (dendrogram) | Linkage/khoảng cách ảnh hưởng mạnh; xem chi phí khi nhiều mẫu |
+| Class weight | Phạt nặng hơn khi bỏ sót gian lận | Chọn bằng validation; không thay phân phối test |
+| Undersampling | Giảm bớt mẫu lớp đa số | Có thể làm mất thông tin |
+| Oversampling / SMOTE | Lặp mẫu hoặc nội suy lớp thiểu số | Chỉ trên training fold; không dùng SMOTE trực tiếp cho token văn bản rời rạc |
+| One-hot / ordinal encoding | Mã màu sắc thành cột nhị phân; cấp thấp–vừa–cao thành số có thứ tự | Không gán thứ tự giả cho category không có thứ tự |
+| Standardization / normalization | StandardScaler đưa về trung bình 0, độ lệch chuẩn 1; L2 normalization đưa vector về độ dài 1 | Chỉ fit trên train; min–max scaling là phép biến đổi khác |
+| Transfer learning | Dùng encoder đã học rồi huấn luyện classifier cho ticket | Có thể đóng băng hoặc mở một phần/toàn bộ trọng số; kiểm tra domain shift |
+
+**Ví dụ chọn thuật toán:** phân nhóm khách hàng chưa có nhãn → clustering; dự đoán churn có nhãn → classifier; biểu diễn 500 cột thành ít trục giữ phương sai → PCA. Cụm nhìn tách biệt trên t-SNE/UMAP không tự chứng minh nhãn thật hoặc khoảng cách toàn cục; kiểm tra nhiều seed/cấu hình.
+
+**Tự kiểm tra:** có 1% gian lận, đoán tất cả bình thường đạt 99% accuracy. Có tốt không? **Chưa:** recall gian lận bằng 0; cần precision/recall, PR curve và chi phí FP/FN.
+
+Đọc tiếp: [Python và Pipeline — Module 12](./Module_12_Python_for_AI_and_Data_Science.md).
+
+Nguồn đối chiếu 2026-12-07: [scikit-learn — learning curves](https://scikit-learn.org/stable/auto_examples/model_selection/plot_learning_curve.html), [ensemble và stacking](https://scikit-learn.org/stable/modules/ensemble.html), [preprocessing](https://scikit-learn.org/stable/modules/preprocessing.html), [AdamW — bài báo gốc](https://arxiv.org/abs/1711.05101).
 
 ---
 
