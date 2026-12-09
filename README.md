@@ -21,7 +21,7 @@ NCA-GENL/
 ├── index.html                # Mở trang học trực tiếp
 ├── docs/
 │   ├── modules/              # 13 module: 11 module nền tảng + 2 module thực hành bổ sung
-│   ├── exams/                # Cẩm nang, đề 01–07 và references/ (câu hỏi tham khảo)
+│   ├── exams/                # Cẩm nang, đề 01–08 và references/ (câu hỏi tham khảo)
 │   └── reviews/              # Lịch sử rà soát tài liệu
 ├── assets/
 │   ├── css/                  # Giao diện trang học
@@ -35,7 +35,7 @@ NCA-GENL/
 - `index.html`: khung HTML và liên kết thư viện.
 - `assets/css/styles.css`: giao diện, theme và responsive.
 - `assets/js/docs-data.js`: nội dung Markdown và metadata tài liệu trong `DOCS_DATA`.
-- `assets/js/quiz-data.js`: flashcard và dữ liệu các bộ Practice Exam 01–07.
+- `assets/js/quiz-data.js`: flashcard và dữ liệu các bộ Practice Exam 01–08.
 - `assets/js/practice-translations.js`: giải thích tiếng Việt cho các bộ Practice Exam.
 - `assets/js/reference-data.js`: ngân hàng 50 câu tham khảo song ngữ và bản dịch tiếng Anh của 30 câu tham khảo luyện nhanh.
 - `assets/js/app.js`: render tài liệu, sơ đồ tư duy, điều hướng, tìm kiếm, tiến độ và thi thử.
@@ -76,7 +76,7 @@ Module 12–13 là tài liệu thực hành bổ sung của repository, không p
 
 Đợt rà soát tiếp theo bổ sung ví dụ ngay trong phần lý thuyết cũ; xem [báo cáo theo từng chương](./docs/reviews/NCA_GENL_CHAPTER_CLARITY_REVIEW.md).
 
-**Luyện thi:** [Cẩm nang ôn thi và mẹo làm bài](./docs/exams/NCA_GENL_Exam_Guide_and_Tips.md) gồm chiến thuật và bảng tra cứu nhanh. Bộ 30 + 50 câu cũ được tách thành **câu hỏi tham khảo**; ngân hàng luyện tập chính chỉ gồm các đề gốc 01–05.
+**Luyện thi:** [Cẩm nang ôn thi và mẹo làm bài](./docs/exams/NCA_GENL_Exam_Guide_and_Tips.md) gồm chiến thuật và bảng tra cứu nhanh. Bộ 30 + 50 câu cũ được tách thành **câu hỏi tham khảo**; ngân hàng luyện tập chính gồm các đề 01–05 và đề 08 biên tập từ bản chép lời video.
 
 | Đề luyện tập | Thời gian thi thử trên trang | File dữ liệu |
 | :--- | :--- | :--- |
@@ -87,10 +87,13 @@ Module 12–13 là tài liệu thực hành bổ sung của repository, không p
 | [Practice Exam 05 · 40 câu song ngữ](./docs/exams/nca-genl-practice-05.md) | 48 phút | [JSON](./docs/exams/nca-genl-practice-05.json) |
 | [Practice Exam 06 · 50 câu tổng hợp từ đề 01–04](./docs/exams/nca-genl-practice-06.md) | 60 phút | [JSON](./docs/exams/nca-genl-practice-06.json) |
 | [Practice Exam 07 · 50 câu tổng hợp từ đề 01–04](./docs/exams/nca-genl-practice-07.md) | 60 phút | [JSON](./docs/exams/nca-genl-practice-07.json) |
+| [Practice Exam 08 · 55 câu tình huống từ transcript video](./docs/exams/nca-genl-practice-08.md) | 60 phút | [JSON](./docs/exams/nca-genl-practice-08.json) |
 
 Đề 06–07 dùng tiếng Anh, ẩn đáp án đến khi nộp bài trên trang; lời giải có tiếng Anh và tiếng Việt. Mỗi đề có **15 câu Core ML/AI, 7 câu Data Analysis, 11 câu Experimentation, 12 câu Software Development và 5 câu Trustworthy AI**, tương ứng tỷ trọng **30% / 14% / 22% / 24% / 10%** trên [trang chứng chỉ NVIDIA](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/) (đối chiếu 2026-12-02; NVIDIA công bố 50–60 câu trắc nghiệm trong 1 giờ). Đây là đề luyện tập độc lập; mốc tự luyện 70% và cách chấm không đại diện cho quy tắc chấm thi NVIDIA.
 
 Hai đề tổng hợp không dùng chung ID câu nguồn; chúng có thể cùng kiểm tra một khái niệm. Mỗi câu lưu `sourceId`, `sourceExam` và `sourceFile` để truy ngược về đề 01–04. Các câu tổng hợp không được cộng lại vào ngân hàng chung để tránh lặp câu nguồn.
+
+Đề 08 giữ thứ tự 55 câu của bản chép lời [video Practice Exam 1](https://www.youtube.com/watch?v=009gsmDn99U), chuẩn hóa tên công cụ và hiệu chỉnh giả định/lời giải. Câu hỏi tiếng Anh, lời giải EN/VI, mỗi câu có mốc video đối chiếu; số câu theo 5 miền là **16 / 8 / 12 / 13 / 6**, xấp xỉ tỷ trọng chính thức. Mốc **39/55** chỉ là mục tiêu tự luyện. Mở trang và chọn **Practice Exam 08** để làm bài; đáp án ẩn đến khi nộp.
 
 **Câu hỏi tham khảo bổ sung** (mục riêng trên trang, không dùng để tạo đề 06–07):
 
