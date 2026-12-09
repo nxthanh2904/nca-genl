@@ -1062,7 +1062,7 @@
             },
             practice08: {
                 label: 'Practice Exam 08', icon: '📓', file: 'docs/exams/nca-genl-practice-08',
-                data: PRACTICE_08_DATA, explanationsVi: PRACTICE_08_EXPLANATIONS_VI, durationSeconds: 3600
+                data: PRACTICE_08_DATA, explanationsVi: PRACTICE_08_EXPLANATIONS_VI, durationSeconds: 3600, language: 'EN/VI'
             }
         };
 

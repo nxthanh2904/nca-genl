@@ -9787,19 +9787,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "The validation set is too large, so random noise pulls its accuracy below the true value of the model."
+                            "text":  "The validation set is too large, so random noise pulls its accuracy below the true value of the model.",
+                            "textVi":  "Tập xác thực quá lớn nên nhiễu ngẫu nhiên kéo accuracy xuống thấp hơn giá trị thực của mô hình."
                         },
                         {
                             "id":  "B",
-                            "text":  "The model is overfitting: it memorized the training tickets instead of learning patterns that generalize."
+                            "text":  "The model is overfitting: it memorized the training tickets instead of learning patterns that generalize.",
+                            "textVi":  "Mô hình bị quá khớp (overfitting): ghi nhớ ticket huấn luyện thay vì học các quy luật có khả năng khái quát."
                         },
                         {
                             "id":  "C",
-                            "text":  "The learning rate is too low, so the model has not yet reached its best accuracy on the validation tickets."
+                            "text":  "The learning rate is too low, so the model has not yet reached its best accuracy on the validation tickets.",
+                            "textVi":  "Learning rate quá thấp nên mô hình chưa đạt accuracy tốt nhất trên ticket xác thực."
                         },
                         {
                             "id":  "D",
-                            "text":  "The model is underfitting: it is too simple to capture the patterns in either the training or validation set."
+                            "text":  "The model is underfitting: it is too simple to capture the patterns in either the training or validation set.",
+                            "textVi":  "Mô hình bị thiếu khớp (underfitting): quá đơn giản để nắm bắt quy luật trong cả tập huấn luyện lẫn tập xác thực."
                         }
                     ],
         "correctAnswers":  [
@@ -9808,7 +9812,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "A large training/validation gap suggests overfitting when splits are representative and evaluation is correct. Underfitting usually performs poorly on both sets; distribution shift or split errors should also be checked in practice.",
         "explanationVi":  "Khoảng cách lớn giữa accuracy train (97%) và validation (71%) gợi ý overfitting, nếu hai tập đại diện cùng phân phối và không có lỗi chia dữ liệu. Underfitting thường cho kết quả kém trên cả hai tập; learning rate thấp không tự giải thích khoảng cách này.",
         "sourceQuestion":  1,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=103s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=103s",
+        "questionVi":  "Một kỹ sư huấn luyện bộ phân loại mức ưu tiên của phiếu hỗ trợ (ticket). Mô hình đạt accuracy 97% trên tập huấn luyện nhưng chỉ 71% trên tập xác thực. Nguyên nhân nào có khả năng cao nhất?"
     },
     {
         "id":  "GENL-P08-002",
@@ -9821,19 +9826,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Split off 50 tickets as a test set and choose the model that scores higher on those 50 tickets."
+                            "text":  "Split off 50 tickets as a test set and choose the model that scores higher on those 50 tickets.",
+                            "textVi":  "Tách 50 ticket làm tập kiểm tra và chọn mô hình đạt điểm cao hơn trên 50 ticket đó."
                         },
                         {
                             "id":  "B",
-                            "text":  "Train each model once on all 1,800 tickets and compare their accuracy on those same tickets."
+                            "text":  "Train each model once on all 1,800 tickets and compare their accuracy on those same tickets.",
+                            "textVi":  "Huấn luyện mỗi mô hình một lần trên toàn bộ 1.800 ticket và so accuracy ngay trên các ticket đó."
                         },
                         {
                             "id":  "C",
-                            "text":  "Use stratified K fold cross-validation and compare the average score of each model across folds."
+                            "text":  "Use stratified K fold cross-validation and compare the average score of each model across folds.",
+                            "textVi":  "Dùng kiểm định chéo K-fold phân tầng (stratified K-fold) và so sánh điểm trung bình của mỗi mô hình qua các fold."
                         },
                         {
                             "id":  "D",
-                            "text":  "Pick the model with more parameters, because larger models generalize better on small datasets."
+                            "text":  "Pick the model with more parameters, because larger models generalize better on small datasets.",
+                            "textVi":  "Chọn mô hình có nhiều tham số hơn vì mô hình lớn khái quát tốt hơn trên tập dữ liệu nhỏ."
                         }
                     ],
         "correctAnswers":  [
@@ -9842,7 +9851,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Stratified K-fold compares validation scores across folds while preserving class proportions. Fit preprocessing only within each training fold; grouped or temporal data needs an appropriate alternative split. Keep a separate final test set.",
         "explanationVi":  "Stratified K-fold giữ tỷ lệ lớp và so sánh điểm trung bình trên nhiều fold. Giả định các ticket độc lập; cùng khách hàng/hội thoại cần chia theo nhóm, dữ liệu thời gian cần cách chia phù hợp. Chỉ fit tiền xử lý trên training fold; giữ test riêng cho đánh giá cuối.",
         "sourceQuestion":  2,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=191s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=191s",
+        "questionVi":  "Một nhóm hỗ trợ có 1.800 ticket đã gán nhãn, độc lập và được lấy từ phân phối tương tự nhau, không có ràng buộc chia theo nhóm khách hàng hoặc thời gian. Nhóm muốn so sánh hai bộ phân loại trước khi đánh giá cuối trên tập kiểm tra giữ riêng. Nên dùng cách nào?"
     },
     {
         "id":  "GENL-P08-003",
@@ -9855,19 +9865,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "spaCy named entity recognition, which labels spans of text as organizations, products and dates."
+                            "text":  "spaCy named entity recognition, which labels spans of text as organizations, products and dates.",
+                            "textVi":  "Nhận diện thực thể có tên (NER) của spaCy, gán nhãn các đoạn văn bản là tổ chức, sản phẩm và ngày tháng."
                         },
                         {
                             "id":  "B",
-                            "text":  "NumPy linear algebra routines, which find the entities by computing matrix products on the email text."
+                            "text":  "NumPy linear algebra routines, which find the entities by computing matrix products on the email text.",
+                            "textVi":  "Các phép đại số tuyến tính của NumPy, tìm thực thể bằng cách tính tích ma trận trên văn bản email."
                         },
                         {
                             "id":  "C",
-                            "text":  "Keras image augmentation layers, which expand the email dataset before the entities are extracted."
+                            "text":  "Keras image augmentation layers, which expand the email dataset before the entities are extracted.",
+                            "textVi":  "Các lớp tăng cường dữ liệu ảnh của Keras, mở rộng tập email trước khi trích xuất thực thể."
                         },
                         {
                             "id":  "D",
-                            "text":  "scikit-learn K means clustering, which groups emails by topic and returns each entity in the cluster."
+                            "text":  "scikit-learn K means clustering, which groups emails by topic and returns each entity in the cluster.",
+                            "textVi":  "Phân cụm K-means của scikit-learn, nhóm email theo chủ đề và trả về từng thực thể trong cụm."
                         }
                     ],
         "correctAnswers":  [
@@ -9876,7 +9890,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "NER labels typed text spans. Select or customize a spaCy pipeline with suitable entity labels; not every pretrained pipeline reliably recognizes products. Numerical arrays, image augmentation and document clustering do not directly label entities.",
         "explanationVi":  "NER gán loại cho từng đoạn văn bản, phù hợp trích xuất tổ chức, sản phẩm và ngày tháng. Cần chọn pipeline/ngôn ngữ hỗ trợ nhãn tương ứng hoặc huấn luyện thêm; không phải mọi model spaCy đều nhận diện tốt PRODUCT. NumPy, image augmentation và K-means không trực tiếp thực hiện NER.",
         "sourceQuestion":  3,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=280s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=280s",
+        "questionVi":  "Một nhóm muốn trích xuất tên sản phẩm, tên công ty và ngày tháng từ email hỗ trợ đến trước khi định tuyến. Khả năng xử lý nào trong Python phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-004",
@@ -9889,19 +9904,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Write a prompt for a chat model and use the reply wording as the ticket category without evaluation."
+                            "text":  "Write a prompt for a chat model and use the reply wording as the ticket category without evaluation.",
+                            "textVi":  "Viết prompt cho mô hình chat và dùng nội dung phản hồi làm danh mục ticket mà không đánh giá."
                         },
                         {
                             "id":  "B",
-                            "text":  "Pretrain a new transformer language model from scratch on the full archive of past support tickets."
+                            "text":  "Pretrain a new transformer language model from scratch on the full archive of past support tickets.",
+                            "textVi":  "Tiền huấn luyện một mô hình ngôn ngữ Transformer mới từ đầu trên toàn bộ kho ticket hỗ trợ cũ."
                         },
                         {
                             "id":  "C",
-                            "text":  "Fine-tune a 70-billion-parameter LLM with full-weight updates on the labelled support tickets."
+                            "text":  "Fine-tune a 70-billion-parameter LLM with full-weight updates on the labelled support tickets.",
+                            "textVi":  "Tinh chỉnh toàn bộ trọng số của LLM 70 tỷ tham số trên các ticket hỗ trợ đã gán nhãn."
                         },
                         {
                             "id":  "D",
-                            "text":  "Build a scikit-learn pipeline with TF-IDF features and a logistic regression classifier on the tickets."
+                            "text":  "Build a scikit-learn pipeline with TF-IDF features and a logistic regression classifier on the tickets.",
+                            "textVi":  "Xây dựng Pipeline trong scikit-learn với đặc trưng TF-IDF và bộ phân loại hồi quy logistic cho ticket."
                         }
                     ],
         "correctAnswers":  [
@@ -9910,7 +9929,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "TF-IDF with logistic regression is a fast, measurable traditional baseline. Split first and fit TF-IDF only on training data. Pretraining or full 70B fine-tuning is excessive for this requirement.",
         "explanationVi":  "TF-IDF kết hợp logistic regression trong scikit-learn Pipeline là baseline phân loại văn bản nhanh, dễ đo. Chia dữ liệu trước và chỉ fit TF-IDF trên train. Pretraining hoặc full fine-tuning 70B tốn tài nguyên hơn nhiều; prompt chưa đánh giá không tạo baseline đáng tin cậy.",
         "sourceQuestion":  4,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=366s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=366s",
+        "questionVi":  "Trước khi xây dựng giải pháp LLM, kỹ sư cấp cao yêu cầu một baseline truyền thống, triển khai nhanh để phân loại ticket vào 12 danh mục. Cách nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-005",
@@ -9923,19 +9943,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Transformers read tokens one at a time, which keeps a perfect memory of every earlier sentence."
+                            "text":  "Transformers read tokens one at a time, which keeps a perfect memory of every earlier sentence.",
+                            "textVi":  "Transformer đọc từng token một, nhờ đó ghi nhớ hoàn hảo mọi câu trước đó."
                         },
                         {
                             "id":  "B",
-                            "text":  "Attention cost stays constant as the conversation grows, so transformers have no length limits."
+                            "text":  "Attention cost stays constant as the conversation grows, so transformers have no length limits.",
+                            "textVi":  "Chi phí attention không đổi khi hội thoại dài thêm nên Transformer không có giới hạn độ dài."
                         },
                         {
                             "id":  "C",
-                            "text":  "Self-attention directly links token positions and permits parallel processing of input positions during training and prefill."
+                            "text":  "Self-attention directly links token positions and permits parallel processing of input positions during training and prefill.",
+                            "textVi":  "Self-attention liên kết trực tiếp các vị trí token và cho phép xử lý song song các vị trí đầu vào khi huấn luyện và prefill."
                         },
                         {
                             "id":  "D",
-                            "text":  "Transformers need no training data, because attention weights are fixed rules set by engineers."
+                            "text":  "Transformers need no training data, because attention weights are fixed rules set by engineers.",
+                            "textVi":  "Transformer không cần dữ liệu huấn luyện vì trọng số attention là các quy tắc cố định do kỹ sư đặt ra."
                         }
                     ],
         "correctAnswers":  [
@@ -9944,7 +9968,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Self-attention directly links positions and parallelizes input processing during training and prefill. Autoregressive decoding remains sequential across generated tokens. Standard dense attention has quadratic pairwise cost in sequence length.",
         "explanationVi":  "Self-attention liên kết trực tiếp các vị trí và cho phép xử lý song song token đầu vào khi huấn luyện/prefill. Decode tự hồi quy vẫn sinh lần lượt. Dense attention chuẩn có chi phí theo cặp token O(n²), không có context vô hạn; trọng số được học từ dữ liệu.",
         "sourceQuestion":  5,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=454s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=454s",
+        "questionVi":  "Một đồng nghiệp hỏi vì sao Transformer thay thế mạng hồi tiếp trong xử lý hội thoại hỗ trợ dài. Giải thích nào chính xác nhất?"
     },
     {
         "id":  "GENL-P08-006",
@@ -9957,19 +9982,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "A decoder-only model such as G P T, because causal attention gives the best sentence labels."
+                            "text":  "A decoder-only model such as G P T, because causal attention gives the best sentence labels.",
+                            "textVi":  "Mô hình chỉ có decoder như GPT vì causal attention cho nhãn câu tốt nhất."
                         },
                         {
                             "id":  "B",
-                            "text":  "A diffusion model, because denoising steps let it pick the most likely label for each sentence."
+                            "text":  "A diffusion model, because denoising steps let it pick the most likely label for each sentence.",
+                            "textVi":  "Mô hình diffusion vì các bước khử nhiễu giúp chọn nhãn có khả năng cao nhất cho từng câu."
                         },
                         {
                             "id":  "C",
-                            "text":  "An encoder to decoder model trained from scratch, because labelling needs a separate decoder stack."
+                            "text":  "An encoder to decoder model trained from scratch, because labelling needs a separate decoder stack.",
+                            "textVi":  "Mô hình encoder–decoder huấn luyện từ đầu vì gán nhãn cần một khối decoder riêng."
                         },
                         {
                             "id":  "D",
-                            "text":  "An encoder-only model such as BERT, with a classification head fine-tuned on labelled sentences."
+                            "text":  "An encoder-only model such as BERT, with a classification head fine-tuned on labelled sentences.",
+                            "textVi":  "Mô hình chỉ có encoder như BERT, với đầu phân loại được tinh chỉnh trên các câu đã gán nhãn."
                         }
                     ],
         "correctAnswers":  [
@@ -9978,7 +10007,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "An encoder-only model with a classification head is a direct fit for bidirectional sentence representations and labels. Decoder-only models can also classify, but generation is unnecessary here. Classification does not require a decoder stack.",
         "explanationVi":  "Encoder-only như BERT dùng ngữ cảnh hai chiều để tạo biểu diễn, rồi classification head dự đoán nhãn. Decoder-only cũng có thể phân loại, nhưng không phải lựa chọn trực tiếp nhất trong các phương án khi chỉ cần nhãn; không cần huấn luyện encoder-decoder từ đầu.",
         "sourceQuestion":  6,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=539s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=539s",
+        "questionVi":  "Một nhóm cần mô hình gán nhãn từng câu trong ticket là phàn nàn, câu hỏi hoặc lời khen, không cần sinh văn bản. Họ kiến trúc nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-007",
@@ -9991,19 +10021,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Lower the temperature, or use greedy decoding, for the policy-question requests."
+                            "text":  "Lower the temperature, or use greedy decoding, for the policy-question requests.",
+                            "textVi":  "Giảm temperature hoặc dùng giải mã tham lam (greedy decoding) cho các yêu cầu hỏi về chính sách."
                         },
                         {
                             "id":  "B",
-                            "text":  "Increase top-p to 1.0 so that every token in the vocabulary can always be sampled."
+                            "text":  "Increase top-p to 1.0 so that every token in the vocabulary can always be sampled.",
+                            "textVi":  "Tăng top-p lên 1,0 để mọi token trong từ vựng luôn có thể được lấy mẫu."
                         },
                         {
                             "id":  "C",
-                            "text":  "Raise the temperature to 1.5 so the model explores more answers before it decides."
+                            "text":  "Raise the temperature to 1.5 so the model explores more answers before it decides.",
+                            "textVi":  "Tăng temperature lên 1,5 để mô hình khám phá nhiều câu trả lời hơn trước khi quyết định."
                         },
                         {
                             "id":  "D",
-                            "text":  "Raise the maximum number of new tokens so the model has room for a stable answer."
+                            "text":  "Raise the maximum number of new tokens so the model has room for a stable answer.",
+                            "textVi":  "Tăng số token mới tối đa để mô hình có đủ chỗ tạo câu trả lời ổn định."
                         }
                     ],
         "correctAnswers":  [
@@ -10012,7 +10046,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Lower sampling temperature or greedy decoding reduces sampling variation. Greedy chooses the most likely next token, but backend and numerical differences can still affect reproducibility. Output length does not directly control randomness.",
         "explanationVi":  "Giảm temperature khi sampling hoặc dùng greedy decoding giúp giảm biến thiên. Greedy chọn token xác suất cao nhất tại mỗi bước; không bảo đảm giống hệt trên mọi phần cứng, backend hay lịch batching. Top-p và temperature cao không giúp ổn định; giới hạn output chỉ kiểm soát độ dài.",
         "sourceQuestion":  7,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=623s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=623s",
+        "questionVi":  "Một chatbot hỗ trợ thay đổi cách diễn đạt khi được hỏi lặp lại cùng câu hỏi về chính sách. Giữ cố định mô hình, prompt và cấu hình phục vụ, thay đổi giải mã nào trực tiếp giảm biến thiên do lấy mẫu nhất?"
     },
     {
         "id":  "GENL-P08-008",
@@ -10025,19 +10060,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Questions must be embedded with a chat model, so neither embedding model is suitable for them."
+                            "text":  "Questions must be embedded with a chat model, so neither embedding model is suitable for them.",
+                            "textVi":  "Câu hỏi phải được nhúng bằng mô hình chat nên cả hai mô hình embedding đều không phù hợp."
                         },
                         {
                             "id":  "B",
-                            "text":  "Model B vectors live in a different space, so questions and articles would not be comparable."
+                            "text":  "Model B vectors live in a different space, so questions and articles would not be comparable.",
+                            "textVi":  "Vector của B nằm trong không gian khác nên không thể so sánh có ý nghĩa giữa câu hỏi và bài viết."
                         },
                         {
                             "id":  "C",
-                            "text":  "Model B will be slower at search time, because a newer model always produces larger vectors."
+                            "text":  "Model B will be slower at search time, because a newer model always produces larger vectors.",
+                            "textVi":  "B sẽ tìm kiếm chậm hơn vì mô hình mới hơn luôn tạo vector lớn hơn."
                         },
                         {
                             "id":  "D",
-                            "text":  "Benchmarks never reflect retrieval quality, so model A will always outperform the newer model."
+                            "text":  "Benchmarks never reflect retrieval quality, so model A will always outperform the newer model.",
+                            "textVi":  "Benchmark không bao giờ phản ánh chất lượng truy xuất nên A sẽ luôn tốt hơn mô hình mới."
                         }
                     ],
         "correctAnswers":  [
@@ -10046,7 +10085,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Unaligned embedding models generally produce incompatible vector spaces, even at equal dimension. Use a compatible query/document encoder pair or migrate the corpus and query encoder together; jointly trained dual encoders are an exception to a same-model rule.",
         "explanationVi":  "Nếu A và B không được thiết kế cùng không gian truy xuất, query từ B không thể so sánh có ý nghĩa với corpus từ A, dù số chiều bằng nhau. Thường cần nhúng lại corpus khi đổi model; một số dual-encoder dùng hai encoder khác nhau nhưng được huấn luyện tương thích.",
         "sourceQuestion":  8,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=702s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=702s",
+        "questionVi":  "Một nhóm nhúng 200.000 bài hướng dẫn bằng mô hình embedding A. Nhóm đề xuất nhúng câu hỏi người dùng bằng mô hình B, vốn không được huấn luyện chung hoặc căn chỉnh với A. Vấn đề chính là gì?"
     },
     {
         "id":  "GENL-P08-009",
@@ -10059,19 +10099,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "The model\u0027s chat template, because embedding models format documents as chat messages."
+                            "text":  "The model\u0027s chat template, because embedding models format documents as chat messages.",
+                            "textVi":  "Chat template của mô hình vì mô hình embedding định dạng tài liệu thành tin nhắn chat."
                         },
                         {
                             "id":  "B",
-                            "text":  "The model\u0027s temperature setting, because high values make the embeddings less accurate."
+                            "text":  "The model\u0027s temperature setting, because high values make the embeddings less accurate.",
+                            "textVi":  "Thiết lập temperature vì giá trị cao làm embedding kém chính xác."
                         },
                         {
                             "id":  "C",
-                            "text":  "The number of attention heads, because more heads always mean better retrieval accuracy."
+                            "text":  "The number of attention heads, because more heads always mean better retrieval accuracy.",
+                            "textVi":  "Số attention head vì nhiều head hơn luôn đồng nghĩa truy xuất chính xác hơn."
                         },
                         {
                             "id":  "D",
-                            "text":  "The maximum input length and the pipeline behavior when it is exceeded, since content may be truncated or the request rejected."
+                            "text":  "The maximum input length and the pipeline behavior when it is exceeded, since content may be truncated or the request rejected.",
+                            "textVi":  "Độ dài đầu vào tối đa và cách pipeline xử lý khi vượt giới hạn, vì nội dung có thể bị cắt ngắn hoặc yêu cầu bị từ chối."
                         }
                     ],
         "correctAnswers":  [
@@ -10080,7 +10124,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Check the input token limit and truncation/error behavior. Chunk text to fit the embedding pipeline; not every service silently truncates. Some embedding models also require task-specific templates or prefixes.",
         "explanationVi":  "Kiểm tra giới hạn token và hành vi khi vượt giới hạn: pipeline có thể cắt ngắn hoặc báo lỗi. Chia chunk theo tokenizer/giới hạn của model; không mặc định mọi dịch vụ đều âm thầm truncate. Temperature là tham số sinh, số attention head không bảo đảm chất lượng retrieval.",
         "sourceQuestion":  9,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=787s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=787s",
+        "questionVi":  "Một kỹ sư chọn mô hình embedding để truy xuất các hướng dẫn khắc phục sự cố dài. Cần kiểm tra yếu tố nào trước tiên để tránh mất nội dung mà không nhận ra?"
     },
     {
         "id":  "GENL-P08-010",
@@ -10093,19 +10138,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Raise the temperature so the model is less likely to repeat the prose it usually adds."
+                            "text":  "Raise the temperature so the model is less likely to repeat the prose it usually adds.",
+                            "textVi":  "Tăng temperature để mô hình ít lặp lại phần văn bản thừa mà nó thường thêm."
                         },
                         {
                             "id":  "B",
-                            "text":  "Remove the system prompt so that the model has fewer instructions that could conflict."
+                            "text":  "Remove the system prompt so that the model has fewer instructions that could conflict.",
+                            "textVi":  "Bỏ system prompt để giảm số chỉ dẫn có thể mâu thuẫn nhau."
                         },
                         {
                             "id":  "C",
-                            "text":  "State the exact JSON format and add one or two examples of correct output in the prompt."
+                            "text":  "State the exact JSON format and add one or two examples of correct output in the prompt.",
+                            "textVi":  "Chỉ rõ định dạng JSON chính xác và thêm một hoặc hai ví dụ đầu ra đúng vào prompt."
                         },
                         {
                             "id":  "D",
-                            "text":  "Ask the model to be more creative so it finds better ways to express the ticket summary."
+                            "text":  "Ask the model to be more creative so it finds better ways to express the ticket summary.",
+                            "textVi":  "Yêu cầu mô hình sáng tạo hơn để tìm cách diễn đạt bản tóm tắt ticket tốt hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10114,7 +10163,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Explicit JSON structure and examples are the best prompt changes among these choices. They improve compliance without guaranteeing validity; production systems should use supported schema constraints and parse/validate the result.",
         "explanationVi":  "Trong phạm vi thay đổi prompt, mô tả schema và thêm few-shot examples giúp giảm văn bản thừa. Không bảo đảm JSON hợp lệ: triển khai nên dùng structured output/schema nếu endpoint hỗ trợ, parse và validate kết quả. Tăng sáng tạo hoặc bỏ hướng dẫn không giải quyết định dạng.",
         "sourceQuestion":  10,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=863s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=863s",
+        "questionVi":  "Một chatbot phải trả mọi bản tóm tắt ticket dưới dạng JSON với các khóa issue, product và urgency, nhưng thường thêm văn bản ngoài JSON. Thay đổi prompt nào có khả năng khắc phục cao nhất?"
     },
     {
         "id":  "GENL-P08-011",
@@ -10127,19 +10177,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Use a structured, step-by-step calculation prompt and request a concise, checkable calculation summary with the answer."
+                            "text":  "Use a structured, step-by-step calculation prompt and request a concise, checkable calculation summary with the answer.",
+                            "textVi":  "Dùng prompt tính toán có cấu trúc theo từng bước và yêu cầu kèm bản tóm tắt phép tính ngắn gọn, có thể kiểm tra, cùng đáp án."
                         },
                         {
                             "id":  "B",
-                            "text":  "Prompting the model to answer in one word so it cannot make arithmetic mistakes."
+                            "text":  "Prompting the model to answer in one word so it cannot make arithmetic mistakes.",
+                            "textVi":  "Yêu cầu mô hình trả lời bằng một từ để không thể mắc lỗi số học."
                         },
                         {
                             "id":  "C",
-                            "text":  "Removing all examples so that the model relies only on what it learned in pretraining."
+                            "text":  "Removing all examples so that the model relies only on what it learned in pretraining.",
+                            "textVi":  "Bỏ mọi ví dụ để mô hình chỉ dựa vào kiến thức đã học khi tiền huấn luyện."
                         },
                         {
                             "id":  "D",
-                            "text":  "Zero-shot prompting with a shorter instruction so the model has less text to process."
+                            "text":  "Zero-shot prompting with a shorter instruction so the model has less text to process.",
+                            "textVi":  "Dùng prompt zero-shot với chỉ dẫn ngắn hơn để mô hình xử lý ít văn bản hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10148,7 +10202,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "A structured calculation prompt can help avoid skipped steps, with a concise calculation summary that can be checked. The effect depends on the model; use calculator/code verification for important arithmetic. A full visible reasoning trace is not required.",
         "explanationVi":  "Hướng dẫn giải theo từng bước có thể hỗ trợ phép tính nhiều bước, nhưng hiệu quả phụ thuộc model. Chỉ cần trả kết quả cùng các bước tính ngắn có thể kiểm tra; dùng calculator/code xác minh số học quan trọng. Không cần công khai toàn bộ suy luận nội bộ và prompting không bảo đảm tính đúng.",
         "sourceQuestion":  11,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=942s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=942s",
+        "questionVi":  "Một trợ lý hỗ trợ trả lời câu hỏi hoàn tiền cần tính toán nhiều bước nhưng thường bỏ sót bước. Kỹ thuật prompting nào có khả năng cải thiện độ chính xác cao nhất?"
     },
     {
         "id":  "GENL-P08-012",
@@ -10161,19 +10216,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Pretraining a new model on the manuals so it can quote them without any retrieval step."
+                            "text":  "Pretraining a new model on the manuals so it can quote them without any retrieval step.",
+                            "textVi":  "Tiền huấn luyện mô hình mới trên tài liệu để mô hình trích dẫn mà không cần truy xuất."
                         },
                         {
                             "id":  "B",
-                            "text":  "Retrieval-augmented generation that retrieves relevant manual chunks and cites them."
+                            "text":  "Retrieval-augmented generation that retrieves relevant manual chunks and cites them.",
+                            "textVi":  "Dùng sinh tăng cường truy xuất (RAG) để lấy các đoạn tài liệu liên quan và dẫn nguồn chúng."
                         },
                         {
                             "id":  "C",
-                            "text":  "Full fine-tuning of the LLM on the manuals every week so the facts live in its weights."
+                            "text":  "Full fine-tuning of the LLM on the manuals every week so the facts live in its weights.",
+                            "textVi":  "Tinh chỉnh toàn bộ LLM trên tài liệu mỗi tuần để lưu kiến thức trong trọng số."
                         },
                         {
                             "id":  "D",
-                            "text":  "A longer system prompt that tells the model to remember the latest manuals each week."
+                            "text":  "A longer system prompt that tells the model to remember the latest manuals each week.",
+                            "textVi":  "Dùng system prompt dài hơn yêu cầu mô hình ghi nhớ tài liệu mới nhất mỗi tuần."
                         }
                     ],
         "correctAnswers":  [
@@ -10182,7 +10241,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "RAG retrieves current manuals and retains source metadata for citations. It requires index freshness and checks that passages support the answer. Fine-tuning alone does not reliably provide up-to-date, traceable facts.",
         "explanationVi":  "RAG truy xuất tài liệu hiện hành và lưu metadata dẫn nguồn, phù hợp manual đổi hàng tuần. Cần cập nhật index và kiểm tra nguồn thực sự hỗ trợ câu trả lời; RAG không tự bảo đảm đúng. Fine-tuning chủ yếu điều chỉnh hành vi, không thay kho tri thức cập nhật có thể truy vết.",
         "sourceQuestion":  12,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1017s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1017s",
+        "questionVi":  "Một công ty muốn chatbot hỗ trợ trả lời dựa trên tài liệu sản phẩm thay đổi hằng tuần, kèm dẫn nguồn. Cách nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-013",
@@ -10195,19 +10255,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Use a higher LLM temperature so the model fills in the steps that were cut off."
+                            "text":  "Use a higher LLM temperature so the model fills in the steps that were cut off.",
+                            "textVi":  "Tăng temperature của LLM để mô hình tự điền các bước bị cắt."
                         },
                         {
                             "id":  "B",
-                            "text":  "Remove all headings from the manuals so that chunks contain only procedure text."
+                            "text":  "Remove all headings from the manuals so that chunks contain only procedure text.",
+                            "textVi":  "Bỏ mọi heading để chunk chỉ chứa văn bản quy trình."
                         },
                         {
                             "id":  "C",
-                            "text":  "Chunk along section boundaries and add some overlap between neighbouring chunks."
+                            "text":  "Chunk along section boundaries and add some overlap between neighbouring chunks.",
+                            "textVi":  "Chia chunk theo ranh giới mục và thêm một phần nội dung chồng lấn giữa các chunk liền kề."
                         },
                         {
                             "id":  "D",
-                            "text":  "Embed each word separately so that no step can ever be split between two chunks."
+                            "text":  "Embed each word separately so that no step can ever be split between two chunks.",
+                            "textVi":  "Nhúng riêng từng từ để không bước nào có thể bị chia giữa hai chunk."
                         }
                     ],
         "correctAnswers":  [
@@ -10216,7 +10280,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Section-aware chunking and moderate overlap reduce boundary losses, but require evaluation against chunk size, duplication and retrieval quality. They do not guarantee every procedure stays intact; higher temperature cannot recover missing evidence reliably.",
         "explanationVi":  "Chunk theo cấu trúc và overlap vừa phải giúp giữ các bước ở ranh giới. Cần kiểm tra trên câu hỏi thực tế vì overlap tăng dữ liệu lặp và không bảo đảm giữ trọn mọi quy trình. Bỏ heading làm mất cấu trúc; tăng temperature dễ khiến model đoán thêm.",
         "sourceQuestion":  13,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1093s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1093s",
+        "questionVi":  "Khi chuẩn bị tài liệu cho chỉ mục RAG, một kỹ sư nhận thấy câu trả lời thường thiếu phần cuối của quy trình vì các bước bị chia sang nhiều chunk. Thay đổi nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-014",
@@ -10229,19 +10294,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Summarize the transcript in chunks, then summarize those partial summaries (map-reduce)."
+                            "text":  "Summarize the transcript in chunks, then summarize those partial summaries (map-reduce).",
+                            "textVi":  "Tóm tắt bản ghi theo từng chunk rồi tóm tắt các bản tóm tắt trung gian (map-reduce)."
                         },
                         {
                             "id":  "B",
-                            "text":  "Translate the transcript into another language so that it uses fewer tokens for the model."
+                            "text":  "Translate the transcript into another language so that it uses fewer tokens for the model.",
+                            "textVi":  "Dịch bản ghi sang ngôn ngữ khác để mô hình dùng ít token hơn."
                         },
                         {
                             "id":  "C",
-                            "text":  "Send the whole transcript anyway, because the model ignores tokens beyond its limit safely."
+                            "text":  "Send the whole transcript anyway, because the model ignores tokens beyond its limit safely.",
+                            "textVi":  "Vẫn gửi toàn bộ bản ghi vì mô hình bỏ qua an toàn các token vượt giới hạn."
                         },
                         {
                             "id":  "D",
-                            "text":  "Increase the temperature so that the model compresses the transcript into fewer tokens."
+                            "text":  "Increase the temperature so that the model compresses the transcript into fewer tokens.",
+                            "textVi":  "Tăng temperature để mô hình nén bản ghi thành ít token hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10250,7 +10319,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Map-reduce summarizes chunks and then combines the partial summaries within context limits. Reserve space for instructions and output, and check for information lost through summarization. Temperature does not enlarge the context window.",
         "explanationVi":  "Map-reduce tóm tắt từng chunk rồi tổng hợp, giúp xử lý transcript vượt context. Chừa token cho hướng dẫn và output, kiểm tra thông tin mất qua nhiều cấp tóm tắt. Đổi ngôn ngữ hoặc temperature không mở rộng context window.",
         "sourceQuestion":  14,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1169s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1169s",
+        "questionVi":  "Một nhóm hỗ trợ muốn tóm tắt bản ghi chat dài hơn cửa sổ ngữ cảnh của mô hình. Nên đề xuất thiết kế nào?"
     },
     {
         "id":  "GENL-P08-015",
@@ -10263,19 +10333,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "A spaCy pipeline that compares every query vector with every stored vector exactly."
+                            "text":  "A spaCy pipeline that compares every query vector with every stored vector exactly.",
+                            "textVi":  "Pipeline spaCy so sánh chính xác từng vector truy vấn với mọi vector đã lưu."
                         },
                         {
                             "id":  "B",
-                            "text":  "An approximate nearest neighbour index such as HNSW or IVF in a vector database."
+                            "text":  "An approximate nearest neighbour index such as HNSW or IVF in a vector database.",
+                            "textVi":  "Chỉ mục tìm láng giềng gần nhất xấp xỉ (ANN) như HNSW hoặc IVF trong cơ sở dữ liệu vector."
                         },
                         {
                             "id":  "C",
-                            "text":  "A relational table sorted by vector length, scanned from top to bottom per query."
+                            "text":  "A relational table sorted by vector length, scanned from top to bottom per query.",
+                            "textVi":  "Bảng quan hệ sắp theo độ dài vector, quét từ đầu đến cuối cho mỗi truy vấn."
                         },
                         {
                             "id":  "D",
-                            "text":  "A larger embedding dimension, which makes the exact search finish much more quickly."
+                            "text":  "A larger embedding dimension, which makes the exact search finish much more quickly.",
+                            "textVi":  "Embedding có số chiều lớn hơn để tìm kiếm chính xác hoàn thành nhanh hơn nhiều."
                         }
                     ],
         "correctAnswers":  [
@@ -10284,7 +10358,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "ANN indexes such as HNSW or IVF trade retrieval recall against speed and memory at scale. Tune and evaluate their parameters on representative data. Increasing dimensions does not make an exhaustive scan cheaper.",
         "explanationVi":  "ANN như HNSW/IVF đánh đổi recall với latency/bộ nhớ để truy xuất quy mô lớn. Đo recall và hiệu năng, điều chỉnh tham số index trên dữ liệu đại diện. Quét chính xác hoặc tăng số chiều không giải quyết trực tiếp nút thắt.",
         "sourceQuestion":  15,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1248s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1248s",
+        "questionVi":  "Một dịch vụ RAG lưu 50 triệu vector embedding và tìm láng giềng gần nhất chính xác quá chậm. Nhóm nên dùng gì?"
     },
     {
         "id":  "GENL-P08-016",
@@ -10297,19 +10372,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "It replaces fine-tuning with retrieval, so the model never needs any trainable parameters."
+                            "text":  "It replaces fine-tuning with retrieval, so the model never needs any trainable parameters.",
+                            "textVi":  "LoRA thay fine-tuning bằng retrieval nên mô hình không cần tham số có thể huấn luyện."
                         },
                         {
                             "id":  "B",
-                            "text":  "It trains every weight of the model at a lower learning rate to avoid catastrophic forgetting."
+                            "text":  "It trains every weight of the model at a lower learning rate to avoid catastrophic forgetting.",
+                            "textVi":  "LoRA huấn luyện mọi trọng số với learning rate thấp hơn để tránh quên thảm khốc."
                         },
                         {
                             "id":  "C",
-                            "text":  "It removes attention layers with low rank so the model becomes smaller and faster to serve."
+                            "text":  "It removes attention layers with low rank so the model becomes smaller and faster to serve.",
+                            "textVi":  "LoRA loại bỏ các lớp attention có hạng thấp để mô hình nhỏ hơn và phục vụ nhanh hơn."
                         },
                         {
                             "id":  "D",
-                            "text":  "It freezes the pretrained weights and trains small low-rank matrices that represent the update."
+                            "text":  "It freezes the pretrained weights and trains small low-rank matrices that represent the update.",
+                            "textVi":  "LoRA đóng băng trọng số tiền huấn luyện và học các ma trận hạng thấp nhỏ để biểu diễn phần cập nhật."
                         }
                     ],
         "correctAnswers":  [
@@ -10318,7 +10397,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "LoRA freezes pretrained weights and learns low-rank update matrices, reducing trainable parameters and optimizer state. It does not remove attention layers or replace fine-tuning with retrieval.",
         "explanationVi":  "LoRA đóng băng trọng số gốc và huấn luyện các ma trận hạng thấp biểu diễn cập nhật. Giảm số tham số cần huấn luyện và trạng thái optimizer; không phải loại bỏ attention layer hoặc thay fine-tuning bằng retrieval.",
         "sourceQuestion":  16,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1331s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1331s",
+        "questionVi":  "Kỹ sư cấp cao yêu cầu giải thích ý tưởng chính của bài báo LoRA trước khi nhóm áp dụng. Tóm tắt nào đúng?"
     },
     {
         "id":  "GENL-P08-017",
@@ -10331,19 +10411,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Compute the mean ticket length per day and treat each day\u0027s average as one theme to investigate."
+                            "text":  "Compute the mean ticket length per day and treat each day\u0027s average as one theme to investigate.",
+                            "textVi":  "Tính độ dài ticket trung bình mỗi ngày và xem mỗi giá trị trung bình ngày là một chủ đề cần khảo sát."
                         },
                         {
                             "id":  "B",
-                            "text":  "Cluster the embeddings, for example with K means, and inspect sample tickets from each cluster."
+                            "text":  "Cluster the embeddings, for example with K means, and inspect sample tickets from each cluster.",
+                            "textVi":  "Phân cụm embedding, chẳng hạn bằng K-means, và đọc ticket mẫu từ từng cụm."
                         },
                         {
                             "id":  "C",
-                            "text":  "Train a supervised classifier on the tickets, using the ticket IDs as the labels for each class."
+                            "text":  "Train a supervised classifier on the tickets, using the ticket IDs as the labels for each class.",
+                            "textVi":  "Huấn luyện bộ phân loại có giám sát trên ticket, dùng ID ticket làm nhãn lớp."
                         },
                         {
                             "id":  "D",
-                            "text":  "Run linear regression on the embeddings so the coefficients name the themes found in the tickets."
+                            "text":  "Run linear regression on the embeddings so the coefficients name the themes found in the tickets.",
+                            "textVi":  "Chạy hồi quy tuyến tính trên embedding để các hệ số đặt tên cho chủ đề trong ticket."
                         }
                     ],
         "correctAnswers":  [
@@ -10352,7 +10436,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Embedding clustering groups similar tickets without labels; inspect samples to interpret each cluster. Clusters are not automatically meaningful named topics. Regression requires a numerical target, while ticket IDs are not useful category labels.",
         "explanationVi":  "Clustering embedding là học không giám sát, nhóm ticket tương tự rồi đọc mẫu để đặt tên chủ đề. Đánh giá độ ổn định/chất lượng cụm; K-means không tự tạo nhãn ngữ nghĩa. ID ticket không phải nhãn có ý nghĩa, regression cần biến đích số.",
         "sourceQuestion":  17,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1441s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1441s",
+        "questionVi":  "Một kỹ sư có embedding của 3 triệu ticket và muốn khám phá các chủ đề sự cố lặp lại chính mà không có nhãn. Kỹ thuật nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-018",
@@ -10365,19 +10450,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Convert the table to a NumPy array, because NumPy runs automatically on any GPU."
+                            "text":  "Convert the table to a NumPy array, because NumPy runs automatically on any GPU.",
+                            "textVi":  "Chuyển bảng thành mảng NumPy vì NumPy tự động chạy trên mọi GPU."
                         },
                         {
                             "id":  "B",
-                            "text":  "Export the table to spaCy, which moves tabular analysis to the GPU automatically."
+                            "text":  "Export the table to spaCy, which moves tabular analysis to the GPU automatically.",
+                            "textVi":  "Xuất bảng sang spaCy để tự động chuyển phân tích dạng bảng lên GPU."
                         },
                         {
                             "id":  "C",
-                            "text":  "Load the cuDF.pandas accelerator mode and run the existing pandas code unchanged."
+                            "text":  "Load the cuDF.pandas accelerator mode and run the existing pandas code unchanged.",
+                            "textVi":  "Nạp chế độ tăng tốc cuDF.pandas và chạy mã pandas hiện có mà không sửa đổi."
                         },
                         {
                             "id":  "D",
-                            "text":  "Rewrite the analysis in Keras so that every Data Frame operation runs on the GPU."
+                            "text":  "Rewrite the analysis in Keras so that every Data Frame operation runs on the GPU.",
+                            "textVi":  "Viết lại phân tích bằng Keras để mọi phép toán DataFrame chạy trên GPU."
                         }
                     ],
         "correctAnswers":  [
@@ -10386,7 +10475,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "cuDF.pandas accelerates supported pandas operations on compatible GPUs, with CPU fallback for unsupported work. Measure end-to-end performance including transfers and fallback; unchanged code does not guarantee a speedup.",
         "explanationVi":  "cuDF.pandas có thể tăng tốc mã pandas trên GPU cho thao tác hỗ trợ và fallback CPU khi cần. Cần RAPIDS/GPU tương thích và đo end-to-end; chuyển dữ liệu/fallback có thể làm lợi ích nhỏ. NumPy không tự chạy GPU; spaCy/Keras không thay trực tiếp DataFrame engine.",
         "sourceQuestion":  18,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1520s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1520s",
+        "questionVi":  "Phân tích bằng pandas trên một bảng ticket lớn hiện mất nhiều giờ. Kỹ sư cấp cao muốn chạy trên GPU mà không viết lại mã. Nên làm gì?"
     },
     {
         "id":  "GENL-P08-019",
@@ -10399,19 +10489,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Recall and precision for the escalation class, summarized with F1."
+                            "text":  "Recall and precision for the escalation class, summarized with F1.",
+                            "textVi":  "Recall và precision của lớp cần chuyển cấp, tổng hợp bằng F1."
                         },
                         {
                             "id":  "B",
-                            "text":  "Mean squared error between the predicted and the true class labels."
+                            "text":  "Mean squared error between the predicted and the true class labels.",
+                            "textVi":  "Sai số bình phương trung bình giữa nhãn lớp dự đoán và nhãn thật."
                         },
                         {
                             "id":  "C",
-                            "text":  "Overall accuracy on a larger test set of the same support tickets."
+                            "text":  "Overall accuracy on a larger test set of the same support tickets.",
+                            "textVi":  "Accuracy tổng thể trên tập kiểm tra lớn hơn gồm cùng loại ticket hỗ trợ."
                         },
                         {
                             "id":  "D",
-                            "text":  "R-squared of the classifier\u0027s predictions on the escalation class."
+                            "text":  "R-squared of the classifier\u0027s predictions on the escalation class.",
+                            "textVi":  "R² của dự đoán bộ phân loại trên lớp cần chuyển cấp."
                         }
                     ],
         "correctAnswers":  [
@@ -10420,7 +10514,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "With rare positives, an all-negative model can have high accuracy while positive recall is zero. Positive-class precision, recall and F1 reveal escalation detection quality; choose trade-offs according to error costs.",
         "explanationVi":  "Với 2% positive, dự đoán tất cả negative vẫn đạt 98% accuracy nhưng recall positive bằng 0. Precision, recall và F1 cho lớp escalation phản ánh khả năng phát hiện; ưu tiên theo chi phí bỏ sót/báo nhầm. MSE/R² không phải lựa chọn chuẩn cho nhãn phân loại này.",
         "sourceQuestion":  19,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1602s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1602s",
+        "questionVi":  "Chỉ 2% ticket thực sự cần chuyển cấp xử lý (escalation). Bộ phân loại gán mọi ticket là không cần chuyển cấp vẫn đạt accuracy 98%. Nên dùng chỉ số nào thay thế để đánh giá khả năng phát hiện ticket cần chuyển cấp?"
     },
     {
         "id":  "GENL-P08-020",
@@ -10433,19 +10528,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "R-squared, which shows the variance in reference summaries explained by the model."
+                            "text":  "R-squared, which shows the variance in reference summaries explained by the model.",
+                            "textVi":  "R², cho biết mức phương sai của bản tóm tắt tham chiếu được mô hình giải thích."
                         },
                         {
                             "id":  "B",
-                            "text":  "BLEU, which measures recall of n-grams for classification tasks with references."
+                            "text":  "BLEU, which measures recall of n-grams for classification tasks with references.",
+                            "textVi":  "BLEU, đo recall của n-gram cho tác vụ phân loại có bản tham chiếu."
                         },
                         {
                             "id":  "C",
-                            "text":  "Perplexity, which compares models with different tokenizers on the same reference."
+                            "text":  "Perplexity, which compares models with different tokenizers on the same reference.",
+                            "textVi":  "Perplexity, so sánh các mô hình dùng tokenizer khác nhau trên cùng bản tham chiếu."
                         },
                         {
                             "id":  "D",
-                            "text":  "ROUGE, which measures n-gram overlap between generated and reference summaries."
+                            "text":  "ROUGE, which measures n-gram overlap between generated and reference summaries.",
+                            "textVi":  "ROUGE, đo độ trùng khớp n-gram giữa bản tóm tắt sinh ra và bản tham chiếu."
                         }
                     ],
         "correctAnswers":  [
@@ -10454,7 +10553,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "ROUGE is a common reference-based summarization metric with precision, recall and F1 variants depending on implementation. It measures overlap rather than factual correctness or full semantic quality; complement it with human checks.",
         "explanationVi":  "ROUGE đo độ trùng khớp giữa summary sinh và reference; tùy biến thể có precision, recall, F1 hoặc longest common subsequence. Không xác nhận factuality hay chất lượng toàn diện, nên bổ sung đánh giá con người. BLEU thường gắn với dịch máy; không tùy tiện so perplexity giữa tokenizer khác nhau.",
         "sourceQuestion":  20,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1677s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1677s",
+        "questionVi":  "Hai mô hình tóm tắt được so sánh trên các bản ghi hỗ trợ có bản tóm tắt tham chiếu do nhân viên viết. Chỉ số tự động thông dụng nào phù hợp?"
     },
     {
         "id":  "GENL-P08-021",
@@ -10467,19 +10567,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "The model is excellent, because negative R-squared values mean low error."
+                            "text":  "The model is excellent, because negative R-squared values mean low error.",
+                            "textVi":  "Mô hình rất tốt vì R² âm nghĩa là sai số thấp."
                         },
                         {
                             "id":  "B",
-                            "text":  "The model explains 20% of the variance in resolution time on the test set."
+                            "text":  "The model explains 20% of the variance in resolution time on the test set.",
+                            "textVi":  "Mô hình giải thích 20% phương sai thời gian giải quyết trên tập kiểm tra."
                         },
                         {
                             "id":  "C",
-                            "text":  "Its squared error is greater than that of a constant prediction equal to the mean target value of this test set."
+                            "text":  "Its squared error is greater than that of a constant prediction equal to the mean target value of this test set.",
+                            "textVi":  "Sai số bình phương của mô hình lớn hơn cách luôn dự đoán bằng trung bình giá trị đích của chính tập kiểm tra này."
                         },
                         {
                             "id":  "D",
-                            "text":  "The model\u0027s errors are normally distributed around a mean error of zero."
+                            "text":  "The model\u0027s errors are normally distributed around a mean error of zero.",
+                            "textVi":  "Sai số mô hình có phân phối chuẩn quanh sai số trung bình bằng 0."
                         }
                     ],
         "correctAnswers":  [
@@ -10488,7 +10592,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "For a nonconstant target, R-squared equals 1 minus SSE/SST. A value of -0.2 means SSE is 1.2 times the error of predicting the test-set target mean. This does not compare against every deployable training-derived baseline or establish an error distribution.",
         "explanationVi":  "R² = 1 − SSE/SST; với SST \u003e 0, R² = −0,2 nghĩa là SSE = 1,2 × SST. Mô hình kém hơn baseline hằng bằng trung bình giá trị đích của chính tập đánh giá. Không tự suy ra kém hơn mọi baseline dùng trung bình train hoặc suy ra phân phối lỗi.",
         "sourceQuestion":  21,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1750s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1750s",
+        "questionVi":  "Một mô hình hồi quy dự đoán thời gian giải quyết ticket đạt R² = −0,2 trên tập kiểm tra. Nên diễn giải thế nào?"
     },
     {
         "id":  "GENL-P08-022",
@@ -10501,19 +10606,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Check the feature for data leakage and raise the result with the senior engineer."
+                            "text":  "Check the feature for data leakage and raise the result with the senior engineer.",
+                            "textVi":  "Kiểm tra đặc trưng có gây rò rỉ dữ liệu không và báo kết quả cho kỹ sư cấp cao."
                         },
                         {
                             "id":  "B",
-                            "text":  "Deploy the model right away, because the improvement is large and clearly real."
+                            "text":  "Deploy the model right away, because the improvement is large and clearly real.",
+                            "textVi":  "Triển khai ngay vì cải thiện lớn và rõ ràng là thật."
                         },
                         {
                             "id":  "C",
-                            "text":  "Remove the validation set and report the training accuracy to avoid confusion."
+                            "text":  "Remove the validation set and report the training accuracy to avoid confusion.",
+                            "textVi":  "Bỏ tập xác thực và báo accuracy huấn luyện để tránh nhầm lẫn."
                         },
                         {
                             "id":  "D",
-                            "text":  "Add more features of the same kind to push validation accuracy closer to 100%."
+                            "text":  "Add more features of the same kind to push validation accuracy closer to 100%.",
+                            "textVi":  "Thêm nhiều đặc trưng cùng loại để đẩy accuracy xác thực gần 100% hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10522,7 +10631,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "An abrupt improvement warrants checking for target leakage, unavailable-at-inference features, split contamination or evaluation bugs before deployment. It is a warning sign, not proof of a specific cause.",
         "explanationVi":  "Cải thiện đột ngột cần kiểm tra feature chứa nhãn, thông tin tương lai hoặc chỉ có sau thời điểm dự đoán; báo người phụ trách. Đây là dấu hiệu cần điều tra, chưa đủ kết luận leakage. Không triển khai ngay hoặc thay validation bằng training score.",
         "sourceQuestion":  22,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1824s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1824s",
+        "questionVi":  "Trong phân tích có giám sát, một kỹ sư thấy đặc trưng mới làm accuracy xác thực tăng từ 81% lên 99% chỉ sau một đêm. Nên làm gì trước tiên?"
     },
     {
         "id":  "GENL-P08-023",
@@ -10535,19 +10645,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "A single line chart of average response time by region."
+                            "text":  "A single line chart of average response time by region.",
+                            "textVi":  "Một biểu đồ đường thể hiện thời gian phản hồi trung bình theo khu vực."
                         },
                         {
                             "id":  "B",
-                            "text":  "A pie chart of total response time contributed by region."
+                            "text":  "A pie chart of total response time contributed by region.",
+                            "textVi":  "Biểu đồ tròn thể hiện tổng thời gian phản hồi đóng góp bởi từng khu vực."
                         },
                         {
                             "id":  "C",
-                            "text":  "A scatter plot of region names against ticket ID number."
+                            "text":  "A scatter plot of region names against ticket ID number.",
+                            "textVi":  "Biểu đồ phân tán giữa tên khu vực và ID ticket."
                         },
                         {
                             "id":  "D",
-                            "text":  "Box plots of response time, one per region, side by side."
+                            "text":  "Box plots of response time, one per region, side by side.",
+                            "textVi":  "Các biểu đồ hộp (box plot) thời gian phản hồi, mỗi khu vực một hộp đặt cạnh nhau."
                         }
                     ],
         "correctAnswers":  [
@@ -10556,7 +10670,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Side-by-side box plots compare medians, interquartile ranges and points beyond the whiskers under a chosen convention. Flagged points are not automatically invalid. Means and pie charts conceal the relevant distributions.",
         "explanationVi":  "Box plot từng vùng cho thấy median, IQR và điểm ngoài whisker theo quy ước. Điểm bị đánh dấu không tự động là dữ liệu sai. Biểu đồ trung bình che độ phân tán; pie chart thể hiện tỷ trọng, không phù hợp so phân phối thời gian.",
         "sourceQuestion":  23,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1899s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1899s",
+        "questionVi":  "Một kỹ sư cần trình bày phân phối thời gian phản hồi đầu tiên khác nhau ra sao giữa năm khu vực hỗ trợ, bao gồm các điểm ngoại lai. Biểu đồ nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-024",
@@ -10569,19 +10684,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "The conclusion is proven, because the satisfaction difference is large and consistent."
+                            "text":  "The conclusion is proven, because the satisfaction difference is large and consistent.",
+                            "textVi":  "Kết luận đã được chứng minh vì chênh lệch mức hài lòng lớn và nhất quán."
                         },
                         {
                             "id":  "B",
-                            "text":  "The chatbot may receive simpler tickets, a confounder; test with a randomized experiment."
+                            "text":  "The chatbot may receive simpler tickets, a confounder; test with a randomized experiment.",
+                            "textVi":  "Chatbot có thể nhận ticket đơn giản hơn, tạo biến gây nhiễu; cần kiểm tra bằng thực nghiệm ngẫu nhiên."
                         },
                         {
                             "id":  "C",
-                            "text":  "The agents should copy the chatbot\u0027s wording, since wording explains the difference."
+                            "text":  "The agents should copy the chatbot\u0027s wording, since wording explains the difference.",
+                            "textVi":  "Nhân viên nên sao chép cách diễn đạt của chatbot vì cách diễn đạt giải thích chênh lệch."
                         },
                         {
                             "id":  "D",
-                            "text":  "The difference must be noise, because chatbots cannot affect customer satisfaction."
+                            "text":  "The difference must be noise, because chatbots cannot affect customer satisfaction.",
+                            "textVi":  "Chênh lệch chắc chắn là nhiễu vì chatbot không thể ảnh hưởng mức hài lòng của khách hàng."
                         }
                     ],
         "correctAnswers":  [
@@ -10590,7 +10709,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Ticket difficulty can affect both assignment and satisfaction, confounding the observational comparison. A properly designed randomized experiment helps estimate the causal effect. Correlation alone does not establish causation.",
         "explanationVi":  "Độ khó ticket có thể ảnh hưởng cả nơi xử lý lẫn satisfaction, tạo confounding. A/B ngẫu nhiên với tiêu chí đủ điều kiện và đo nhất quán giúp ước lượng tác động nhân quả. Chênh lệch quan sát đơn thuần chưa chứng minh chatbot gây kết quả tốt hơn.",
         "sourceQuestion":  24,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1966s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=1966s",
+        "questionVi":  "Ticket do chatbot xử lý có mức hài lòng cao hơn ticket do nhân viên xử lý. Quản lý kết luận chatbot làm tăng mức hài lòng. Phản hồi nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-025",
@@ -10603,19 +10723,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Translate the copies into other languages so they no longer count as duplicates."
+                            "text":  "Translate the copies into other languages so they no longer count as duplicates.",
+                            "textVi":  "Dịch các bản sao sang ngôn ngữ khác để chúng không còn được tính là trùng lặp."
                         },
                         {
                             "id":  "B",
-                            "text":  "Keep every copy, because repeated examples always improve the fine-tuned model."
+                            "text":  "Keep every copy, because repeated examples always improve the fine-tuned model.",
+                            "textVi":  "Giữ mọi bản sao vì ví dụ lặp luôn cải thiện mô hình fine-tune."
                         },
                         {
                             "id":  "C",
-                            "text":  "Deduplicate them, for example with MinHash fuzzy matching, before fine-tuning."
+                            "text":  "Deduplicate them, for example with MinHash fuzzy matching, before fine-tuning.",
+                            "textVi":  "Loại bỏ bản trùng, chẳng hạn bằng so khớp gần đúng MinHash, trước khi fine-tune."
                         },
                         {
                             "id":  "D",
-                            "text":  "Move the copies into the test set so the evaluation includes common conversations."
+                            "text":  "Move the copies into the test set so the evaluation includes common conversations.",
+                            "textVi":  "Chuyển các bản sao sang tập kiểm tra để đánh giá có các hội thoại phổ biến."
                         }
                     ],
         "correctAnswers":  [
@@ -10624,7 +10748,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Fuzzy deduplication reduces near-copy redundancy. Group related duplicates before splitting so they cannot contaminate both training and evaluation sets; validate thresholds to avoid removing useful distinct examples.",
         "explanationVi":  "Fuzzy deduplication như MinHash phát hiện gần trùng, giảm lãng phí và ghi nhớ. Nhóm bản gần trùng trước khi chia để không rơi vào cả train và test; kiểm tra ngưỡng tránh xóa nhầm ví dụ khác nhau có ích. Dịch bản sao không loại bỏ nguồn trùng.",
         "sourceQuestion":  25,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2088s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2088s",
+        "questionVi":  "Một nhóm tập hợp bản ghi chat để fine-tune mô hình hỗ trợ. Nhiều bản gần như là bản sao của cùng một hội thoại mẫu. Nên xử lý chúng thế nào?"
     },
     {
         "id":  "GENL-P08-026",
@@ -10637,19 +10762,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Apply the base model\u0027s own chat template so roles and special tokens match."
+                            "text":  "Apply the base model\u0027s own chat template so roles and special tokens match.",
+                            "textVi":  "Áp dụng chat template của chính mô hình nền để khớp vai trò và special token."
                         },
                         {
                             "id":  "B",
-                            "text":  "Concatenate prompts and responses without separators to save context tokens."
+                            "text":  "Concatenate prompts and responses without separators to save context tokens.",
+                            "textVi":  "Nối prompt và response không có dấu phân cách để tiết kiệm token ngữ cảnh."
                         },
                         {
                             "id":  "C",
-                            "text":  "Use a different model\u0027s tokenizer because it produces fewer tokens per example."
+                            "text":  "Use a different model\u0027s tokenizer because it produces fewer tokens per example.",
+                            "textVi":  "Dùng tokenizer của mô hình khác vì tạo ít token hơn cho mỗi ví dụ."
                         },
                         {
                             "id":  "D",
-                            "text":  "Convert all text to upper case so the tokenizer sees a smaller vocabulary."
+                            "text":  "Convert all text to upper case so the tokenizer sees a smaller vocabulary.",
+                            "textVi":  "Chuyển toàn bộ văn bản sang chữ hoa để tokenizer thấy bộ từ vựng nhỏ hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10658,7 +10787,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Use the target model\u0027s tokenizer and chat template so roles, separators and special tokens match inference. Avoid adding special tokens twice to already formatted data. Arbitrary tokenizer substitution can break the representation.",
         "explanationVi":  "Dùng tokenizer và chat template phù hợp model đích để role, separator và special token nhất quán giữa fine-tuning và inference. Tránh thêm special token hai lần khi tokenize dữ liệu đã áp template. Nối thô hoặc đổi tokenizer tùy ý có thể phá cấu trúc hội thoại.",
         "sourceQuestion":  26,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2169s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2169s",
+        "questionVi":  "Một kỹ sư chuẩn bị dữ liệu tinh chỉnh có giám sát cho mô hình chat. Nên định dạng các cặp prompt–response thế nào?"
     },
     {
         "id":  "GENL-P08-027",
@@ -10671,19 +10801,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Switch the model weights from BF16 to FP32 to stabilize memory."
+                            "text":  "Switch the model weights from BF16 to FP32 to stabilize memory.",
+                            "textVi":  "Chuyển trọng số từ BF16 sang FP32 để ổn định bộ nhớ."
                         },
                         {
                             "id":  "B",
-                            "text":  "Use a micro-batch of 8 with gradient accumulation over 8 steps."
+                            "text":  "Use a micro-batch of 8 with gradient accumulation over 8 steps.",
+                            "textVi":  "Dùng micro-batch 8 và tích lũy gradient qua 8 bước."
                         },
                         {
                             "id":  "C",
-                            "text":  "Raise the learning rate so that fewer examples fit in one batch."
+                            "text":  "Raise the learning rate so that fewer examples fit in one batch.",
+                            "textVi":  "Tăng learning rate để mỗi batch chứa ít ví dụ hơn."
                         },
                         {
                             "id":  "D",
-                            "text":  "Disable checkpoints so the GPU memory is free for larger batches."
+                            "text":  "Disable checkpoints so the GPU memory is free for larger batches.",
+                            "textVi":  "Tắt lưu checkpoint để giải phóng bộ nhớ GPU cho batch lớn hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10692,7 +10826,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "For one GPU, effective batch size is micro-batch size times accumulation steps: 8 times 8 equals 64. Normalize gradients appropriately and update once per cycle. This reduces per-pass activation memory but does not solve every source of OOM or guarantee identical behavior to a physical batch of 64.",
         "explanationVi":  "Với một GPU: effective batch = micro-batch × accumulation steps = 8 × 8 = 64. Chuẩn hóa gradient phù hợp, chỉ optimizer.step sau chu kỳ tích lũy; nhiều GPU nhân thêm world size. Không bảo đảm mọi hiệu ứng giống hệt batch vật lý 64 và không chữa OOM do riêng weights.",
         "sourceQuestion":  27,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2240s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2240s",
+        "questionVi":  "Trên một GPU, quá trình fine-tune hết bộ nhớ với batch vật lý 64, nhưng micro-batch 8 vẫn vừa. Làm thế nào giữ batch hiệu dụng 64 cho mỗi lần cập nhật optimizer?"
     },
     {
         "id":  "GENL-P08-028",
@@ -10705,19 +10840,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Full fine-tuning of every weight in FP32 with the Adam optimizer."
+                            "text":  "Full fine-tuning of every weight in FP32 with the Adam optimizer.",
+                            "textVi":  "Fine-tune toàn bộ trọng số ở FP32 với optimizer Adam."
                         },
                         {
                             "id":  "B",
-                            "text":  "Training a new 13-billion-parameter model from random weights."
+                            "text":  "Training a new 13-billion-parameter model from random weights.",
+                            "textVi":  "Huấn luyện mô hình 13 tỷ tham số mới từ trọng số ngẫu nhiên."
                         },
                         {
                             "id":  "C",
-                            "text":  "Continued pretraining on the entire public web in mixed precision."
+                            "text":  "Continued pretraining on the entire public web in mixed precision.",
+                            "textVi":  "Tiếp tục tiền huấn luyện trên toàn bộ web công khai với độ chính xác hỗn hợp."
                         },
                         {
                             "id":  "D",
-                            "text":  "QLoRA: a 4-bit frozen base model with trainable LoRA adapters."
+                            "text":  "QLoRA: a 4-bit frozen base model with trainable LoRA adapters.",
+                            "textVi":  "QLoRA: mô hình nền 4-bit đóng băng cùng các LoRA adapter có thể huấn luyện."
                         }
                     ],
         "correctAnswers":  [
@@ -10726,7 +10865,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "QLoRA trains low-rank adapters through a frozen 4-bit base model, reducing memory relative to full fine-tuning. Fitting on one GPU still depends on available VRAM, sequence length, activation memory and micro-batch size.",
         "explanationVi":  "QLoRA giữ base model lượng tử hóa 4-bit đóng băng và huấn luyện LoRA adapter, giảm bộ nhớ so full fine-tuning. Vừa một GPU còn phụ thuộc VRAM, context, micro-batch và activation; 13B không tự bảo đảm vừa mọi GPU. FP32/full pretraining cần nhiều tài nguyên hơn.",
         "sourceQuestion":  28,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2317s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2317s",
+        "questionVi":  "Một nhóm cần điều chỉnh mô hình 13 tỷ tham số theo giọng điệu hỗ trợ của mình trên một GPU có bộ nhớ hạn chế. Kỹ thuật nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-029",
@@ -10739,19 +10879,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Data leakage; move the support tickets from the training set into the test set."
+                            "text":  "Data leakage; move the support tickets from the training set into the test set.",
+                            "textVi":  "Rò rỉ dữ liệu; chuyển ticket hỗ trợ từ tập huấn luyện sang tập kiểm tra."
                         },
                         {
                             "id":  "B",
-                            "text":  "Underfitting; train for many more epochs at a much higher learning rate."
+                            "text":  "Underfitting; train for many more epochs at a much higher learning rate.",
+                            "textVi":  "Thiếu khớp; huấn luyện thêm nhiều epoch với learning rate cao hơn nhiều."
                         },
                         {
                             "id":  "C",
-                            "text":  "Catastrophic forgetting; use LoRA, a lower learning rate or mix in general data."
+                            "text":  "Catastrophic forgetting; use LoRA, a lower learning rate or mix in general data.",
+                            "textVi":  "Quên thảm khốc (catastrophic forgetting); dùng LoRA, learning rate thấp hơn hoặc trộn thêm dữ liệu tổng quát."
                         },
                         {
                             "id":  "D",
-                            "text":  "Hallucination; raise the temperature so the model recalls its general skills."
+                            "text":  "Hallucination; raise the temperature so the model recalls its general skills.",
+                            "textVi":  "Ảo giác; tăng temperature để mô hình nhớ lại kỹ năng tổng quát."
                         }
                     ],
         "correctAnswers":  [
@@ -10760,7 +10904,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Loss of general capabilities after narrow adaptation is catastrophic forgetting. Lower learning rates, suitable general-data mixing and parameter-efficient methods can help, but need regression evaluation and do not guarantee prevention.",
         "explanationVi":  "Mất kỹ năng tổng quát sau fine-tuning hẹp là catastrophic forgetting. Learning rate nhỏ, dữ liệu tổng quát trộn có kiểm soát và PEFT như LoRA có thể giảm rủi ro nhưng phải đo regression; LoRA không bảo đảm miễn nhiễm. Temperature không phục hồi trọng số đã thay đổi.",
         "sourceQuestion":  29,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2392s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2392s",
+        "questionVi":  "Sau fine-tuning trên dữ liệu hỗ trợ, mô hình xử lý ticket tốt nhưng mất phần lớn khả năng viết tổng quát. Hiện tượng này là gì và biện pháp nào có ích?"
     },
     {
         "id":  "GENL-P08-030",
@@ -10773,19 +10918,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Let the model rate its own responses and keep only the ones it scores highest."
+                            "text":  "Let the model rate its own responses and keep only the ones it scores highest.",
+                            "textVi":  "Để mô hình tự chấm phản hồi và chỉ giữ các phản hồi được nó chấm cao nhất."
                         },
                         {
                             "id":  "B",
-                            "text":  "Ask each annotator to rate every response on a private 1 to 100 scale they choose."
+                            "text":  "Ask each annotator to rate every response on a private 1 to 100 scale they choose.",
+                            "textVi":  "Yêu cầu mỗi người gán nhãn chấm mọi phản hồi trên thang 1–100 riêng do họ tự chọn."
                         },
                         {
                             "id":  "C",
-                            "text":  "Collect only responses that customers never complained about in the past year."
+                            "text":  "Collect only responses that customers never complained about in the past year.",
+                            "textVi":  "Chỉ thu thập phản hồi không từng bị khách hàng phàn nàn trong năm qua."
                         },
                         {
                             "id":  "D",
-                            "text":  "Show annotators two responses to the same prompt and ask which one is better."
+                            "text":  "Show annotators two responses to the same prompt and ask which one is better.",
+                            "textVi":  "Cho người gán nhãn xem hai phản hồi cho cùng prompt và chọn phản hồi tốt hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10794,7 +10943,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Pairwise judgments for the same prompt are practical preference data for reward modeling and DPO. Use a shared rubric, trained annotators and agreement checks; pairwise comparisons are not universally more reliable without these controls.",
         "explanationVi":  "So sánh cặp hai phản hồi cùng prompt phù hợp thu preference cho reward model/DPO. Cần rubric chung, hướng dẫn annotator và kiểm tra mức đồng thuận; pairwise không tự loại bỏ mọi thiên lệch. Model tự chấm không phải phản hồi con người; không có khiếu nại là tín hiệu thiếu.",
         "sourceQuestion":  30,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2467s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2467s",
+        "questionVi":  "Một nhóm thu thập dữ liệu sở thích của con người để căn chỉnh trợ lý hỗ trợ. Cách thu thập nào đáng tin cậy nhất trong các lựa chọn?"
     },
     {
         "id":  "GENL-P08-031",
@@ -10807,19 +10957,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "To keep the policy close to the SFT model so it doesn\u0027t exploit flaws in the reward model."
+                            "text":  "To keep the policy close to the SFT model so it doesn\u0027t exploit flaws in the reward model.",
+                            "textVi":  "Giữ policy gần mô hình SFT để hạn chế khai thác các điểm yếu của reward model."
                         },
                         {
                             "id":  "B",
-                            "text":  "To make the reward model learn faster by giving it more human comparisons in each batch."
+                            "text":  "To make the reward model learn faster by giving it more human comparisons in each batch.",
+                            "textVi":  "Giúp reward model học nhanh hơn bằng cách thêm nhiều so sánh của con người vào mỗi batch."
                         },
                         {
                             "id":  "C",
-                            "text":  "To compress the policy model so that it fits on a single GPU during the RL training phase."
+                            "text":  "To compress the policy model so that it fits on a single GPU during the RL training phase.",
+                            "textVi":  "Nén mô hình policy để vừa một GPU trong giai đoạn huấn luyện RL."
                         },
                         {
                             "id":  "D",
-                            "text":  "To remove the need for human preference data by measuring divergence from the internet."
+                            "text":  "To remove the need for human preference data by measuring divergence from the internet.",
+                            "textVi":  "Loại bỏ nhu cầu dữ liệu sở thích con người bằng cách đo độ phân kỳ so với Internet."
                         }
                     ],
         "correctAnswers":  [
@@ -10828,7 +10982,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "A KL penalty discourages the policy from drifting far from a reference, often the SFT model, helping limit reward exploitation and capability loss. It does not guarantee prevention of reward hacking, compress the model or replace preference data.",
         "explanationVi":  "KL penalty hạn chế policy đi quá xa reference policy, thường là model sau SFT. Giúp giảm reward hacking và suy giảm chất lượng nhưng không bảo đảm ngăn hết khai thác reward model. Không nén model, bổ sung preference hay thay human feedback.",
         "sourceQuestion":  31,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2539s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2539s",
+        "questionVi":  "Trong RLHF, vì sao thêm khoản phạt KL-divergence khi tối ưu mô hình policy theo reward model?"
     },
     {
         "id":  "GENL-P08-032",
@@ -10841,19 +10996,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Ask both models to rate their own answers and compare the average self-ratings."
+                            "text":  "Ask both models to rate their own answers and compare the average self-ratings.",
+                            "textVi":  "Yêu cầu cả hai mô hình tự chấm câu trả lời và so điểm tự chấm trung bình."
                         },
                         {
                             "id":  "B",
-                            "text":  "LM Evaluation Harness, with the same few-shot setting and prompt format for both."
+                            "text":  "LM Evaluation Harness, with the same few-shot setting and prompt format for both.",
+                            "textVi":  "Dùng LM Evaluation Harness với cùng thiết lập few-shot và định dạng prompt cho cả hai."
                         },
                         {
                             "id":  "C",
-                            "text":  "A custom script for each model, each using its own preferred number of examples."
+                            "text":  "A custom script for each model, each using its own preferred number of examples.",
+                            "textVi":  "Dùng script riêng cho mỗi mô hình, mỗi script có số ví dụ riêng được ưu tiên."
                         },
                         {
                             "id":  "D",
-                            "text":  "Compare training loss values, since lower training loss means higher MMLU scores."
+                            "text":  "Compare training loss values, since lower training loss means higher MMLU scores.",
+                            "textVi":  "So training loss vì training loss thấp hơn nghĩa là điểm MMLU cao hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -10862,7 +11021,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "LM Evaluation Harness supports consistent benchmark evaluation. Hold task versions, few-shot settings, prompt policy, model revisions and seeds fixed where applicable; apply model-appropriate chat templates consistently.",
         "explanationVi":  "LM Evaluation Harness giúp chạy benchmark nhất quán. Cố định dataset/task version, few-shot count, prompt policy, tokenizer/model revision và seed; dùng chat template phù hợp một cách nhất quán. Training loss hay self-rating không thay điểm MMLU/HellaSwag.",
         "sourceQuestion":  32,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2609s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2609s",
+        "questionVi":  "Một kỹ sư muốn có điểm số so sánh được giữa mô hình nền và mô hình fine-tune trên MMLU và HellaSwag. Công cụ và cách làm nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-033",
@@ -10875,19 +11035,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Swap the order of answers and average the results, then check against human ratings."
+                            "text":  "Swap the order of answers and average the results, then check against human ratings.",
+                            "textVi":  "Đảo thứ tự đáp án và lấy trung bình kết quả, rồi đối chiếu với đánh giá con người."
                         },
                         {
                             "id":  "B",
-                            "text":  "Raise the judge\u0027s temperature so that it picks the first answer less often by chance."
+                            "text":  "Raise the judge\u0027s temperature so that it picks the first answer less often by chance.",
+                            "textVi":  "Tăng temperature của giám khảo để xác suất tình cờ chọn đáp án đầu giảm đi."
                         },
                         {
                             "id":  "C",
-                            "text":  "Always place the variant they expect to win first so the judge confirms the result."
+                            "text":  "Always place the variant they expect to win first so the judge confirms the result.",
+                            "textVi":  "Luôn đặt biến thể được kỳ vọng thắng lên trước để giám khảo xác nhận kết quả."
                         },
                         {
                             "id":  "D",
-                            "text":  "Stop using any evaluation, since automated judges can never provide useful signals."
+                            "text":  "Stop using any evaluation, since automated judges can never provide useful signals.",
+                            "textVi":  "Dừng mọi đánh giá vì giám khảo tự động không bao giờ cho tín hiệu hữu ích."
                         }
                     ],
         "correctAnswers":  [
@@ -10896,7 +11060,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Swap answer order, aggregate judgments and compare a sample with human ratings to detect and reduce position bias. Keep a fixed rubric and inspect disagreements. Increasing temperature adds noise rather than reliably removing bias.",
         "explanationVi":  "Đảo thứ tự cặp đáp án, tổng hợp kết quả và đối chiếu đánh giá con người giúp phát hiện/giảm position bias. Cần rubric cố định và theo dõi bất đồng. Tăng temperature chỉ thêm nhiễu; cố đặt model mong muốn ở trước làm lệch phép so sánh.",
         "sourceQuestion":  33,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2687s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2687s",
+        "questionVi":  "Một nhóm dùng LLM làm giám khảo để so hai biến thể chatbot. Giám khảo thiên về đáp án được đưa ra trước. Nhóm nên làm gì?"
     },
     {
         "id":  "GENL-P08-034",
@@ -10909,19 +11074,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Changing the random seed between runs so that each result looks a bit different."
+                            "text":  "Changing the random seed between runs so that each result looks a bit different.",
+                            "textVi":  "Đổi random seed giữa các lần chạy để mỗi kết quả trông khác nhau một chút."
                         },
                         {
                             "id":  "B",
-                            "text":  "Logging only the final answer quality score and deleting the per-run configs."
+                            "text":  "Logging only the final answer quality score and deleting the per-run configs.",
+                            "textVi":  "Chỉ lưu điểm chất lượng cuối và xóa cấu hình từng lần chạy."
                         },
                         {
                             "id":  "C",
-                            "text":  "Running the experiment on a smaller evaluation set to make the results faster."
+                            "text":  "Running the experiment on a smaller evaluation set to make the results faster.",
+                            "textVi":  "Chạy trên tập đánh giá nhỏ hơn để có kết quả nhanh hơn."
                         },
                         {
                             "id":  "D",
-                            "text":  "Changing one variable at a time against a fixed baseline, or running an ablation."
+                            "text":  "Changing one variable at a time against a fixed baseline, or running an ablation.",
+                            "textVi":  "Thay từng biến so với baseline cố định hoặc làm thí nghiệm loại bỏ thành phần (ablation)."
                         }
                     ],
         "correctAnswers":  [
@@ -10930,7 +11099,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Change one variable at a time or ablate components against a fixed baseline to isolate contributions. Keep the evaluation set and relevant conditions fixed, record configurations and use repeated runs when needed to measure variability.",
         "explanationVi":  "Đổi từng biến so baseline hoặc làm ablation giúp tách đóng góp reranker, chunk size và prompt. Giữ cùng tập đánh giá, điều kiện tải và seed khi có thể, lưu cấu hình; nhiều lần chạy giúp đo biến thiên. Đổi nhiều yếu tố cùng lúc chỉ cho biết cả bundle cải thiện.",
         "sourceQuestion":  34,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2763s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2763s",
+        "questionVi":  "Một kỹ sư đồng thời thử reranker mới, chunk size mới và prompt mới, rồi thấy chất lượng trả lời tăng. Thực hành thực nghiệm nào đã bị bỏ qua?"
     },
     {
         "id":  "GENL-P08-035",
@@ -10943,19 +11113,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Total tokens generated per day across all users of the support chatbot."
+                            "text":  "Total tokens generated per day across all users of the support chatbot.",
+                            "textVi":  "Tổng số token sinh mỗi ngày cho tất cả người dùng chatbot."
                         },
                         {
                             "id":  "B",
-                            "text":  "The training loss recorded at the final step of the fine-tuning job."
+                            "text":  "The training loss recorded at the final step of the fine-tuning job.",
+                            "textVi":  "Training loss tại bước cuối của tác vụ fine-tuning."
                         },
                         {
                             "id":  "C",
-                            "text":  "Time to first token (TTFT) at the expected number of concurrent users."
+                            "text":  "Time to first token (TTFT) at the expected number of concurrent users.",
+                            "textVi":  "Thời gian đến token đầu tiên (TTFT) ở số người dùng đồng thời dự kiến."
                         },
                         {
                             "id":  "D",
-                            "text":  "The number of parameters in the model divided by the number of GPUs."
+                            "text":  "The number of parameters in the model divided by the number of GPUs.",
+                            "textVi":  "Số tham số mô hình chia cho số GPU."
                         }
                     ],
         "correctAnswers":  [
@@ -10964,7 +11138,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "TTFT measures the delay from request submission until the first token. Measure it at realistic concurrency and inspect latency percentiles. Total daily tokens and training loss do not measure initial response delay.",
         "explanationVi":  "TTFT đo từ gửi yêu cầu đến token đầu tiên. Đo dưới tải đồng thời dự kiến và xem p50/p95; tổng thời gian sinh hay token/ngày không trực tiếp đo cảm giác chờ bắt đầu. Tách queue, network và prefill để chẩn đoán.",
         "sourceQuestion":  35,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2836s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2836s",
+        "questionVi":  "Người dùng phàn nàn chatbot hỗ trợ bắt đầu trả lời chậm, dù tổng thời gian sinh vẫn chấp nhận được. Nên đo chỉ số nào?"
     },
     {
         "id":  "GENL-P08-036",
@@ -10977,19 +11152,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Save only a Python pickle of the training loop so any runtime can replay it."
+                            "text":  "Save only a Python pickle of the training loop so any runtime can replay it.",
+                            "textVi":  "Chỉ lưu Python pickle của vòng lặp huấn luyện để runtime nào cũng có thể chạy lại."
                         },
                         {
                             "id":  "B",
-                            "text":  "Export the model to ONNX, an open exchange format that TensorRT can import."
+                            "text":  "Export the model to ONNX, an open exchange format that TensorRT can import.",
+                            "textVi":  "Xuất mô hình sang ONNX, định dạng trao đổi mở mà TensorRT có thể nhập."
                         },
                         {
                             "id":  "C",
-                            "text":  "Keep the model in a notebook and copy the cells to each runtime when needed."
+                            "text":  "Keep the model in a notebook and copy the cells to each runtime when needed.",
+                            "textVi":  "Giữ mô hình trong notebook và chép các cell sang từng runtime khi cần."
                         },
                         {
                             "id":  "D",
-                            "text":  "Store the weights in a spreadsheet so that any tool can read the parameters."
+                            "text":  "Store the weights in a spreadsheet so that any tool can read the parameters.",
+                            "textVi":  "Lưu trọng số trong bảng tính để mọi công cụ có thể đọc tham số."
                         }
                     ],
         "correctAnswers":  [
@@ -10998,7 +11177,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "ONNX represents a model graph for exchange between compatible tools. TensorRT import depends on supported operators, opsets and shapes; verify numerical quality after conversion. The format does not guarantee universal execution or equal speed.",
         "explanationVi":  "ONNX là định dạng trao đổi đồ thị giữa framework/runtime. TensorRT nhập đồ thị và operator được hỗ trợ; kiểm tra opset, dynamic shape, precision và kết quả sau chuyển đổi. Không bảo đảm mọi model chạy ở mọi runtime hoặc tốc độ giống nhau.",
         "sourceQuestion":  36,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2911s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=2911s",
+        "questionVi":  "Một nhóm phải chọn định dạng mô hình có thể xuất từ PyTorch và chạy với nhiều runtime, bao gồm TensorRT. Lựa chọn nào hỗ trợ tính di động tốt nhất?"
     },
     {
         "id":  "GENL-P08-037",
@@ -11011,19 +11191,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "An NVIDIA NIM microservice for that model, run as a container on the GPUs."
+                            "text":  "An NVIDIA NIM microservice for that model, run as a container on the GPUs.",
+                            "textVi":  "Microservice NVIDIA NIM cho mô hình đó, chạy dưới dạng container trên GPU."
                         },
                         {
                             "id":  "B",
-                            "text":  "A custom CUDA server written from scratch to host the model on its own GPUs."
+                            "text":  "A custom CUDA server written from scratch to host the model on its own GPUs.",
+                            "textVi":  "Máy chủ CUDA tùy chỉnh viết từ đầu để phục vụ mô hình trên GPU của nhóm."
                         },
                         {
                             "id":  "C",
-                            "text":  "RAPIDS cuML, which hosts language models as scikit-learn style estimators."
+                            "text":  "RAPIDS cuML, which hosts language models as scikit-learn style estimators.",
+                            "textVi":  "RAPIDS cuML, phục vụ mô hình ngôn ngữ dưới dạng estimator kiểu scikit-learn."
                         },
                         {
                             "id":  "D",
-                            "text":  "NeMo Curator, configured to serve the model behind an OpenAI-compatible API."
+                            "text":  "NeMo Curator, configured to serve the model behind an OpenAI-compatible API.",
+                            "textVi":  "NeMo Curator, được cấu hình để phục vụ mô hình qua API tương thích OpenAI."
                         }
                     ],
         "correctAnswers":  [
@@ -11032,7 +11216,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "For a supported model and compatible hardware, a NIM container provides a packaged inference service and compatible APIs. Check profile, memory and access requirements; deployment time depends on the environment.",
         "explanationVi":  "NIM cho model được hỗ trợ đóng gói inference service và API tương thích OpenAI, phù hợp triển khai nhanh. Xác nhận profile, GPU, bộ nhớ, quyền tải và cấu hình; không bảo đảm triển khai trong ngày ở mọi môi trường. Curator chuẩn bị dữ liệu, cuML phục vụ ML truyền thống.",
         "sourceQuestion":  37,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3019s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3019s",
+        "questionVi":  "Một nhóm muốn có endpoint Llama được tối ưu và hỗ trợ, API tương thích OpenAI, chạy trên GPU của mình trong một ngày. Thành phần nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-038",
@@ -11045,19 +11230,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "About 70 GB, because each parameter takes 1 byte in FP16."
+                            "text":  "About 70 GB, because each parameter takes 1 byte in FP16.",
+                            "textVi":  "Khoảng 70 GB vì mỗi tham số chiếm 1 byte ở FP16."
                         },
                         {
                             "id":  "B",
-                            "text":  "About 280 GB, because each parameter takes 4 bytes in FP16."
+                            "text":  "About 280 GB, because each parameter takes 4 bytes in FP16.",
+                            "textVi":  "Khoảng 280 GB vì mỗi tham số chiếm 4 byte ở FP16."
                         },
                         {
                             "id":  "C",
-                            "text":  "About 140 GB, because each parameter takes 2 bytes in FP16."
+                            "text":  "About 140 GB, because each parameter takes 2 bytes in FP16.",
+                            "textVi":  "Khoảng 140 GB vì mỗi tham số chiếm 2 byte ở FP16."
                         },
                         {
                             "id":  "D",
-                            "text":  "About 35 GB, because FP16 stores two parameters in a byte."
+                            "text":  "About 35 GB, because FP16 stores two parameters in a byte.",
+                            "textVi":  "Khoảng 35 GB vì FP16 lưu hai tham số trong một byte."
                         }
                     ],
         "correctAnswers":  [
@@ -11066,7 +11255,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "FP16 weights use 2 bytes per parameter: 70 billion times 2 is 140 billion bytes, or about 140 decimal GB (130.4 GiB). KV cache, activations, workspace and runtime overhead need additional memory.",
         "explanationVi":  "70 × 10^9 tham số × 2 byte/tham số = 140 × 10^9 byte, khoảng 140 GB thập phân hoặc 130,4 GiB. Chỉ gồm weights FP16; cần thêm KV cache, activation, workspace và runtime overhead. Không dùng con số này làm tổng VRAM triển khai.",
         "sourceQuestion":  38,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3098s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3098s",
+        "questionVi":  "Một mô hình 70 tỷ tham số phải được phục vụ ở FP16. Chỉ riêng trọng số cần khoảng bao nhiêu bộ nhớ GPU?"
     },
     {
         "id":  "GENL-P08-039",
@@ -11079,19 +11269,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "spaCy, which loads ONNX, PyTorch and TensorRT-LLM in one pipeline."
+                            "text":  "spaCy, which loads ONNX, PyTorch and TensorRT-LLM in one pipeline.",
+                            "textVi":  "spaCy, nạp ONNX, PyTorch và TensorRT-LLM trong một pipeline."
                         },
                         {
                             "id":  "B",
-                            "text":  "NeMo Guardrails, which hosts all three models as safety rails."
+                            "text":  "NeMo Guardrails, which hosts all three models as safety rails.",
+                            "textVi":  "NeMo Guardrails, phục vụ cả ba mô hình dưới dạng safety rail."
                         },
                         {
                             "id":  "C",
-                            "text":  "Weights and Biases, which serves models directly from logged runs."
+                            "text":  "Weights and Biases, which serves models directly from logged runs.",
+                            "textVi":  "Weights and Biases, phục vụ mô hình trực tiếp từ các lần chạy đã ghi lại."
                         },
                         {
                             "id":  "D",
-                            "text":  "Triton Inference Server, which runs multiple framework backends."
+                            "text":  "Triton Inference Server, which runs multiple framework backends.",
+                            "textVi":  "Triton Inference Server, chạy nhiều backend framework."
                         }
                     ],
         "correctAnswers":  [
@@ -11100,7 +11294,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Triton supports multiple framework backends when installed and configured appropriately, including ONNX Runtime, PyTorch and TensorRT-LLM. Models need backend-compatible artifacts and configuration; the server does not automatically convert arbitrary models.",
         "explanationVi":  "Triton có nhiều backend như ONNX Runtime, PyTorch, TensorRT-LLM khi cài/cấu hình tương thích. Mỗi model cần artifact và cấu hình phù hợp; server không tự chuyển đổi mọi model. Guardrails kiểm soát tương tác; công cụ theo dõi experiment không thay serving stack.",
         "sourceQuestion":  39,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3176s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3176s",
+        "questionVi":  "Một nhóm phục vụ bộ phân loại ý định ONNX, reranker PyTorch và mô hình TensorRT-LLM, muốn dùng một inference server cho cả ba. Thành phần nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-040",
@@ -11113,19 +11308,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Increase the temperature so the model explores beyond the retrieved manual chunks."
+                            "text":  "Increase the temperature so the model explores beyond the retrieved manual chunks.",
+                            "textVi":  "Tăng temperature để mô hình khám phá ngoài các đoạn tài liệu được truy xuất."
                         },
                         {
                             "id":  "B",
-                            "text":  "Instruct the model to answer only from the context and to say when it doesn\u0027t know."
+                            "text":  "Instruct the model to answer only from the context and to say when it doesn\u0027t know.",
+                            "textVi":  "Chỉ dẫn mô hình chỉ trả lời từ ngữ cảnh và nói rõ khi không biết."
                         },
                         {
                             "id":  "C",
-                            "text":  "Remove the retrieved context from the prompt so the model relies on its own training."
+                            "text":  "Remove the retrieved context from the prompt so the model relies on its own training.",
+                            "textVi":  "Bỏ ngữ cảnh truy xuất khỏi prompt để mô hình chỉ dựa vào kiến thức đã huấn luyện."
                         },
                         {
                             "id":  "D",
-                            "text":  "Retrieve fewer chunks per question so the model has less context to choose from."
+                            "text":  "Retrieve fewer chunks per question so the model has less context to choose from.",
+                            "textVi":  "Truy xuất ít chunk hơn cho mỗi câu hỏi để mô hình có ít ngữ cảnh lựa chọn hơn."
                         }
                     ],
         "correctAnswers":  [
@@ -11134,7 +11333,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Context-only instructions plus an explicit insufficient-evidence response reduce unsupported answers. They do not guarantee grounding; evaluate retrieval, citation support and resistance to injected instructions.",
         "explanationVi":  "Chỉ dẫn trả lời theo context và cho phép nói không đủ thông tin giúp giảm câu trả lời thiếu căn cứ. Vẫn cần đánh giá retrieval, dẫn nguồn và chống prompt injection; chỉ dẫn không bảo đảm loại bỏ hallucination. Bỏ context hoặc tăng temperature không khắc phục thiếu bằng chứng.",
         "sourceQuestion":  40,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3252s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3252s",
+        "questionVi":  "Một chatbot RAG đôi khi trả lời bằng kiến thức tổng quát khi tài liệu truy xuất không có đáp án. Thay đổi nào giúp giảm điều này tốt nhất?"
     },
     {
         "id":  "GENL-P08-041",
@@ -11147,19 +11347,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "The temperature is too low, so the model cannot recall earlier messages."
+                            "text":  "The temperature is too low, so the model cannot recall earlier messages.",
+                            "textVi":  "Temperature quá thấp nên mô hình không nhớ lại tin nhắn trước."
                         },
                         {
                             "id":  "B",
-                            "text":  "The embedding model was changed, so earlier messages were re-embedded."
+                            "text":  "The embedding model was changed, so earlier messages were re-embedded.",
+                            "textVi":  "Mô hình embedding đã thay đổi nên tin nhắn trước được nhúng lại."
                         },
                         {
                             "id":  "C",
-                            "text":  "The history sent with each request was trimmed to fit the context window."
+                            "text":  "The history sent with each request was trimmed to fit the context window.",
+                            "textVi":  "Lịch sử gửi cùng từng yêu cầu đã bị cắt bớt để vừa cửa sổ ngữ cảnh."
                         },
                         {
                             "id":  "D",
-                            "text":  "The model updates its weights during the chat and overwrites older turns."
+                            "text":  "The model updates its weights during the chat and overwrites older turns.",
+                            "textVi":  "Mô hình cập nhật trọng số trong khi chat và ghi đè các lượt cũ."
                         }
                     ],
         "correctAnswers":  [
@@ -11168,7 +11372,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "In a basic chatbot, the application supplies conversation state. Trimming or summarizing history to fit the context window can lose earlier details. Ordinary inference does not update model weights, and temperature is not a memory setting.",
         "explanationVi":  "Trong chatbot cơ bản, ứng dụng phải cung cấp lại lịch sử hoặc quản lý trạng thái. Lịch sử bị cắt/tóm tắt để vừa context có thể mất chi tiết cũ. Temperature không điều khiển bộ nhớ và inference thông thường không cập nhật weights từ hội thoại.",
         "sourceQuestion":  41,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3324s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3324s",
+        "questionVi":  "Một chatbot hỗ trợ quên chi tiết người dùng đã cung cấp ở đầu hội thoại dài. Nguyên nhân nào có khả năng cao nhất?"
     },
     {
         "id":  "GENL-P08-042",
@@ -11181,19 +11386,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Rewrite the application in C++ because NIM accepts only gRPC binary calls."
+                            "text":  "Rewrite the application in C++ because NIM accepts only gRPC binary calls.",
+                            "textVi":  "Viết lại ứng dụng bằng C++ vì NIM chỉ nhận lời gọi nhị phân gRPC."
                         },
                         {
                             "id":  "B",
-                            "text":  "Point the client\u0027s base URL at the NIM endpoint and set the NIM model name."
+                            "text":  "Point the client\u0027s base URL at the NIM endpoint and set the NIM model name.",
+                            "textVi":  "Trỏ base URL của client đến endpoint NIM và đặt tên mô hình NIM."
                         },
                         {
                             "id":  "C",
-                            "text":  "Retrain the model locally so that NIM can load the application\u0027s weights."
+                            "text":  "Retrain the model locally so that NIM can load the application\u0027s weights.",
+                            "textVi":  "Huấn luyện lại mô hình cục bộ để NIM có thể nạp trọng số ứng dụng."
                         },
                         {
                             "id":  "D",
-                            "text":  "Replace the client with spaCy, which is the only library that can call NIM."
+                            "text":  "Replace the client with spaCy, which is the only library that can call NIM.",
+                            "textVi":  "Thay client bằng spaCy vì đây là thư viện duy nhất gọi được NIM."
                         }
                     ],
         "correctAnswers":  [
@@ -11202,7 +11411,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Given the stated compatibility and authentication assumptions, update the client base URL and requested model name. In a real migration also verify supported fields, streaming, tool calling, schemas, authentication and TLS.",
         "explanationVi":  "Nếu NIM hỗ trợ API/parameter ứng dụng dùng, thường đổi base_url và model là thay đổi chính. Kiểm tra authentication, TLS, schema, streaming, tool calling và tham số hỗ trợ; không khẳng định tương thích mọi API. Không cần retrain để đổi endpoint.",
         "sourceQuestion":  42,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3396s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3396s",
+        "questionVi":  "Một ứng dụng dùng API chat completion tương thích OpenAI. NIM tự lưu trữ đích hỗ trợ cùng các trường yêu cầu, và xác thực đã được cấu hình. Thay đổi chính tối thiểu ở client là gì?"
     },
     {
         "id":  "GENL-P08-043",
@@ -11215,19 +11425,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "In-flight (continuous) batching, which adds new requests as others finish."
+                            "text":  "In-flight (continuous) batching, which adds new requests as others finish.",
+                            "textVi":  "In-flight batching (continuous batching), thêm yêu cầu mới khi các yêu cầu khác hoàn thành."
                         },
                         {
                             "id":  "B",
-                            "text":  "Static batching with a larger fixed batch size and a longer waiting timeout."
+                            "text":  "Static batching with a larger fixed batch size and a longer waiting timeout.",
+                            "textVi":  "Static batching với batch cố định lớn hơn và thời gian chờ gom batch dài hơn."
                         },
                         {
                             "id":  "C",
-                            "text":  "Serving one request at a time so that no request ever waits for another."
+                            "text":  "Serving one request at a time so that no request ever waits for another.",
+                            "textVi":  "Phục vụ từng yêu cầu một để không yêu cầu nào chờ yêu cầu khác."
                         },
                         {
                             "id":  "D",
-                            "text":  "Disabling the KV cache so that every token is recomputed in every request."
+                            "text":  "Disabling the KV cache so that every token is recomputed in every request.",
+                            "textVi":  "Tắt KV cache để tính lại mọi token trong mọi yêu cầu."
                         }
                     ],
         "correctAnswers":  [
@@ -11236,7 +11450,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Continuous batching schedules new requests as others complete, reducing idle batch slots in this scenario. Measure throughput and latency under representative load; low utilization can also arise from CPU or I/O bottlenecks.",
         "explanationVi":  "Continuous/in-flight batching thêm request mới khi request khác kết thúc, giảm khoảng trống so batch cố định trong tình huống này. Đo throughput và latency dưới tải đại diện; utilization thấp cũng có thể do CPU/I/O. Tắt KV cache gây tính lại, không giải quyết scheduling.",
         "sourceQuestion":  43,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3471s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3471s",
+        "questionVi":  "Một endpoint LLM có mức sử dụng GPU thấp vì các yêu cầu dài ngắn khác nhau phải chờ cả batch kết thúc. Kỹ thuật phục vụ nào giải quyết tình huống này?"
     },
     {
         "id":  "GENL-P08-044",
@@ -11249,19 +11464,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Convert the weights to FP32 so that each value uses more precise bits on the GPU."
+                            "text":  "Convert the weights to FP32 so that each value uses more precise bits on the GPU.",
+                            "textVi":  "Đổi trọng số sang FP32 để mỗi giá trị dùng nhiều bit chính xác hơn trên GPU."
                         },
                         {
                             "id":  "B",
-                            "text":  "Turn off streaming so that each response is returned in a single larger block."
+                            "text":  "Turn off streaming so that each response is returned in a single larger block.",
+                            "textVi":  "Tắt streaming để mỗi phản hồi được trả về trong một khối lớn."
                         },
                         {
                             "id":  "C",
-                            "text":  "Raise the maximum context length so more requests are packed into each batch."
+                            "text":  "Raise the maximum context length so more requests are packed into each batch.",
+                            "textVi":  "Tăng context length tối đa để đưa nhiều yêu cầu hơn vào từng batch."
                         },
                         {
                             "id":  "D",
-                            "text":  "Quantize to FP8 or INT4 with TensorRT-LLM and re-check accuracy on an eval set."
+                            "text":  "Quantize to FP8 or INT4 with TensorRT-LLM and re-check accuracy on an eval set.",
+                            "textVi":  "Lượng tử hóa sang FP8 hoặc INT4 bằng TensorRT-LLM và đánh giá lại độ chính xác trên tập đánh giá."
                         }
                     ],
         "correctAnswers":  [
@@ -11270,7 +11489,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Supported lower-precision formats can reduce weight memory and bandwidth demand. Re-evaluate quality, latency, throughput and total memory on compatible hardware and backends. KV cache and workspace remain separate memory costs.",
         "explanationVi":  "Precision thấp như FP8/INT4 có thể giảm bộ nhớ weights và băng thông; cần GPU/backend/model hỗ trợ và đánh giá lại chất lượng. Đo latency, throughput và tổng VRAM vì KV cache/workspace cũng đáng kể. FP32 tăng bộ nhớ; context dài thường tăng cache.",
         "sourceQuestion":  44,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3550s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3550s",
+        "questionVi":  "Một nhóm phục vụ mô hình ở FP16, cần giảm bộ nhớ và chi phí nhưng giữ độ chính xác chấp nhận được. Nên thử bước nào?"
     },
     {
         "id":  "GENL-P08-045",
@@ -11283,19 +11503,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Prefill determines time to first token; decode determines inter-token delay."
+                            "text":  "Prefill determines time to first token; decode determines inter-token delay.",
+                            "textVi":  "Prefill quyết định thời gian đến token đầu tiên; decode quyết định độ trễ giữa các token."
                         },
                         {
                             "id":  "B",
-                            "text":  "Decode determines time to first token; prefill determines inter-token delay."
+                            "text":  "Decode determines time to first token; prefill determines inter-token delay.",
+                            "textVi":  "Decode quyết định thời gian đến token đầu tiên; prefill quyết định độ trễ giữa các token."
                         },
                         {
                             "id":  "C",
-                            "text":  "Embedding lookup determines both, because it runs once for every output token."
+                            "text":  "Embedding lookup determines both, because it runs once for every output token.",
+                            "textVi":  "Tra cứu embedding quyết định cả hai vì chạy một lần cho mỗi token đầu ra."
                         },
                         {
                             "id":  "D",
-                            "text":  "Tokenization determines both, because the GPU waits for the tokenizer each time."
+                            "text":  "Tokenization determines both, because the GPU waits for the tokenizer each time.",
+                            "textVi":  "Tokenization quyết định cả hai vì GPU chờ tokenizer mỗi lần."
                         }
                     ],
         "correctAnswers":  [
@@ -11304,7 +11528,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Prefill processes the prompt and contributes strongly to model-side TTFT; decode generates subsequent tokens and influences inter-token latency. End-to-end TTFT also includes queuing, networking and tokenization. Decode bottlenecks vary with workload and hardware.",
         "explanationVi":  "Khi chi phí ngoài model tương đương, prefill xử lý prompt và ảnh hưởng TTFT, decode sinh token tiếp theo và ảnh hưởng inter-token latency. TTFT end-to-end còn queue, network và tokenization; decode có thể bị giới hạn băng thông hoặc compute tùy workload/hardware.",
         "sourceQuestion":  45,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3632s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3632s",
+        "questionVi":  "Trong suy luận LLM, giai đoạn nào chủ yếu quyết định thời gian đến token đầu tiên và giai đoạn nào chủ yếu quyết định độ trễ giữa các token tiếp theo?"
     },
     {
         "id":  "GENL-P08-046",
@@ -11317,19 +11542,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "In a Weights and Biases project that Triton downloads at each call."
+                            "text":  "In a Weights and Biases project that Triton downloads at each call.",
+                            "textVi":  "Trong dự án Weights and Biases mà Triton tải xuống ở mỗi lần gọi."
                         },
                         {
                             "id":  "B",
-                            "text":  "Inside a Python notebook that Triton runs from top to bottom."
+                            "text":  "Inside a Python notebook that Triton runs from top to bottom.",
+                            "textVi":  "Trong notebook Python mà Triton chạy từ đầu đến cuối."
                         },
                         {
                             "id":  "C",
-                            "text":  "In a model repository, using numbered model-version directories and a model-level config.pbtxt when explicit configuration is required."
+                            "text":  "In a model repository, using numbered model-version directories and a model-level config.pbtxt when explicit configuration is required.",
+                            "textVi":  "Trong model repository, dùng thư mục phiên bản mô hình dạng số và config.pbtxt ở cấp mô hình khi cần cấu hình tường minh."
                         },
                         {
                             "id":  "D",
-                            "text":  "In a vector database, with each layer stored as an embedding row."
+                            "text":  "In a vector database, with each layer stored as an embedding row.",
+                            "textVi":  "Trong cơ sở dữ liệu vector, mỗi layer lưu thành một hàng embedding."
                         }
                     ],
         "correctAnswers":  [
@@ -11338,7 +11567,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Triton loads artifacts from a model repository with numbered version subdirectories. A model-level config.pbtxt specifies configuration when needed; some backends can auto-generate supported minimal configuration, so hand-written configuration is not universally mandatory.",
         "explanationVi":  "Triton dùng model repository, thường mỗi model có thư mục tên model, thư mục version dạng số và config.pbtxt ở cấp model. Một số backend tự sinh cấu hình tối thiểu, nên config không luôn bắt buộc viết tay. Không lưu weights dưới dạng hàng embedding hay notebook chạy tuần tự.",
         "sourceQuestion":  46,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3704s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3704s",
+        "questionVi":  "Một nhóm triển khai mô hình bằng Triton Inference Server. Triton yêu cầu đặt tệp mô hình và cấu hình ở đâu?"
     },
     {
         "id":  "GENL-P08-047",
@@ -11351,19 +11581,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "scikit-learn\u0027s metrics module, which collects utilization from each GPU."
+                            "text":  "scikit-learn\u0027s metrics module, which collects utilization from each GPU.",
+                            "textVi":  "Module metrics của scikit-learn, thu thập mức sử dụng từng GPU."
                         },
                         {
                             "id":  "B",
-                            "text":  "NVIDIA DCGM with its exporter, which publishes GPU metrics for Prometheus."
+                            "text":  "NVIDIA DCGM with its exporter, which publishes GPU metrics for Prometheus.",
+                            "textVi":  "NVIDIA DCGM cùng exporter, công bố số liệu GPU cho Prometheus."
                         },
                         {
                             "id":  "C",
-                            "text":  "The LoRA rank setting, which reports GPU temperature during model serving."
+                            "text":  "The LoRA rank setting, which reports GPU temperature during model serving.",
+                            "textVi":  "Thiết lập rank của LoRA, báo nhiệt độ GPU khi phục vụ mô hình."
                         },
                         {
                             "id":  "D",
-                            "text":  "spaCy\u0027s pipeline profiler, which records GPU memory for every inference call."
+                            "text":  "spaCy\u0027s pipeline profiler, which records GPU memory for every inference call.",
+                            "textVi":  "Pipeline profiler của spaCy, ghi lại bộ nhớ GPU cho mỗi lần suy luận."
                         }
                     ],
         "correctAnswers":  [
@@ -11372,7 +11606,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "DCGM Exporter exposes supported GPU telemetry for Prometheus, including utilization, memory and temperature. Configure metrics and scraping appropriately. LoRA rank and model-scoring libraries are not fleet hardware monitors.",
         "explanationVi":  "DCGM Exporter công bố telemetry GPU cho Prometheus, theo dõi utilization, bộ nhớ và nhiệt độ trên thiết bị hỗ trợ. Cần cấu hình exporter, metric và scrape phù hợp; LoRA rank và scikit-learn metrics không phải giám sát phần cứng.",
         "sourceQuestion":  47,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3779s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3779s",
+        "questionVi":  "Một kỹ sư cần theo dõi mức sử dụng GPU, bộ nhớ và nhiệt độ cho nhiều inference server trong Prometheus. Nên dùng công cụ nào?"
     },
     {
         "id":  "GENL-P08-048",
@@ -11385,19 +11620,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "A higher LLM temperature, which makes the chatbot mention products more often."
+                            "text":  "A higher LLM temperature, which makes the chatbot mention products more often.",
+                            "textVi":  "Temperature LLM cao hơn để chatbot đề cập sản phẩm thường xuyên hơn."
                         },
                         {
                             "id":  "B",
-                            "text":  "A larger embedding dimension, so the job cannot silently skip new documents."
+                            "text":  "A larger embedding dimension, so the job cannot silently skip new documents.",
+                            "textVi":  "Embedding có số chiều lớn hơn để tác vụ không thể âm thầm bỏ qua tài liệu mới."
                         },
                         {
                             "id":  "C",
-                            "text":  "Disabling the job\u0027s logs, so that only successful runs are kept for review."
+                            "text":  "Disabling the job\u0027s logs, so that only successful runs are kept for review.",
+                            "textVi":  "Tắt log tác vụ để chỉ giữ các lần chạy thành công cho việc xem xét."
                         },
                         {
                             "id":  "D",
-                            "text":  "Checks on row counts and new-document counts per run, with an alert on sudden drops."
+                            "text":  "Checks on row counts and new-document counts per run, with an alert on sudden drops.",
+                            "textVi":  "Kiểm tra số hàng và số tài liệu mới mỗi lần chạy, cảnh báo khi giảm đột ngột."
                         }
                     ],
         "correctAnswers":  [
@@ -11406,7 +11645,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Track expected versus actual new-document and chunk/vector counts, successful upserts and freshness watermarks with anomaly alerts. Complement counts with content checks and retrieval probes against the serving index; successful job exit status is insufficient.",
         "explanationVi":  "Theo dõi document mới/đã xử lý, chunk/vector upsert thành công và watermark độ mới, cảnh báo khi lệch dự kiến. Count phát hiện bỏ sót nhưng chưa bảo đảm nội dung đúng; bổ sung truy vấn kiểm tra index phục vụ. Job exit code thành công không đủ.",
         "sourceQuestion":  48,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3859s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3859s",
+        "questionVi":  "Tác vụ hằng đêm thêm bài hỗ trợ mới vào chỉ mục RAG. Một đêm tác vụ báo thành công nhưng thiếu câu trả lời về sản phẩm mới. Cách giám sát nào có thể phát hiện tình trạng này?"
     },
     {
         "id":  "GENL-P08-049",
@@ -11419,19 +11659,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Use timeouts and retries with exponential backoff, and keep the API key out of code."
+                            "text":  "Use timeouts and retries with exponential backoff, and keep the API key out of code.",
+                            "textVi":  "Dùng timeout và retry với thời gian chờ tăng theo hàm mũ (exponential backoff), đồng thời không để API key trong mã."
                         },
                         {
                             "id":  "B",
-                            "text":  "Catch every exception silently so that the script never stops on a failed request."
+                            "text":  "Catch every exception silently so that the script never stops on a failed request.",
+                            "textVi":  "Bắt mọi ngoại lệ và bỏ qua im lặng để script không dừng khi yêu cầu thất bại."
                         },
                         {
                             "id":  "C",
-                            "text":  "Hard-code the API key in the script so that it never fails to authenticate in runs."
+                            "text":  "Hard-code the API key in the script so that it never fails to authenticate in runs.",
+                            "textVi":  "Ghi cứng API key trong script để các lần chạy không bao giờ lỗi xác thực."
                         },
                         {
                             "id":  "D",
-                            "text":  "Send all 50,000 tickets in one request so that the endpoint only has to answer once."
+                            "text":  "Send all 50,000 tickets in one request so that the endpoint only has to answer once.",
+                            "textVi":  "Gửi cả 50.000 ticket trong một yêu cầu để endpoint chỉ phải trả lời một lần."
                         }
                     ],
         "correctAnswers":  [
@@ -11440,7 +11684,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Use bounded retries with backoff/jitter for transient failures, sensible timeouts and secure secret configuration. Respect Retry-After where provided; do not retry permanent errors indefinitely. Record failures and progress, and avoid duplicate side effects on retries.",
         "explanationVi":  "Timeout và retry có giới hạn với exponential backoff/jitter cho lỗi tạm thời, tôn trọng Retry-After. Không retry vô hạn lỗi cấu hình/xác thực; lưu trạng thái để tiếp tục, tránh tác dụng phụ trùng. Secret dùng biến môi trường/secret manager; không hard-code hay nuốt lỗi im lặng.",
         "sourceQuestion":  49,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3934s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=3934s",
+        "questionVi":  "Một kỹ sư viết script gọi endpoint LLM cho 50.000 ticket. Thực hành nào giúp script hoạt động vững chắc nhất?"
     },
     {
         "id":  "GENL-P08-050",
@@ -11453,19 +11698,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Safety and security: the model is protected from malicious use."
+                            "text":  "Safety and security: the model is protected from malicious use.",
+                            "textVi":  "An toàn và bảo mật: mô hình được bảo vệ trước việc sử dụng độc hại."
                         },
                         {
                             "id":  "B",
-                            "text":  "Transparency: people can see why the model answered as it did."
+                            "text":  "Transparency: people can see why the model answered as it did.",
+                            "textVi":  "Minh bạch: mọi người có thể thấy cơ sở của câu trả lời từ mô hình."
                         },
                         {
                             "id":  "C",
-                            "text":  "Privacy: personal data is kept safe and used within the law."
+                            "text":  "Privacy: personal data is kept safe and used within the law.",
+                            "textVi":  "Quyền riêng tư: dữ liệu cá nhân được bảo vệ và sử dụng đúng pháp luật."
                         },
                         {
                             "id":  "D",
-                            "text":  "Nondiscrimination: unfair bias in the model\u0027s output is reduced."
+                            "text":  "Nondiscrimination: unfair bias in the model\u0027s output is reduced.",
+                            "textVi":  "Không phân biệt đối xử: giảm thiên lệch bất công trong đầu ra mô hình."
                         }
                     ],
         "correctAnswers":  [
@@ -11474,7 +11723,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Source references improve transparency by making supporting evidence inspectable. They must support the claim; citations do not expose all internal model decisions or independently guarantee safety, privacy or fairness.",
         "explanationVi":  "Dẫn nguồn hỗ trợ transparency vì người dùng kiểm tra được bằng chứng. Citation phải trỏ đúng và hỗ trợ kết luận; không bộc lộ đầy đủ cơ chế bên trong model hoặc tự bảo đảm privacy, fairness và an toàn.",
         "sourceQuestion":  50,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4042s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4042s",
+        "questionVi":  "Một chatbot hỗ trợ hiển thị các bài hướng dẫn đã dùng dưới mỗi câu trả lời để nhân viên kiểm tra. Điều này trực tiếp hỗ trợ nguyên tắc AI đáng tin cậy nào của NVIDIA nhất?"
     },
     {
         "id":  "GENL-P08-051",
@@ -11487,19 +11737,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Identify, Protect, Detect and Run."
+                            "text":  "Identify, Protect, Detect and Run.",
+                            "textVi":  "Identify, Protect, Detect và Run — Nhận diện, Bảo vệ, Phát hiện và Vận hành."
                         },
                         {
                             "id":  "B",
-                            "text":  "Plan, Build, Test and Release."
+                            "text":  "Plan, Build, Test and Release.",
+                            "textVi":  "Plan, Build, Test và Release — Lập kế hoạch, Xây dựng, Kiểm thử và Phát hành."
                         },
                         {
                             "id":  "C",
-                            "text":  "Govern, Map, Measure and Manage."
+                            "text":  "Govern, Map, Measure and Manage.",
+                            "textVi":  "Govern, Map, Measure và Manage — Quản trị, Lập bản đồ bối cảnh, Đo lường và Quản lý."
                         },
                         {
                             "id":  "D",
-                            "text":  "Collect, Clean, Train and Deploy."
+                            "text":  "Collect, Clean, Train and Deploy.",
+                            "textVi":  "Collect, Clean, Train và Deploy — Thu thập, Làm sạch, Huấn luyện và Triển khai."
                         }
                     ],
         "correctAnswers":  [
@@ -11508,7 +11762,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "The AI RMF Core functions are Govern, Map, Measure and Manage. They interact throughout the AI lifecycle rather than forming a mandatory linear sequence.",
         "explanationVi":  "Bốn chức năng NIST AI RMF là Govern, Map, Measure, Manage. Chúng liên kết xuyên vòng đời, không nhất thiết là bốn bước tuyến tính. Các bộ từ còn lại không phải bốn chức năng AI RMF.",
         "sourceQuestion":  51,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4115s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4115s",
+        "questionVi":  "Quản lý hỏi bốn chức năng cốt lõi của Khung quản lý rủi ro AI NIST (AI RMF) là gì. Đáp án nào đúng?"
     },
     {
         "id":  "GENL-P08-052",
@@ -11521,19 +11776,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Publish the chats as an open dataset so customers can see how they are used."
+                            "text":  "Publish the chats as an open dataset so customers can see how they are used.",
+                            "textVi":  "Công bố các cuộc chat thành dữ liệu mở để khách hàng thấy chúng được sử dụng ra sao."
                         },
                         {
                             "id":  "B",
-                            "text":  "Train on the chats now and ask customers for permission after the launch."
+                            "text":  "Train on the chats now and ask customers for permission after the launch.",
+                            "textVi":  "Huấn luyện ngay và xin phép khách hàng sau khi ra mắt."
                         },
                         {
                             "id":  "C",
-                            "text":  "Use the chats as they are, because the customers agreed to talk to support."
+                            "text":  "Use the chats as they are, because the customers agreed to talk to support.",
+                            "textVi":  "Dùng nguyên trạng vì khách hàng đã đồng ý nói chuyện với bộ phận hỗ trợ."
                         },
                         {
                             "id":  "D",
-                            "text":  "Check that consent covers training, and remove or mask personal data first."
+                            "text":  "Check that consent covers training, and remove or mask personal data first.",
+                            "textVi":  "Kiểm tra sự đồng ý có bao gồm mục đích huấn luyện không, đồng thời loại bỏ hoặc che dữ liệu cá nhân trước."
                         }
                     ],
         "correctAnswers":  [
@@ -11542,7 +11801,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Check that the training purpose is permitted under applicable consent, other legal bases and organizational policy, and minimize or mask personal information before processing. Support participation is not blanket training permission; masking alone does not guarantee anonymization.",
         "explanationVi":  "Kiểm tra quyền dùng dữ liệu huấn luyện, gồm consent khi được yêu cầu hoặc cơ sở pháp lý/chính sách áp dụng; tối thiểu hóa và loại/mask dữ liệu cá nhân trước xử lý. Đồng ý nhận hỗ trợ không mặc nhiên cho phép training. Masking không tự bảo đảm ẩn danh hay mọi nghĩa vụ.",
         "sourceQuestion":  52,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4180s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4180s",
+        "questionVi":  "Một công ty muốn dùng bản ghi chat hỗ trợ để fine-tune mô hình. Các cuộc chat ban đầu chỉ được thu thập để giải quyết vấn đề khách hàng. Bước nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-053",
@@ -11555,19 +11815,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "NeMo Guardrails, with input and output rails configured for the bot."
+                            "text":  "NeMo Guardrails, with input and output rails configured for the bot.",
+                            "textVi":  "NeMo Guardrails, cấu hình input rail và output rail cho chatbot."
                         },
                         {
                             "id":  "B",
-                            "text":  "NeMo Curator, with deduplication applied to each live user message."
+                            "text":  "NeMo Curator, with deduplication applied to each live user message.",
+                            "textVi":  "NeMo Curator, áp dụng loại trùng cho từng tin nhắn trực tiếp của người dùng."
                         },
                         {
                             "id":  "C",
-                            "text":  "RAPIDS cuDF, with Data Frame filters applied to each chatbot response."
+                            "text":  "RAPIDS cuDF, with Data Frame filters applied to each chatbot response.",
+                            "textVi":  "RAPIDS cuDF, áp bộ lọc DataFrame lên từng phản hồi chatbot."
                         },
                         {
                             "id":  "D",
-                            "text":  "TensorRT, with INT8 calibration to remove unsafe tokens from replies."
+                            "text":  "TensorRT, with INT8 calibration to remove unsafe tokens from replies.",
+                            "textVi":  "TensorRT, dùng hiệu chuẩn INT8 để loại token không an toàn khỏi phản hồi."
                         }
                     ],
         "correctAnswers":  [
@@ -11576,7 +11840,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Configured NeMo Guardrails rails and detector integrations support topic controls, jailbreak detection and PII masking. Configure relevant integrations and evaluate failure rates; no rail guarantees complete protection. Dataset preparation and quantization do not substitute for these controls.",
         "explanationVi":  "NeMo Guardrails hỗ trợ cấu hình input/output rails và tích hợp detector cho topic control, jailbreak, PII. Cần bật rail/dịch vụ và kiểm thử false positive/negative; chỉ cài thư viện không tự chặn mọi tấn công. Curator, cuDF và quantization không thay lớp kiểm soát này.",
         "sourceQuestion":  53,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4252s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4252s",
+        "questionVi":  "Một công ty muốn chatbot hỗ trợ từ chối yêu cầu ngoài chủ đề, chặn nỗ lực jailbreak và che dữ liệu cá nhân trong phản hồi. Công cụ NVIDIA nào được thiết kế cho việc này?"
     },
     {
         "id":  "GENL-P08-054",
@@ -11589,19 +11854,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Exporting all the messages to a public benchmark."
+                            "text":  "Exporting all the messages to a public benchmark.",
+                            "textVi":  "Xuất mọi tin nhắn lên một benchmark công khai."
                         },
                         {
                             "id":  "B",
-                            "text":  "A higher sampling temperature during inference."
+                            "text":  "A higher sampling temperature during inference.",
+                            "textVi":  "Tăng temperature lấy mẫu khi suy luận."
                         },
                         {
                             "id":  "C",
-                            "text":  "Federated learning, for example with NVIDIA FLARE."
+                            "text":  "Federated learning, for example with NVIDIA FLARE.",
+                            "textVi":  "Học liên kết (federated learning), chẳng hạn với NVIDIA FLARE."
                         },
                         {
                             "id":  "D",
-                            "text":  "A single central data lake holding every message."
+                            "text":  "A single central data lake holding every message.",
+                            "textVi":  "Một data lake tập trung duy nhất chứa mọi tin nhắn."
                         }
                     ],
         "correctAnswers":  [
@@ -11610,7 +11879,8 @@ const PRACTICE_08_DATA = [
         "explanation":  "Federated learning, supported by NVIDIA FLARE, trains across sites without centralizing raw messages. Shared updates can still leak information; consider access control, secure aggregation and differential privacy according to the threat model.",
         "explanationVi":  "Federated learning như NVIDIA FLARE huấn luyện tại các site, chia sẻ cập nhật thay vì gom dữ liệu thô. Cập nhật vẫn có thể rò rỉ thông tin; cần xác thực, kiểm soát truy cập, cân nhắc secure aggregation/differential privacy theo threat model. Dữ liệu thô ở lại không bảo đảm privacy tuyệt đối.",
         "sourceQuestion":  54,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4332s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4332s",
+        "questionVi":  "Nhiều bệnh viện muốn cải thiện mô hình phân loại ưu tiên hỗ trợ dùng chung mà không chuyển tin nhắn bệnh nhân ra khỏi cơ sở của mình. Công nghệ nào phù hợp nhất?"
     },
     {
         "id":  "GENL-P08-055",
@@ -11623,19 +11893,23 @@ const PRACTICE_08_DATA = [
         "options":  [
                         {
                             "id":  "A",
-                            "text":  "Use a larger model, because model size alone removes bias in routing decisions."
+                            "text":  "Use a larger model, because model size alone removes bias in routing decisions.",
+                            "textVi":  "Dùng mô hình lớn hơn vì riêng kích thước mô hình đã loại bỏ thiên lệch trong quyết định định tuyến."
                         },
                         {
                             "id":  "B",
-                            "text":  "Measure performance per group and add representative examples for that group."
+                            "text":  "Measure performance per group and add representative examples for that group.",
+                            "textVi":  "Đo hiệu năng theo từng nhóm và bổ sung ví dụ đại diện cho nhóm đó."
                         },
                         {
                             "id":  "C",
-                            "text":  "Remove the language field, which guarantees the model treats everyone equally."
+                            "text":  "Remove the language field, which guarantees the model treats everyone equally.",
+                            "textVi":  "Bỏ trường ngôn ngữ để bảo đảm mô hình đối xử bình đẳng với mọi người."
                         },
                         {
                             "id":  "D",
-                            "text":  "Report the overall accuracy only, because it shows the model performs well."
+                            "text":  "Report the overall accuracy only, because it shows the model performs well.",
+                            "textVi":  "Chỉ báo cáo accuracy tổng thể vì chỉ số này cho thấy mô hình hoạt động tốt."
                         }
                     ],
         "correctAnswers":  [
@@ -11644,6 +11918,7 @@ const PRACTICE_08_DATA = [
         "explanation":  "Measure errors by language group, investigate labels and representation, add suitable representative examples and re-evaluate on held-out data. Overall accuracy and removing the language field can hide disparities; neither a larger model nor more data alone guarantees fairness.",
         "explanationVi":  "Đo precision/recall/F1 hoặc misrouting theo nhóm ngôn ngữ, kiểm tra tính đại diện, bổ sung dữ liệu phù hợp và đánh giá lại trên holdout. Rà nhãn và nguyên nhân sai; thêm dữ liệu không bảo đảm xóa mọi bias. Accuracy tổng và bỏ trường ngôn ngữ có thể che chênh lệch.",
         "sourceQuestion":  55,
-        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4395s"
+        "sourceUrl":  "https://www.youtube.com/watch?v=009gsmDn99U\u0026t=4395s",
+        "questionVi":  "Mô hình định tuyến hỗ trợ đạt accuracy tổng thể tốt nhưng khách hàng viết tiếng Anh không phải tiếng mẹ đẻ bị định tuyến sai thường xuyên hơn nhiều. Nhóm nên làm gì trước tiên?"
     }
 ];
