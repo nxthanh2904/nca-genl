@@ -1063,6 +1063,10 @@
             practice08: {
                 label: 'Practice Exam 08', icon: '📓', file: 'docs/exams/nca-genl-practice-08',
                 data: PRACTICE_08_DATA, explanationsVi: PRACTICE_08_EXPLANATIONS_VI, durationSeconds: 3600, language: 'EN/VI'
+            },
+            practice09: {
+                label: 'Practice Exam 09', icon: '📓', file: 'docs/exams/nca-genl-practice-09',
+                data: PRACTICE_09_DATA, explanationsVi: PRACTICE_09_EXPLANATIONS_VI, durationSeconds: 3600, language: 'EN/VI'
             }
         };
 
@@ -2150,7 +2154,7 @@
                             ${Object.entries(PRACTICE_EXAMS).map(([mode, exam]) => `
                                 <button class="complete-btn ${quizState.mode === mode ? 'completed' : ''}" onclick="switchQuizMode('${mode}')">${exam.icon} ${exam.label} (${exam.data.length}Q • ${exam.durationSeconds / 60}m • ${exam.language || 'EN'})</button>
                             `).join('')}
-                            <button class="complete-btn ${allEnglishPractice ? 'completed' : ''}" onclick="switchQuizMode('practice_all_en')">🇬🇧 Luyện Ngân Hàng Đề 01–05, 08 (Giải thích TV ngay)</button>
+                            <button class="complete-btn ${allEnglishPractice ? 'completed' : ''}" onclick="switchQuizMode('practice_all_en')">🇬🇧 Luyện Ngân Hàng Đề 01–05, 08–09 (Giải thích TV ngay)</button>
                         </div>
                         <details style="margin-top:16px;" ${!practiceExam && !allEnglishPractice ? 'open' : ''}>
                             <summary style="cursor:pointer; font-weight:700;">📚 Câu hỏi tham khảo (80 câu bổ sung)</summary>
