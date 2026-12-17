@@ -1,0 +1,1880 @@
+[
+  {
+    "id": "GENL-P10-001",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Class imbalance",
+    "objective": "1.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A fraud classifier misses most fraud cases despite 99% accuracy. Which metric directly measures the fraction of actual fraud detected?",
+    "questionVi": "Mô hình phát hiện gian lận bỏ sót phần lớn ca dù accuracy 99%. Chỉ số nào đo tỷ lệ ca gian lận thực tế được phát hiện?",
+    "options": [
+      {
+        "id": "A",
+        "text": "MAE",
+        "textVi": "MAE"
+      },
+      {
+        "id": "B",
+        "text": "Specificity",
+        "textVi": "Specificity"
+      },
+      {
+        "id": "C",
+        "text": "Precision",
+        "textVi": "Precision"
+      },
+      {
+        "id": "D",
+        "text": "Recall",
+        "textVi": "Recall"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Recall is TP/(TP+FN); precision measures purity of positive predictions, specificity concerns negatives, and MAE measures numeric error.",
+    "explanation_vi": "Recall bằng TP/(TP+FN); precision đo độ chính xác của dự đoán dương, specificity xét lớp âm, MAE đo sai số số học."
+  },
+  {
+    "id": "GENL-P10-002",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Regularization",
+    "objective": "1.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A linear classifier has unstable large coefficients on correlated features. Which modification directly penalizes squared coefficient magnitude?",
+    "questionVi": "Bộ phân loại tuyến tính có hệ số lớn thiếu ổn định trên đặc trưng tương quan. Cách nào phạt trực tiếp bình phương độ lớn hệ số?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Min-max scaling",
+        "textVi": "Chuẩn hóa min-max"
+      },
+      {
+        "id": "B",
+        "text": "Oversampling",
+        "textVi": "Lấy mẫu tăng"
+      },
+      {
+        "id": "C",
+        "text": "Early fusion",
+        "textVi": "Hợp nhất sớm"
+      },
+      {
+        "id": "D",
+        "text": "L2 regularization",
+        "textVi": "Điều chuẩn L2"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "L2 adds a squared-weight penalty to the objective; sampling and scaling do not add that penalty.",
+    "explanation_vi": "L2 thêm mức phạt bình phương trọng số vào hàm mục tiêu; lấy mẫu và chuẩn hóa không thêm mức phạt này."
+  },
+  {
+    "id": "GENL-P10-003",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Unsupervised learning",
+    "objective": "1.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A retailer has no customer labels and wants to discover groups with similar purchase patterns. Which task fits?",
+    "questionVi": "Nhà bán lẻ chưa có nhãn khách hàng và muốn tìm nhóm có hành vi mua tương tự. Bài toán nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Regression",
+        "textVi": "Hồi quy"
+      },
+      {
+        "id": "B",
+        "text": "Clustering",
+        "textVi": "Phân cụm"
+      },
+      {
+        "id": "C",
+        "text": "Binary classification",
+        "textVi": "Phân loại nhị phân"
+      },
+      {
+        "id": "D",
+        "text": "Supervised fine-tuning",
+        "textVi": "Tinh chỉnh có giám sát"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Clustering discovers structure without target labels; classification and regression require targets in their supervised forms.",
+    "explanation_vi": "Phân cụm khám phá cấu trúc không cần nhãn mục tiêu; phân loại và hồi quy có giám sát cần nhãn."
+  },
+  {
+    "id": "GENL-P10-004",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Tokenization",
+    "objective": "1.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A rare product name is absent from a tokenizer vocabulary. How can a subword tokenizer commonly represent it?",
+    "questionVi": "Tên sản phẩm hiếm không có trong từ vựng tokenizer. Tokenizer subword thường biểu diễn nó thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Assign a new trained embedding automatically",
+        "textVi": "Tự gán embedding mới đã huấn luyện"
+      },
+      {
+        "id": "B",
+        "text": "Add a trained model layer at runtime",
+        "textVi": "Thêm layer đã huấn luyện lúc chạy"
+      },
+      {
+        "id": "C",
+        "text": "Discard the entire sentence",
+        "textVi": "Bỏ cả câu"
+      },
+      {
+        "id": "D",
+        "text": "Split it into known smaller units",
+        "textVi": "Chia thành các đơn vị nhỏ đã biết"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Subword tokenization can compose words from smaller vocabulary units, subject to tokenizer coverage.",
+    "explanation_vi": "Tokenization subword có thể ghép từ bằng đơn vị nhỏ trong từ vựng, tùy khả năng bao phủ."
+  },
+  {
+    "id": "GENL-P10-005",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Semantic similarity",
+    "objective": "1.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Two search queries use different words but express the same intent. Which representation is designed to capture this relationship?",
+    "questionVi": "Hai truy vấn dùng từ khác nhau nhưng cùng ý định. Biểu diễn nào được thiết kế để nắm bắt quan hệ này?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cryptographic hashes",
+        "textVi": "Hàm băm mật mã"
+      },
+      {
+        "id": "B",
+        "text": "Character counts",
+        "textVi": "Số ký tự"
+      },
+      {
+        "id": "C",
+        "text": "Semantic embeddings",
+        "textVi": "Embedding ngữ nghĩa"
+      },
+      {
+        "id": "D",
+        "text": "Document IDs",
+        "textVi": "ID tài liệu"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Semantic embeddings can place related meanings nearby; hashes, IDs and counts do not encode meaning reliably.",
+    "explanation_vi": "Embedding ngữ nghĩa có thể đặt ý nghĩa tương tự gần nhau; hash, ID và số ký tự không mã hóa ý nghĩa đáng tin cậy."
+  },
+  {
+    "id": "GENL-P10-006",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Causal masking",
+    "objective": "1.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "During decoder-only training, what prevents a token position from attending to future target tokens?",
+    "questionVi": "Khi huấn luyện decoder-only, cơ chế nào ngăn vị trí token chú ý đến token mục tiêu tương lai?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Layer normalization",
+        "textVi": "Chuẩn hóa layer"
+      },
+      {
+        "id": "B",
+        "text": "Dropout alone",
+        "textVi": "Chỉ dropout"
+      },
+      {
+        "id": "C",
+        "text": "Causal attention mask",
+        "textVi": "Mặt nạ attention nhân quả"
+      },
+      {
+        "id": "D",
+        "text": "Vocabulary pruning",
+        "textVi": "Cắt giảm từ vựng"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A causal mask blocks attention to later positions; the other techniques do not impose temporal visibility.",
+    "explanation_vi": "Mặt nạ nhân quả chặn attention tới vị trí sau; các kỹ thuật còn lại không áp đặt giới hạn này."
+  },
+  {
+    "id": "GENL-P10-007",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Positional information",
+    "objective": "1.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Why does a standard transformer need positional information in addition to token embeddings?",
+    "questionVi": "Vì sao Transformer chuẩn cần thông tin vị trí ngoài embedding token?",
+    "options": [
+      {
+        "id": "A",
+        "text": "To distinguish different token orders",
+        "textVi": "Để phân biệt thứ tự token khác nhau"
+      },
+      {
+        "id": "B",
+        "text": "To convert every token into a label",
+        "textVi": "Để biến mỗi token thành nhãn"
+      },
+      {
+        "id": "C",
+        "text": "To guarantee factual accuracy",
+        "textVi": "Để đảm bảo đúng sự thật"
+      },
+      {
+        "id": "D",
+        "text": "To remove the need for training",
+        "textVi": "Để không cần huấn luyện"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Position signals allow attention to distinguish ordering; token identity alone does not specify sequence order.",
+    "explanation_vi": "Tín hiệu vị trí giúp attention phân biệt thứ tự; danh tính token không tự xác định thứ tự chuỗi."
+  },
+  {
+    "id": "GENL-P10-008",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Encoder-decoder",
+    "objective": "1.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Which architecture naturally encodes an input sentence and autoregressively generates its translation using cross-attention?",
+    "questionVi": "Kiến trúc nào mã hóa câu đầu vào rồi sinh bản dịch tự hồi quy bằng cross-attention?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Encoder-decoder transformer",
+        "textVi": "Transformer encoder-decoder"
+      },
+      {
+        "id": "B",
+        "text": "Encoder-only classifier",
+        "textVi": "Bộ phân loại encoder-only"
+      },
+      {
+        "id": "C",
+        "text": "K-means",
+        "textVi": "K-means"
+      },
+      {
+        "id": "D",
+        "text": "PCA",
+        "textVi": "PCA"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "An encoder-decoder transformer conditions its decoder on encoder representations through cross-attention.",
+    "explanation_vi": "Transformer encoder-decoder điều kiện hóa decoder theo biểu diễn encoder qua cross-attention."
+  },
+  {
+    "id": "GENL-P10-009",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "LoRA",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO statements about standard LoRA are correct?",
+    "questionVi": "Hai nhận định nào về LoRA tiêu chuẩn là đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It removes the need for training data",
+        "textVi": "Loại bỏ nhu cầu dữ liệu huấn luyện"
+      },
+      {
+        "id": "B",
+        "text": "It requires updating every base weight",
+        "textVi": "Yêu cầu cập nhật mọi trọng số gốc"
+      },
+      {
+        "id": "C",
+        "text": "It trains low-rank update matrices",
+        "textVi": "Huấn luyện các ma trận cập nhật hạng thấp"
+      },
+      {
+        "id": "D",
+        "text": "It freezes base model weights",
+        "textVi": "Đóng băng trọng số mô hình gốc"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "LoRA trains low-rank updates while freezing base weights; it still needs training data and does not update every base weight.",
+    "explanation_vi": "LoRA huấn luyện cập nhật hạng thấp và đóng băng trọng số gốc; vẫn cần dữ liệu huấn luyện và không cập nhật mọi trọng số gốc."
+  },
+  {
+    "id": "GENL-P10-010",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "RAG freshness",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "A RAG assistant must answer from frequently updated policies. Which THREE actions help maintain freshness and grounding?",
+    "questionVi": "Trợ lý RAG phải trả lời theo chính sách thường xuyên cập nhật. Ba hành động nào giúp duy trì tính cập nhật và bám sát nguồn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Require citations to retrieved evidence",
+        "textVi": "Yêu cầu trích dẫn bằng chứng truy xuất"
+      },
+      {
+        "id": "B",
+        "text": "Remove superseded document versions",
+        "textVi": "Loại bỏ phiên bản tài liệu hết hiệu lực"
+      },
+      {
+        "id": "C",
+        "text": "Increase temperature to maximum",
+        "textVi": "Tăng temperature tối đa"
+      },
+      {
+        "id": "D",
+        "text": "Reindex changed documents",
+        "textVi": "Lập chỉ mục lại tài liệu thay đổi"
+      },
+      {
+        "id": "E",
+        "text": "Disable retrieval after initial deployment",
+        "textVi": "Tắt truy xuất sau triển khai ban đầu"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "Reindexing and removing obsolete versions maintain freshness; citations support grounding verification. Temperature and disabling retrieval do not help.",
+    "explanation_vi": "Lập lại chỉ mục và loại phiên bản cũ giúp cập nhật; trích dẫn hỗ trợ kiểm chứng nguồn. Tăng temperature và tắt truy xuất không giúp ích."
+  },
+  {
+    "id": "GENL-P10-011",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Few-shot prompting",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A model must output a custom format without weight updates. Which approach provides examples directly in its input?",
+    "questionVi": "Mô hình cần xuất định dạng riêng mà không cập nhật trọng số. Cách nào đưa ví dụ trực tiếp vào đầu vào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Full fine-tuning",
+        "textVi": "Tinh chỉnh toàn bộ"
+      },
+      {
+        "id": "B",
+        "text": "Few-shot prompting",
+        "textVi": "Prompt few-shot"
+      },
+      {
+        "id": "C",
+        "text": "Gradient clipping",
+        "textVi": "Cắt gradient"
+      },
+      {
+        "id": "D",
+        "text": "Continued pretraining",
+        "textVi": "Tiền huấn luyện tiếp"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Few-shot prompting supplies demonstrations in context without training; the other methods involve optimization.",
+    "explanation_vi": "Few-shot cung cấp ví dụ trong context mà không huấn luyện; các phương pháp khác liên quan tối ưu trọng số."
+  },
+  {
+    "id": "GENL-P10-012",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Temperature",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO decoding controls directly affect the sampling distribution without retraining the model?",
+    "questionVi": "Hai tham số giải mã nào trực tiếp tác động phân phối lấy mẫu mà không huấn luyện lại mô hình?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Training learning rate",
+        "textVi": "Tốc độ học khi huấn luyện"
+      },
+      {
+        "id": "B",
+        "text": "Temperature",
+        "textVi": "Temperature"
+      },
+      {
+        "id": "C",
+        "text": "Top-p",
+        "textVi": "Top-p"
+      },
+      {
+        "id": "D",
+        "text": "LoRA training rank",
+        "textVi": "Hạng LoRA khi huấn luyện"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "Temperature rescales logits and top-p restricts the sampling pool. Learning rate and LoRA rank are training settings.",
+    "explanation_vi": "Temperature điều chỉnh logits và top-p giới hạn tập lấy mẫu. Learning rate và hạng LoRA là cấu hình huấn luyện."
+  },
+  {
+    "id": "GENL-P10-013",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Top-p",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Which decoding method selects a candidate set by cumulative probability mass?",
+    "questionVi": "Phương pháp decoding nào chọn tập ứng viên theo tổng xác suất tích lũy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Top-k sampling",
+        "textVi": "Sampling top-k"
+      },
+      {
+        "id": "B",
+        "text": "Gradient descent",
+        "textVi": "Gradient descent"
+      },
+      {
+        "id": "C",
+        "text": "Beam search",
+        "textVi": "Beam search"
+      },
+      {
+        "id": "D",
+        "text": "Nucleus sampling",
+        "textVi": "Sampling nucleus"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Top-p uses cumulative probability; top-k uses a fixed candidate count, while beam search maintains candidate sequences.",
+    "explanation_vi": "Top-p dùng xác suất tích lũy; top-k dùng số ứng viên cố định, beam search duy trì các chuỗi ứng viên."
+  },
+  {
+    "id": "GENL-P10-014",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Regression",
+    "objective": "1.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A model predicts delivery duration in minutes. Which learning task is most natural?",
+    "questionVi": "Mô hình dự đoán thời gian giao hàng theo phút. Bài toán nào tự nhiên nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Binary classification",
+        "textVi": "Phân loại nhị phân"
+      },
+      {
+        "id": "B",
+        "text": "Named entity recognition",
+        "textVi": "Nhận diện thực thể"
+      },
+      {
+        "id": "C",
+        "text": "Regression",
+        "textVi": "Hồi quy"
+      },
+      {
+        "id": "D",
+        "text": "Clustering",
+        "textVi": "Phân cụm"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Duration is a numeric target; regression predicts numeric values rather than categories.",
+    "explanation_vi": "Thời lượng là mục tiêu số; hồi quy dự đoán giá trị số thay vì danh mục."
+  },
+  {
+    "id": "GENL-P10-015",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Context window",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A prompt plus requested output exceeds a model's supported context length. Which action directly addresses the limit?",
+    "questionVi": "Prompt cộng đầu ra yêu cầu vượt context length hỗ trợ. Cách nào trực tiếp xử lý giới hạn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reduce input or output token budget",
+        "textVi": "Giảm ngân sách token đầu vào hoặc đầu ra"
+      },
+      {
+        "id": "B",
+        "text": "Raise temperature",
+        "textVi": "Tăng temperature"
+      },
+      {
+        "id": "C",
+        "text": "Increase training epochs",
+        "textVi": "Tăng epoch huấn luyện"
+      },
+      {
+        "id": "D",
+        "text": "Change API key",
+        "textVi": "Đổi API key"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "The context budget limits supported sequence length; reducing tokens addresses it directly.",
+    "explanation_vi": "Ngân sách context giới hạn độ dài chuỗi; giảm token trực tiếp xử lý giới hạn."
+  },
+  {
+    "id": "GENL-P10-016",
+    "domain": "Data Analysis",
+    "topic": "Missing values",
+    "objective": "2.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A sensor column contains missing values. What should be examined before choosing an imputation strategy?",
+    "questionVi": "Cột cảm biến có giá trị thiếu. Cần xem xét gì trước khi chọn cách điền?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Missingness patterns and domain meaning",
+        "textVi": "Quy luật thiếu và ý nghĩa nghiệp vụ"
+      },
+      {
+        "id": "B",
+        "text": "Only the file extension",
+        "textVi": "Chỉ phần mở rộng tệp"
+      },
+      {
+        "id": "C",
+        "text": "The LLM temperature",
+        "textVi": "Temperature LLM"
+      },
+      {
+        "id": "D",
+        "text": "Only the GPU model",
+        "textVi": "Chỉ loại GPU"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Missingness may be informative or systematic; understanding it guides imputation and avoids biased assumptions.",
+    "explanation_vi": "Dữ liệu thiếu có thể mang thông tin hoặc có hệ thống; hiểu nguyên nhân giúp chọn cách điền và tránh thiên lệch."
+  },
+  {
+    "id": "GENL-P10-017",
+    "domain": "Data Analysis",
+    "topic": "Duplicate records",
+    "objective": "2.1",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO practices reduce leakage from near-duplicate documents during dataset preparation?",
+    "questionVi": "Hai thực hành nào giảm rò rỉ dữ liệu do tài liệu gần trùng khi chuẩn bị tập dữ liệu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Split chunks independently regardless of source",
+        "textVi": "Chia chunk độc lập bất kể nguồn"
+      },
+      {
+        "id": "B",
+        "text": "Keep each duplicate group in one split",
+        "textVi": "Giữ mỗi nhóm trùng trong một tập duy nhất"
+      },
+      {
+        "id": "C",
+        "text": "Copy rare test examples into training",
+        "textVi": "Sao chép mẫu kiểm thử hiếm vào tập huấn luyện"
+      },
+      {
+        "id": "D",
+        "text": "Group near-duplicates before splitting",
+        "textVi": "Nhóm tài liệu gần trùng trước khi chia tập"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "Grouping and assigning groups to a single split prevent cross-split duplication; copying or independently splitting related chunks risks leakage.",
+    "explanation_vi": "Nhóm và giữ mỗi nhóm trong một tập giúp tránh trùng giữa các tập; sao chép hoặc chia chunk liên quan độc lập gây nguy cơ rò rỉ."
+  },
+  {
+    "id": "GENL-P10-018",
+    "domain": "Data Analysis",
+    "topic": "Pandas join",
+    "objective": "2.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A table of orders must retain every order even when customer metadata is absent. Which join is appropriate with orders on the left?",
+    "questionVi": "Bảng đơn hàng phải giữ mọi đơn kể cả thiếu metadata khách hàng. Join nào phù hợp khi đơn hàng ở bên trái?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Inner join",
+        "textVi": "Inner join"
+      },
+      {
+        "id": "B",
+        "text": "Left join",
+        "textVi": "Left join"
+      },
+      {
+        "id": "C",
+        "text": "Cross join",
+        "textVi": "Cross join"
+      },
+      {
+        "id": "D",
+        "text": "Right join",
+        "textVi": "Right join"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "A left join retains left rows and fills unmatched right fields with missing values.",
+    "explanation_vi": "Left join giữ hàng bên trái và điền giá trị thiếu cho trường bên phải không khớp."
+  },
+  {
+    "id": "GENL-P10-019",
+    "domain": "Data Analysis",
+    "topic": "NumPy broadcasting",
+    "objective": "2.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An array has shape (32, 768). A vector of shape (768,) is added. What is the output shape?",
+    "questionVi": "Mảng shape (32, 768) cộng vector shape (768,). Shape đầu ra là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(32,)",
+        "textVi": "(32,)"
+      },
+      {
+        "id": "B",
+        "text": "(32, 768)",
+        "textVi": "(32, 768)"
+      },
+      {
+        "id": "C",
+        "text": "(32, 768, 768)",
+        "textVi": "(32, 768, 768)"
+      },
+      {
+        "id": "D",
+        "text": "(768, 32)",
+        "textVi": "(768, 32)"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Broadcasting aligns trailing dimensions and repeats the vector conceptually across rows.",
+    "explanation_vi": "Broadcasting căn chiều cuối và lặp vector theo các hàng về mặt khái niệm."
+  },
+  {
+    "id": "GENL-P10-020",
+    "domain": "Data Analysis",
+    "topic": "Visualization",
+    "objective": "2.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Which plot best reveals the distribution and possible multiple modes of a numeric feature?",
+    "questionVi": "Biểu đồ nào thể hiện tốt phân phối và khả năng có nhiều đỉnh của đặc trưng số?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Network graph",
+        "textVi": "Đồ thị mạng"
+      },
+      {
+        "id": "B",
+        "text": "Pie chart of record IDs",
+        "textVi": "Biểu đồ tròn ID bản ghi"
+      },
+      {
+        "id": "C",
+        "text": "Single total count",
+        "textVi": "Một tổng số"
+      },
+      {
+        "id": "D",
+        "text": "Histogram",
+        "textVi": "Histogram"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "A histogram shows frequencies across numeric intervals; bin choice affects apparent modes.",
+    "explanation_vi": "Histogram thể hiện tần suất theo khoảng số; cách chia bin ảnh hưởng các đỉnh quan sát được."
+  },
+  {
+    "id": "GENL-P10-021",
+    "domain": "Data Analysis",
+    "topic": "Correlation",
+    "objective": "2.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Two variables have Pearson correlation near zero. What can safely be concluded?",
+    "questionVi": "Hai biến có tương quan Pearson gần 0. Có thể kết luận an toàn điều gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They are necessarily independent",
+        "textVi": "Chúng chắc chắn độc lập"
+      },
+      {
+        "id": "B",
+        "text": "Little measured linear association",
+        "textVi": "Ít liên hệ tuyến tính đo được"
+      },
+      {
+        "id": "C",
+        "text": "One causes the other",
+        "textVi": "Biến này gây ra biến kia"
+      },
+      {
+        "id": "D",
+        "text": "Neither variable has variance",
+        "textVi": "Cả hai không có phương sai"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Pearson measures linear association, not arbitrary dependence or causation.",
+    "explanation_vi": "Pearson đo liên hệ tuyến tính, không đo mọi dạng phụ thuộc hay nhân quả."
+  },
+  {
+    "id": "GENL-P10-022",
+    "domain": "Data Analysis",
+    "topic": "RAPIDS",
+    "objective": "2.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team wants GPU-accelerated dataframe operations with a pandas-like interface. Which library is designed for this?",
+    "questionVi": "Nhóm muốn thao tác dataframe tăng tốc GPU với giao diện tương tự pandas. Thư viện nào được thiết kế cho việc này?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Triton",
+        "textVi": "Triton"
+      },
+      {
+        "id": "B",
+        "text": "TensorRT",
+        "textVi": "TensorRT"
+      },
+      {
+        "id": "C",
+        "text": "Matplotlib",
+        "textVi": "Matplotlib"
+      },
+      {
+        "id": "D",
+        "text": "cuDF",
+        "textVi": "cuDF"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "RAPIDS cuDF provides GPU dataframe operations; TensorRT and Triton target inference, Matplotlib visualization.",
+    "explanation_vi": "RAPIDS cuDF cung cấp thao tác dataframe GPU; TensorRT và Triton phục vụ inference, Matplotlib trực quan hóa."
+  },
+  {
+    "id": "GENL-P10-023",
+    "domain": "Experimentation",
+    "topic": "Controlled experiments",
+    "objective": "3.1",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which THREE practices support a fair comparison of two LLM configurations?",
+    "questionVi": "Ba thực hành nào hỗ trợ so sánh công bằng hai cấu hình LLM?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Report only favorable examples",
+        "textVi": "Chỉ báo cáo ví dụ có lợi"
+      },
+      {
+        "id": "B",
+        "text": "Use the same evaluation rubric",
+        "textVi": "Dùng cùng tiêu chí đánh giá"
+      },
+      {
+        "id": "C",
+        "text": "Select test prompts after seeing which model wins",
+        "textVi": "Chọn prompt kiểm thử sau khi biết mô hình nào thắng"
+      },
+      {
+        "id": "D",
+        "text": "Use the same held-out prompts",
+        "textVi": "Dùng cùng prompt kiểm thử độc lập"
+      },
+      {
+        "id": "E",
+        "text": "Control unrelated inference settings",
+        "textVi": "Kiểm soát cấu hình inference không liên quan"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D",
+      "E"
+    ],
+    "explanation": "Shared prompts, rubric and controlled settings isolate the comparison. Post-hoc selection and selective reporting bias results.",
+    "explanation_vi": "Prompt, tiêu chí chung và cấu hình được kiểm soát giúp cô lập yếu tố so sánh. Chọn mẫu sau khi xem kết quả và báo cáo chọn lọc gây thiên lệch."
+  },
+  {
+    "id": "GENL-P10-024",
+    "domain": "Experimentation",
+    "topic": "Temporal split",
+    "objective": "3.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A forecasting model will predict next month's demand. Which validation split best mimics deployment?",
+    "questionVi": "Mô hình dự báo nhu cầu tháng sau. Cách chia validation nào mô phỏng triển khai tốt nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Validate on training rows",
+        "textVi": "Validate trên hàng train"
+      },
+      {
+        "id": "B",
+        "text": "Randomly mix future and past observations",
+        "textVi": "Trộn ngẫu nhiên dữ liệu tương lai và quá khứ"
+      },
+      {
+        "id": "C",
+        "text": "Sort by target and alternate rows",
+        "textVi": "Sắp theo mục tiêu rồi chia xen kẽ"
+      },
+      {
+        "id": "D",
+        "text": "Train on earlier periods and validate on later periods",
+        "textVi": "Train trên giai đoạn trước và validate trên giai đoạn sau"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Temporal splitting avoids training on information from the future relative to validation.",
+    "explanation_vi": "Chia theo thời gian tránh train bằng thông tin tương lai so với validation."
+  },
+  {
+    "id": "GENL-P10-025",
+    "domain": "Experimentation",
+    "topic": "Precision calculation",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A classifier produces 30 true positives and 10 false positives. What is its precision?",
+    "questionVi": "Bộ phân loại có 30 true positive và 10 false positive. Precision bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0.30",
+        "textVi": "0,30"
+      },
+      {
+        "id": "B",
+        "text": "0.90",
+        "textVi": "0,90"
+      },
+      {
+        "id": "C",
+        "text": "0.75",
+        "textVi": "0,75"
+      },
+      {
+        "id": "D",
+        "text": "0.25",
+        "textVi": "0,25"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Precision is 30/(30+10)=0.75.",
+    "explanation_vi": "Precision bằng 30/(30+10)=0,75."
+  },
+  {
+    "id": "GENL-P10-026",
+    "domain": "Experimentation",
+    "topic": "Perplexity",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "For the same tokenizer and evaluation corpus, what does lower language-model perplexity generally indicate?",
+    "questionVi": "Với cùng tokenizer và tập đánh giá, perplexity thấp hơn thường cho biết gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Higher geometric mean probability assigned to observed tokens",
+        "textVi": "Xác suất trung bình hình học cao hơn cho token quan sát"
+      },
+      {
+        "id": "B",
+        "text": "Lower inference latency",
+        "textVi": "Độ trễ inference thấp hơn"
+      },
+      {
+        "id": "C",
+        "text": "Guaranteed factual correctness",
+        "textVi": "Chắc chắn đúng sự thật"
+      },
+      {
+        "id": "D",
+        "text": "Higher parameter count",
+        "textVi": "Nhiều tham số hơn"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Perplexity is exponential average negative log likelihood; lower is better on that corpus but not a guarantee of factuality.",
+    "explanation_vi": "Perplexity là hàm mũ của negative log likelihood trung bình; thấp hơn tốt trên corpus đó nhưng không đảm bảo tính đúng sự thật."
+  },
+  {
+    "id": "GENL-P10-027",
+    "domain": "Experimentation",
+    "topic": "ROUGE",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Which metric family commonly evaluates lexical overlap between generated summaries and reference summaries?",
+    "questionVi": "Nhóm metric nào thường đánh giá độ trùng từ giữa tóm tắt sinh ra và tóm tắt tham chiếu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ROUGE",
+        "textVi": "ROUGE"
+      },
+      {
+        "id": "B",
+        "text": "Mean squared error of weights",
+        "textVi": "MSE trọng số"
+      },
+      {
+        "id": "C",
+        "text": "Silhouette score",
+        "textVi": "Silhouette score"
+      },
+      {
+        "id": "D",
+        "text": "GPU utilization",
+        "textVi": "GPU utilization"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "ROUGE measures forms of lexical overlap; it does not fully capture semantic quality.",
+    "explanation_vi": "ROUGE đo các dạng trùng khớp từ; không phản ánh đầy đủ chất lượng ngữ nghĩa."
+  },
+  {
+    "id": "GENL-P10-028",
+    "domain": "Experimentation",
+    "topic": "Retrieval recall",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Five documents are relevant to a query and three appear in the top ten. What is recall@10?",
+    "questionVi": "Có năm tài liệu liên quan và ba nằm trong top 10. Recall@10 bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1.0",
+        "textVi": "1,0"
+      },
+      {
+        "id": "B",
+        "text": "0.6",
+        "textVi": "0,6"
+      },
+      {
+        "id": "C",
+        "text": "0.5",
+        "textVi": "0,5"
+      },
+      {
+        "id": "D",
+        "text": "0.3",
+        "textVi": "0,3"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Recall@10 is retrieved relevant documents divided by all relevant documents: 3/5.",
+    "explanation_vi": "Recall@10 bằng số tài liệu liên quan truy xuất được chia tổng tài liệu liên quan: 3/5."
+  },
+  {
+    "id": "GENL-P10-029",
+    "domain": "Experimentation",
+    "topic": "Learning rate",
+    "objective": "3.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Training loss repeatedly diverges after large optimizer updates. Which change should be tested first?",
+    "questionVi": "Training loss liên tục phân kỳ sau các bước cập nhật lớn. Nên thử thay đổi nào trước?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase output temperature",
+        "textVi": "Tăng temperature đầu ra"
+      },
+      {
+        "id": "B",
+        "text": "Remove validation data",
+        "textVi": "Xóa dữ liệu validation"
+      },
+      {
+        "id": "C",
+        "text": "Increase learning rate sharply",
+        "textVi": "Tăng mạnh learning rate"
+      },
+      {
+        "id": "D",
+        "text": "Reduce learning rate",
+        "textVi": "Giảm learning rate"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "An excessive learning rate can overshoot useful minima; reducing it is a reasonable controlled test.",
+    "explanation_vi": "Learning rate quá lớn có thể vượt qua vùng cực tiểu hữu ích; giảm nó là thử nghiệm hợp lý."
+  },
+  {
+    "id": "GENL-P10-030",
+    "domain": "Experimentation",
+    "topic": "Early stopping",
+    "objective": "3.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Validation loss starts rising while training loss keeps falling. Which checkpoint selection strategy is appropriate?",
+    "questionVi": "Validation loss bắt đầu tăng trong khi training loss tiếp tục giảm. Chiến lược chọn checkpoint nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Always keep the final checkpoint",
+        "textVi": "Luôn giữ checkpoint cuối"
+      },
+      {
+        "id": "B",
+        "text": "Discard all checkpoints",
+        "textVi": "Xóa mọi checkpoint"
+      },
+      {
+        "id": "C",
+        "text": "Keep the checkpoint with best validation loss",
+        "textVi": "Giữ checkpoint có validation loss tốt nhất"
+      },
+      {
+        "id": "D",
+        "text": "Choose using final test loss repeatedly",
+        "textVi": "Liên tục chọn theo test loss"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Early stopping selects based on validation performance while preserving the final test set for unbiased assessment.",
+    "explanation_vi": "Early stopping chọn theo validation và giữ test cuối cho đánh giá độc lập."
+  },
+  {
+    "id": "GENL-P10-031",
+    "domain": "Experimentation",
+    "topic": "Reproducibility",
+    "objective": "3.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Which record is most useful for reproducing a training experiment?",
+    "questionVi": "Thông tin nào hữu ích nhất để tái lập thực nghiệm huấn luyện?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Data version, code revision, seed and configuration",
+        "textVi": "Phiên bản dữ liệu, mã nguồn, seed và cấu hình"
+      },
+      {
+        "id": "B",
+        "text": "Only model filename",
+        "textVi": "Chỉ tên tệp model"
+      },
+      {
+        "id": "C",
+        "text": "Only experiment duration",
+        "textVi": "Chỉ thời lượng thực nghiệm"
+      },
+      {
+        "id": "D",
+        "text": "Only final accuracy",
+        "textVi": "Chỉ accuracy cuối"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Versioned inputs and configuration support reproduction; hardware and nondeterministic operations may also matter.",
+    "explanation_vi": "Đầu vào và cấu hình có phiên bản hỗ trợ tái lập; phần cứng và phép toán không tất định cũng có thể ảnh hưởng."
+  },
+  {
+    "id": "GENL-P10-032",
+    "domain": "Experimentation",
+    "topic": "Human evaluation",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO practices improve reliability of human evaluation of generated answers?",
+    "questionVi": "Hai thực hành nào cải thiện độ tin cậy của đánh giá câu trả lời sinh bởi mô hình?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reveal the preferred model to raters",
+        "textVi": "Tiết lộ mô hình được ưu tiên cho người chấm"
+      },
+      {
+        "id": "B",
+        "text": "Change scoring criteria for each model",
+        "textVi": "Đổi tiêu chí chấm cho từng mô hình"
+      },
+      {
+        "id": "C",
+        "text": "Measure agreement among independent raters",
+        "textVi": "Đo mức đồng thuận giữa người chấm độc lập"
+      },
+      {
+        "id": "D",
+        "text": "Provide a consistent scoring rubric",
+        "textVi": "Cung cấp tiêu chí chấm nhất quán"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "A shared rubric and inter-rater agreement support consistency; revealing preferences or changing criteria introduces bias.",
+    "explanation_vi": "Tiêu chí chung và mức đồng thuận hỗ trợ tính nhất quán; tiết lộ ưu tiên hoặc đổi tiêu chí gây thiên lệch."
+  },
+  {
+    "id": "GENL-P10-033",
+    "domain": "Experimentation",
+    "topic": "Test contamination",
+    "objective": "3.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A developer repeatedly tunes prompts using the final test set. What is the best corrective action?",
+    "questionVi": "Lập trình viên liên tục chỉnh prompt bằng test cuối. Cách khắc phục tốt nhất là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rename the existing test set",
+        "textVi": "Đổi tên tập test hiện tại"
+      },
+      {
+        "id": "B",
+        "text": "Increase test-set duplication",
+        "textVi": "Tăng bản sao trong test"
+      },
+      {
+        "id": "C",
+        "text": "Report only the highest test score",
+        "textVi": "Chỉ báo điểm test cao nhất"
+      },
+      {
+        "id": "D",
+        "text": "Use a development set and obtain a fresh held-out test",
+        "textVi": "Dùng tập development và tạo test độc lập mới"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Repeated tuning makes the test set part of development; a fresh held-out set restores a more independent assessment.",
+    "explanation_vi": "Tinh chỉnh lặp khiến test thành dữ liệu development; test mới độc lập giúp đánh giá khách quan hơn."
+  },
+  {
+    "id": "GENL-P10-034",
+    "domain": "Software Development",
+    "topic": "CUDA",
+    "objective": "4.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Which NVIDIA platform enables developers to run general-purpose parallel computation on supported GPUs?",
+    "questionVi": "Nền tảng NVIDIA nào cho phép lập trình tính toán song song đa mục đích trên GPU hỗ trợ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Git",
+        "textVi": "Git"
+      },
+      {
+        "id": "B",
+        "text": "CUDA",
+        "textVi": "CUDA"
+      },
+      {
+        "id": "C",
+        "text": "ROUGE",
+        "textVi": "ROUGE"
+      },
+      {
+        "id": "D",
+        "text": "Pandas",
+        "textVi": "Pandas"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "CUDA provides GPU computing APIs and programming tools; the others serve unrelated purposes.",
+    "explanation_vi": "CUDA cung cấp API và công cụ lập trình GPU; các lựa chọn khác phục vụ mục đích khác."
+  },
+  {
+    "id": "GENL-P10-035",
+    "domain": "Software Development",
+    "topic": "Mixed precision",
+    "objective": "4.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Why might a team use mixed-precision training on supported hardware?",
+    "questionVi": "Vì sao nhóm dùng mixed precision khi huấn luyện trên phần cứng hỗ trợ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the need for validation",
+        "textVi": "Không cần validation"
+      },
+      {
+        "id": "B",
+        "text": "Eliminate all optimizer state",
+        "textVi": "Loại bỏ toàn bộ trạng thái optimizer"
+      },
+      {
+        "id": "C",
+        "text": "Guarantee identical results to FP32",
+        "textVi": "Đảm bảo kết quả giống hệt FP32"
+      },
+      {
+        "id": "D",
+        "text": "Reduce memory and accelerate suitable operations while managing numerical stability",
+        "textVi": "Giảm bộ nhớ và tăng tốc phép toán phù hợp đồng thời quản lý ổn định số"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Mixed precision can exploit lower-precision hardware and reduce memory, but numerical behavior must be checked.",
+    "explanation_vi": "Mixed precision tận dụng phần cứng độ chính xác thấp và giảm bộ nhớ nhưng cần kiểm tra hành vi số."
+  },
+  {
+    "id": "GENL-P10-036",
+    "domain": "Software Development",
+    "topic": "TensorRT",
+    "objective": "4.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A trained neural network needs optimized inference on NVIDIA GPUs. Which SDK is specifically intended for inference optimization?",
+    "questionVi": "Mạng đã huấn luyện cần tối ưu inference trên GPU NVIDIA. SDK nào chuyên tối ưu inference?",
+    "options": [
+      {
+        "id": "A",
+        "text": "cuDF",
+        "textVi": "cuDF"
+      },
+      {
+        "id": "B",
+        "text": "TensorRT",
+        "textVi": "TensorRT"
+      },
+      {
+        "id": "C",
+        "text": "spaCy",
+        "textVi": "spaCy"
+      },
+      {
+        "id": "D",
+        "text": "Jupyter",
+        "textVi": "Jupyter"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "TensorRT optimizes supported inference graphs and kernels; the others are not inference optimization SDKs.",
+    "explanation_vi": "TensorRT tối ưu đồ thị và kernel inference được hỗ trợ; các công cụ khác không phải SDK tối ưu inference."
+  },
+  {
+    "id": "GENL-P10-037",
+    "domain": "Software Development",
+    "topic": "Quantization",
+    "objective": "4.2",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO are potential effects of reducing inference weight precision from FP16 to INT8?",
+    "questionVi": "Hai tác động tiềm năng nào khi giảm độ chính xác trọng số inference từ FP16 xuống INT8?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Lower weight storage requirements",
+        "textVi": "Giảm dung lượng lưu trọng số"
+      },
+      {
+        "id": "B",
+        "text": "Automatic doubling of context window",
+        "textVi": "Tự động tăng gấp đôi cửa sổ ngữ cảnh"
+      },
+      {
+        "id": "C",
+        "text": "Possible degradation in model quality",
+        "textVi": "Có thể giảm chất lượng mô hình"
+      },
+      {
+        "id": "D",
+        "text": "Guaranteed identical outputs",
+        "textVi": "Đảm bảo đầu ra giống hệt"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "INT8 uses fewer bits per weight, but quantization can introduce error. Identical outputs and larger context windows are not guaranteed.",
+    "explanation_vi": "INT8 dùng ít bit hơn cho mỗi trọng số nhưng lượng tử hóa có thể gây sai số. Không đảm bảo đầu ra giống hệt hay cửa sổ ngữ cảnh lớn hơn."
+  },
+  {
+    "id": "GENL-P10-038",
+    "domain": "Software Development",
+    "topic": "Dynamic batching",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO statements about dynamic batching in an inference server are correct?",
+    "questionVi": "Hai nhận định nào về dynamic batching trong máy chủ inference là đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It can combine compatible requests",
+        "textVi": "Có thể gộp các yêu cầu tương thích"
+      },
+      {
+        "id": "B",
+        "text": "Queueing delay can increase latency",
+        "textVi": "Thời gian chờ hàng đợi có thể tăng độ trễ"
+      },
+      {
+        "id": "C",
+        "text": "It requires retraining model weights",
+        "textVi": "Yêu cầu huấn luyện lại trọng số"
+      },
+      {
+        "id": "D",
+        "text": "It always reduces latency for every request",
+        "textVi": "Luôn giảm độ trễ mọi yêu cầu"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Batching can improve utilization by combining requests, but waiting can increase latency. It does not require retraining or guarantee lower latency.",
+    "explanation_vi": "Batching có thể tăng hiệu suất sử dụng bằng cách gộp yêu cầu nhưng thời gian chờ có thể tăng độ trễ. Không cần huấn luyện lại và không đảm bảo giảm độ trễ."
+  },
+  {
+    "id": "GENL-P10-039",
+    "domain": "Software Development",
+    "topic": "NIM",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A developer wants a packaged NVIDIA inference microservice with an API for a supported model. Which offering fits?",
+    "questionVi": "Lập trình viên muốn microservice inference NVIDIA đóng gói có API cho model hỗ trợ. Sản phẩm nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NVIDIA cuDF",
+        "textVi": "NVIDIA cuDF"
+      },
+      {
+        "id": "B",
+        "text": "NumPy",
+        "textVi": "NumPy"
+      },
+      {
+        "id": "C",
+        "text": "NVIDIA NIM",
+        "textVi": "NVIDIA NIM"
+      },
+      {
+        "id": "D",
+        "text": "Git LFS",
+        "textVi": "Git LFS"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "NIM packages supported model inference with deployment and API interfaces; the alternatives serve other functions.",
+    "explanation_vi": "NIM đóng gói inference model hỗ trợ cùng giao diện triển khai và API; các lựa chọn khác có chức năng khác."
+  },
+  {
+    "id": "GENL-P10-040",
+    "domain": "Software Development",
+    "topic": "KV cache",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Why is a KV cache used during autoregressive generation?",
+    "questionVi": "Vì sao dùng KV cache trong sinh tự hồi quy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reuse previously computed attention keys and values",
+        "textVi": "Tái sử dụng key và value attention đã tính"
+      },
+      {
+        "id": "B",
+        "text": "Store all training gradients",
+        "textVi": "Lưu mọi gradient huấn luyện"
+      },
+      {
+        "id": "C",
+        "text": "Replace the tokenizer vocabulary",
+        "textVi": "Thay từ vựng tokenizer"
+      },
+      {
+        "id": "D",
+        "text": "Guarantee no hallucinations",
+        "textVi": "Đảm bảo không hallucination"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "KV caching avoids recomputing prior keys and values at each decode step at a memory cost.",
+    "explanation_vi": "KV cache tránh tính lại key và value trước đó mỗi bước decode, đổi lại tốn bộ nhớ."
+  },
+  {
+    "id": "GENL-P10-041",
+    "domain": "Software Development",
+    "topic": "Latency percentiles",
+    "objective": "4.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A service has acceptable median latency but users report occasional long waits. Which metric best exposes tail latency?",
+    "questionVi": "Dịch vụ có median latency tốt nhưng người dùng đôi khi chờ lâu. Metric nào thể hiện tail latency tốt nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Model parameter count",
+        "textVi": "Số tham số model"
+      },
+      {
+        "id": "B",
+        "text": "Minimum latency",
+        "textVi": "Độ trễ nhỏ nhất"
+      },
+      {
+        "id": "C",
+        "text": "P99 latency",
+        "textVi": "Độ trễ P99"
+      },
+      {
+        "id": "D",
+        "text": "Training accuracy",
+        "textVi": "Accuracy train"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "P99 describes the high-latency tail; median and minimum can hide slow requests.",
+    "explanation_vi": "P99 mô tả phần đuôi độ trễ cao; median và minimum có thể che khuất yêu cầu chậm."
+  },
+  {
+    "id": "GENL-P10-042",
+    "domain": "Software Development",
+    "topic": "Throughput",
+    "objective": "4.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A server generates 2,400 output tokens in 12 seconds across requests. What is aggregate output throughput?",
+    "questionVi": "Server sinh 2.400 token đầu ra trong 12 giây trên các yêu cầu. Throughput tổng bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "200 tokens/s",
+        "textVi": "200 token/giây"
+      },
+      {
+        "id": "B",
+        "text": "20 tokens/s",
+        "textVi": "20 token/giây"
+      },
+      {
+        "id": "C",
+        "text": "0.005 tokens/s",
+        "textVi": "0,005 token/giây"
+      },
+      {
+        "id": "D",
+        "text": "28800 tokens/s",
+        "textVi": "28800 token/giây"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Aggregate throughput is total generated tokens divided by elapsed time: 2400/12.",
+    "explanation_vi": "Throughput tổng bằng tổng token sinh chia thời gian: 2400/12."
+  },
+  {
+    "id": "GENL-P10-043",
+    "domain": "Software Development",
+    "topic": "Structured output",
+    "objective": "4.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An LLM returns JSON for an automated workflow. What should the application do before consuming it?",
+    "questionVi": "LLM trả JSON cho workflow tự động. Ứng dụng nên làm gì trước khi sử dụng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Execute every returned string as code",
+        "textVi": "Thực thi mọi chuỗi trả về như code"
+      },
+      {
+        "id": "B",
+        "text": "Parse and validate against the expected schema",
+        "textVi": "Parse và kiểm tra theo schema dự kiến"
+      },
+      {
+        "id": "C",
+        "text": "Assume valid JSON implies correct business facts",
+        "textVi": "Giả định JSON hợp lệ nghĩa là đúng nghiệp vụ"
+      },
+      {
+        "id": "D",
+        "text": "Disable error handling",
+        "textVi": "Tắt xử lý lỗi"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema validation checks structure and types; business constraints still require separate checks.",
+    "explanation_vi": "Schema validation kiểm tra cấu trúc và kiểu; ràng buộc nghiệp vụ vẫn cần kiểm tra riêng."
+  },
+  {
+    "id": "GENL-P10-044",
+    "domain": "Software Development",
+    "topic": "Python inference mode",
+    "objective": "4.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "In PyTorch, which context is intended to avoid autograd overhead for pure inference when compatible?",
+    "questionVi": "Trong PyTorch, context nào nhằm tránh chi phí autograd cho inference thuần khi tương thích?",
+    "options": [
+      {
+        "id": "A",
+        "text": "optimizer.step()",
+        "textVi": "optimizer.step()"
+      },
+      {
+        "id": "B",
+        "text": "torch.enable_grad()",
+        "textVi": "torch.enable_grad()"
+      },
+      {
+        "id": "C",
+        "text": "torch.inference_mode()",
+        "textVi": "torch.inference_mode()"
+      },
+      {
+        "id": "D",
+        "text": "loss.backward()",
+        "textVi": "loss.backward()"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Inference mode disables autograd-related tracking; model.eval() is separately needed for evaluation behavior of relevant layers.",
+    "explanation_vi": "Inference mode tắt theo dõi liên quan autograd; model.eval() vẫn cần riêng cho hành vi đánh giá của layer liên quan."
+  },
+  {
+    "id": "GENL-P10-045",
+    "domain": "Software Development",
+    "topic": "ONNX",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team needs a portable representation of a supported trained computation graph between frameworks. Which format is appropriate?",
+    "questionVi": "Nhóm cần biểu diễn đồ thị tính toán đã train có thể chuyển giữa framework hỗ trợ. Định dạng nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "PNG",
+        "textVi": "PNG"
+      },
+      {
+        "id": "B",
+        "text": "CSV",
+        "textVi": "CSV"
+      },
+      {
+        "id": "C",
+        "text": "Markdown",
+        "textVi": "Markdown"
+      },
+      {
+        "id": "D",
+        "text": "ONNX",
+        "textVi": "ONNX"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ONNX represents model graphs and tensors for interoperable runtimes, subject to operator compatibility.",
+    "explanation_vi": "ONNX biểu diễn đồ thị model và tensor cho runtime tương thích, tùy hỗ trợ operator."
+  },
+  {
+    "id": "GENL-P10-046",
+    "domain": "Trustworthy AI",
+    "topic": "Fairness",
+    "objective": "5.1",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which TWO practices help identify unfair performance disparities in a deployed classifier?",
+    "questionVi": "Hai thực hành nào giúp phát hiện chênh lệch hiệu năng thiếu công bằng của bộ phân loại đã triển khai?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Assume fairness because sensitive fields were removed",
+        "textVi": "Giả định công bằng vì đã bỏ trường nhạy cảm"
+      },
+      {
+        "id": "B",
+        "text": "Evaluate representative subgroup samples",
+        "textVi": "Đánh giá mẫu đại diện từng nhóm"
+      },
+      {
+        "id": "C",
+        "text": "Compare relevant error rates across groups",
+        "textVi": "So sánh tỷ lệ lỗi liên quan giữa các nhóm"
+      },
+      {
+        "id": "D",
+        "text": "Report only overall accuracy",
+        "textVi": "Chỉ báo cáo accuracy tổng thể"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "Group-level metrics and representative samples reveal disparities. Aggregate accuracy can hide them, and proxy features can retain sensitive information.",
+    "explanation_vi": "Chỉ số theo nhóm và mẫu đại diện giúp phát hiện chênh lệch. Accuracy tổng thể có thể che khuất chúng và đặc trưng đại diện có thể giữ thông tin nhạy cảm."
+  },
+  {
+    "id": "GENL-P10-047",
+    "domain": "Trustworthy AI",
+    "topic": "Data minimization",
+    "objective": "5.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A summarization pipeline receives customer records with unnecessary personal identifiers. What is the best privacy practice?",
+    "questionVi": "Pipeline tóm tắt nhận hồ sơ khách hàng chứa định danh cá nhân không cần thiết. Thực hành riêng tư tốt nhất là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Log all identifiers indefinitely",
+        "textVi": "Lưu log mọi định danh vô hạn"
+      },
+      {
+        "id": "B",
+        "text": "Send records to unrelated services",
+        "textVi": "Gửi hồ sơ tới dịch vụ không liên quan"
+      },
+      {
+        "id": "C",
+        "text": "Increase context length",
+        "textVi": "Tăng context length"
+      },
+      {
+        "id": "D",
+        "text": "Remove unnecessary identifiers before processing",
+        "textVi": "Loại bỏ định danh không cần trước xử lý"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Data minimization reduces unnecessary exposure; access control and retention policies remain important.",
+    "explanation_vi": "Tối thiểu hóa dữ liệu giảm phơi lộ không cần thiết; kiểm soát truy cập và lưu giữ vẫn quan trọng."
+  },
+  {
+    "id": "GENL-P10-048",
+    "domain": "Trustworthy AI",
+    "topic": "Prompt injection",
+    "objective": "5.2",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Which THREE controls reduce risk when an LLM processes untrusted retrieved documents and can call tools?",
+    "questionVi": "Ba biện pháp nào giảm rủi ro khi LLM xử lý tài liệu truy xuất không đáng tin và có thể gọi công cụ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Treat retrieved content as data rather than instructions",
+        "textVi": "Coi nội dung truy xuất là dữ liệu thay vì chỉ thị"
+      },
+      {
+        "id": "B",
+        "text": "Assume vector similarity proves content is safe",
+        "textVi": "Giả định độ tương đồng vector chứng minh nội dung an toàn"
+      },
+      {
+        "id": "C",
+        "text": "Require approval for sensitive actions",
+        "textVi": "Yêu cầu phê duyệt hành động nhạy cảm"
+      },
+      {
+        "id": "D",
+        "text": "Enforce least-privilege tool permissions outside the model",
+        "textVi": "Áp dụng quyền tối thiểu cho công cụ bên ngoài mô hình"
+      },
+      {
+        "id": "E",
+        "text": "Grant administrator access to all tools",
+        "textVi": "Cấp quyền quản trị cho mọi công cụ"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "Instruction separation, external authorization and approval provide layered protection. Broad privileges and similarity-based trust do not establish safety.",
+    "explanation_vi": "Phân tách chỉ thị, phân quyền bên ngoài và phê duyệt tạo bảo vệ nhiều lớp. Quyền rộng và độ tương đồng không chứng minh an toàn."
+  },
+  {
+    "id": "GENL-P10-049",
+    "domain": "Trustworthy AI",
+    "topic": "Human oversight",
+    "objective": "5.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An AI assistant proposes decisions with significant consequences for customers. Which control supports accountability?",
+    "questionVi": "Trợ lý AI đề xuất quyết định có hậu quả lớn với khách hàng. Kiểm soát nào hỗ trợ trách nhiệm giải trình?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Require authorized human review and record decisions",
+        "textVi": "Yêu cầu người có thẩm quyền review và ghi nhận quyết định"
+      },
+      {
+        "id": "B",
+        "text": "Allow the model to approve itself",
+        "textVi": "Cho model tự phê duyệt"
+      },
+      {
+        "id": "C",
+        "text": "Remove all audit records",
+        "textVi": "Xóa mọi bản ghi audit"
+      },
+      {
+        "id": "D",
+        "text": "Use a larger context window only",
+        "textVi": "Chỉ dùng context lớn hơn"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Human review and audit records establish oversight and traceability; model size alone cannot establish accountability.",
+    "explanation_vi": "Review của con người và audit tạo giám sát và truy vết; kích thước model không tự tạo trách nhiệm giải trình."
+  },
+  {
+    "id": "GENL-P10-050",
+    "domain": "Trustworthy AI",
+    "topic": "Grounded abstention",
+    "objective": "5.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A RAG assistant finds no reliable evidence for a factual question. Which behavior is most trustworthy?",
+    "questionVi": "Trợ lý RAG không tìm thấy bằng chứng đáng tin cho câu hỏi thực tế. Hành vi nào đáng tin nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "State insufficient evidence and request clarification or escalate",
+        "textVi": "Nêu thiếu bằng chứng và yêu cầu làm rõ hoặc chuyển cấp"
+      },
+      {
+        "id": "B",
+        "text": "Invent a plausible citation",
+        "textVi": "Bịa trích dẫn hợp lý"
+      },
+      {
+        "id": "C",
+        "text": "Hide uncertainty",
+        "textVi": "Che giấu bất định"
+      },
+      {
+        "id": "D",
+        "text": "Answer confidently from a random document",
+        "textVi": "Trả lời tự tin từ tài liệu ngẫu nhiên"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Abstention avoids unsupported claims; invented citations and hidden uncertainty undermine trust.",
+    "explanation_vi": "Từ chối kết luận khi thiếu bằng chứng tránh tuyên bố không có căn cứ; trích dẫn bịa và che giấu bất định làm giảm tin cậy."
+  }
+]

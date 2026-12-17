@@ -1067,6 +1067,10 @@
             practice09: {
                 label: 'Practice Exam 09', icon: '📓', file: 'docs/exams/nca-genl-practice-09',
                 data: PRACTICE_09_DATA, explanationsVi: PRACTICE_09_EXPLANATIONS_VI, durationSeconds: 3600, language: 'EN/VI'
+            },
+            practice10: {
+                label: 'Practice Exam 10', icon: '📓', file: 'docs/exams/nca-genl-practice-10',
+                data: PRACTICE_10_DATA, durationSeconds: 3600, language: 'EN/VI'
             }
         };
 
@@ -1125,7 +1129,7 @@
                         sourceId: examMode,
                         prompt: exam.data[idx].question,
                         options: exam.data[idx].options.map(opt => ({ letter: opt.id, text: opt.text })),
-                        explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${exam.explanationsVi[exam.data[idx].id]}`
+                        explanation: `<strong>Đáp án đúng: ${q.answer}</strong><br/>${exam.explanationsVi?.[exam.data[idx].id] || exam.data[idx].explanationVi}`
                     }))
                 );
                 return practice.map((q, idx) => ({
@@ -2026,8 +2030,8 @@
                 exam50_en: '📚 Reference Questions — English Timed Review (50 Questions • 60 Minutes)',
                 exam50_vi: '📚 Câu Hỏi Tham Khảo — Ôn Định Giờ Tiếng Việt (50 Câu • 60 Phút)',
                 set50: '📚 50 Câu Hỏi Tham Khảo Blueprint (Hiện Giải Thích Ngay)',
-                practice_all_en: `🇬🇧 Luyện ${total} Câu Từ Đề 01–05 (Giải Thích Tiếng Việt Ngay)`,
-                set50_en: `🇬🇧 Luyện ${total} Câu Từ Đề 01–05 (Giải Thích Tiếng Việt Ngay)`,
+                practice_all_en: `🇬🇧 Luyện ${total} câu trong ngân hàng đề (Giải thích tiếng Việt ngay)`,
+                set50_en: `🇬🇧 Luyện ${total} câu trong ngân hàng đề (Giải thích tiếng Việt ngay)`,
                 set30: '📚 30 Câu Hỏi Tham Khảo Luyện Nhanh',
                 all80: '📚 Toàn Bộ 80 Câu Hỏi Tham Khảo (50 + 30 Câu)',
                 reference_all_en: '📚 Reference Questions — 80 English Questions (Vietnamese Explanations)'
@@ -2147,14 +2151,14 @@
                                     ? 'Exam Simulation Mode: Select your answers (you can change choices anytime and flag items for review). Correct answers and detailed explanations are revealed ONLY after you click <strong>Submit Exam</strong>.'
                                     : 'Chế độ Phòng Thi Thật: Chọn hoặc đổi đáp án thoải mái, kết quả đúng/sai và lời giải chi tiết được ẩn hoàn toàn và CHỈ hiển thị sau khi bạn bấm <strong>Nộp Bài & Chấm Điểm</strong>.')
                                 : (allEnglishPractice
-                                    ? 'Ngân hàng câu hỏi từ đề gốc 01–05, tách riêng bộ câu hỏi tham khảo. Đề tổng hợp 06–07 dùng lại các câu nguồn nên không được cộng thêm vào ngân hàng này. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án chấm ngay khi chọn; câu nhiều đáp án cần bấm <strong>Kiểm tra đáp án</strong>.'
+                                    ? 'Ngân hàng gồm các câu hỏi từ đề 01–05 và 08–10. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án được chấm ngay khi chọn. Với câu nhiều đáp án, bấm <strong>Kiểm tra đáp án</strong> sau khi chọn.'
                                     : 'Chế độ Luyện Tập Phản Xạ: Chọn đáp án A/B/C/D để xem ngay lập tức phân tích chi tiết tại sao đáp án đó đúng và tại sao các phương án nhiễu sai.')}
                         </p>
                         <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
                             ${Object.entries(PRACTICE_EXAMS).map(([mode, exam]) => `
                                 <button class="complete-btn ${quizState.mode === mode ? 'completed' : ''}" onclick="switchQuizMode('${mode}')">${exam.icon} ${exam.label} (${exam.data.length}Q • ${exam.durationSeconds / 60}m • ${exam.language || 'EN'})</button>
                             `).join('')}
-                            <button class="complete-btn ${allEnglishPractice ? 'completed' : ''}" onclick="switchQuizMode('practice_all_en')">🇬🇧 Luyện Ngân Hàng Đề 01–05, 08–09 (Giải thích TV ngay)</button>
+                            <button class="complete-btn ${allEnglishPractice ? 'completed' : ''}" onclick="switchQuizMode('practice_all_en')">🇬🇧 Luyện ngân hàng đề (Giải thích tiếng Việt ngay)</button>
                         </div>
                         <details style="margin-top:16px;" ${!practiceExam && !allEnglishPractice ? 'open' : ''}>
                             <summary style="cursor:pointer; font-weight:700;">📚 Câu hỏi tham khảo (80 câu bổ sung)</summary>
