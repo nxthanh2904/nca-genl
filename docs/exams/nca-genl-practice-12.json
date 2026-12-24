@@ -1,0 +1,2147 @@
+[
+  {
+    "id": "GENL-P12-001",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Clustering",
+    "objective": "1.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A publisher groups 2 million articles into topics without any labels. Which family of methods does this use?",
+    "questionVi": "Một nhà xuất bản nhóm 2 triệu bài viết theo chủ đề mà không có nhãn sẵn. Đây là hình thức học nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reinforcement learning from page views.",
+        "textVi": "Học tăng cường từ lượt xem trang."
+      },
+      {
+        "id": "B",
+        "text": "Unsupervised learning, such as clustering.",
+        "textVi": "Học không giám sát, chẳng hạn như phân cụm."
+      },
+      {
+        "id": "C",
+        "text": "Regression on the article word counts.",
+        "textVi": "Hồi quy dựa trên số từ của bài viết."
+      },
+      {
+        "id": "D",
+        "text": "Supervised learning with labelled topic data.",
+        "textVi": "Học có giám sát với nhãn chủ đề."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Clustering groups related articles without target labels. Supervised learning needs targets, regression predicts a number and reinforcement learning uses rewards.",
+    "explanation_vi": "Phân cụm tìm các nhóm từ độ tương đồng giữa các bài. Học có giám sát cần nhãn đích, hồi quy dự đoán giá trị số, còn học tăng cường cần tín hiệu thưởng.",
+    "sourceQuestion": 1,
+    "sourceTimestamp": "1:39"
+  },
+  {
+    "id": "GENL-P12-002",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Hyperparameter selection",
+    "objective": "1.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A churn model for newspaper subscribers needs its regularization strength chosen. Where should this choice be made?",
+    "questionVi": "Nhóm cần chọn mức điều chuẩn cho mô hình dự đoán độc giả ngừng đăng ký báo. Nên chọn dựa trên dữ liệu nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "On validation folds, never on the final test set.",
+        "textVi": "Các phần validation trong kiểm định chéo, giữ riêng tập kiểm thử cuối."
+      },
+      {
+        "id": "B",
+        "text": "On the training set, choosing the lowest training loss.",
+        "textVi": "Tập huấn luyện, chọn mức có loss huấn luyện thấp nhất."
+      },
+      {
+        "id": "C",
+        "text": "On production data after the model has been released.",
+        "textVi": "Dữ liệu thực tế sau khi phát hành mô hình."
+      },
+      {
+        "id": "D",
+        "text": "On the test set, since it is the most honest data.",
+        "textVi": "Tập kiểm thử vì đây là dữ liệu khách quan nhất."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Tune regularization on validation folds and reserve the test set for a final estimate. Repeatedly using test scores to select settings can bias that estimate.",
+    "explanation_vi": "So sánh các mức điều chuẩn trên các phần validation. Nếu dùng điểm test để chọn cấu hình, kết quả test cuối có thể lạc quan quá mức.",
+    "sourceQuestion": 2,
+    "sourceTimestamp": "2:35"
+  },
+  {
+    "id": "GENL-P12-003",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Named entity recognition",
+    "objective": "1.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A newsroom wants to count how often each organization is mentioned across this week's articles. Which steps fit BEST?",
+    "questionVi": "Tòa soạn muốn đếm số lần từng tổ chức được nhắc đến trong các bài tuần này. Quy trình nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run K-means on article lengths, then count articles per cluster.",
+        "textVi": "Chạy K-means trên độ dài bài rồi đếm bài trong từng cụm."
+      },
+      {
+        "id": "B",
+        "text": "Run TensorRT on the articles, then count the engine's layer names.",
+        "textVi": "Chạy TensorRT trên các bài rồi đếm tên các lớp của engine."
+      },
+      {
+        "id": "C",
+        "text": "Run Keras image augmentation, then count the pixels per article.",
+        "textVi": "Tăng cường dữ liệu ảnh bằng Keras rồi đếm pixel của từng bài."
+      },
+      {
+        "id": "D",
+        "text": "Run spaCy NER, keep ORG entities, then count them with pandas.",
+        "textVi": "Dùng NER của spaCy, lọc thực thể ORG rồi đếm bằng pandas."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "A spaCy model with the ORG label can identify organizations for counting in pandas. Normalize aliases if several names refer to the same organization.",
+    "explanation_vi": "Mô hình NER có nhãn ORG giúp tìm tên tổ chức. Có thể chuẩn hóa tên viết tắt trước khi đếm để gộp các cách gọi cùng một tổ chức.",
+    "sourceQuestion": 3,
+    "sourceTimestamp": "3:31"
+  },
+  {
+    "id": "GENL-P12-004",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "NumPy broadcasting",
+    "objective": "1.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An associate needs element-wise maths on a 10,000 × 768 matrix of headline embeddings, such as normalizing each row. Which package is the natural choice on the CPU?",
+    "questionVi": "Cần chuẩn hóa từng hàng của ma trận embedding tiêu đề kích thước 10.000 × 768 trên CPU. Thư viện nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NLTK, with its stemmer applied to each number.",
+        "textVi": "NLTK, áp dụng thuật toán tách gốc từ cho từng số."
+      },
+      {
+        "id": "B",
+        "text": "Matplotlib, with its colour maps applied to each value.",
+        "textVi": "Matplotlib, áp bảng màu cho từng giá trị."
+      },
+      {
+        "id": "C",
+        "text": "NumPy, with vectorized operations and broadcasting.",
+        "textVi": "NumPy với phép toán vector hóa và broadcasting."
+      },
+      {
+        "id": "D",
+        "text": "spaCy, with its dependency parser on each row.",
+        "textVi": "spaCy, phân tích quan hệ cú pháp trên từng hàng."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "NumPy can divide rows by their respective norms using broadcasting. Handle zero-norm rows separately to avoid dividing by zero.",
+    "explanation_vi": "NumPy có thể chia từng hàng cho chuẩn tương ứng nhờ broadcasting. Khi chuẩn hóa L2, cần xử lý riêng hàng có chuẩn bằng 0 để tránh chia cho 0.",
+    "sourceQuestion": 4,
+    "sourceTimestamp": "4:30"
+  },
+  {
+    "id": "GENL-P12-005",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Residual connections",
+    "objective": "1.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A colleague asks why transformer blocks use residual connections. Which answer is BEST?",
+    "questionVi": "Vì sao các khối Transformer dùng kết nối tắt (residual connection)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They store the residual errors of training so the model can replay them.",
+        "textVi": "Để lưu sai số dư và phát lại khi huấn luyện."
+      },
+      {
+        "id": "B",
+        "text": "They pass each sub-layer's input forward, which helps deep networks train.",
+        "textVi": "Để truyền đầu vào của từng lớp con về phía trước, giúp huấn luyện mạng sâu."
+      },
+      {
+        "id": "C",
+        "text": "They add random noise to activations so that the model avoids overfitting.",
+        "textVi": "Để thêm nhiễu ngẫu nhiên vào các giá trị kích hoạt nhằm tránh quá khớp."
+      },
+      {
+        "id": "D",
+        "text": "They connect the tokenizer to the output layer, skipping all attention.",
+        "textVi": "Để nối bộ tách token với lớp đầu ra và bỏ qua toàn bộ attention."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "The sum x + F(x) gives signals and gradients a direct path through deep networks while retaining the contribution of the sub-layer.",
+    "explanation_vi": "Phép cộng x + F(x) tạo đường truyền trực tiếp cho cả tín hiệu và gradient qua nhiều lớp. Nhánh F vẫn đóng góp vào kết quả.",
+    "sourceQuestion": 5,
+    "sourceTimestamp": "5:31"
+  },
+  {
+    "id": "GENL-P12-006",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Diffusion models",
+    "objective": "1.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An image-generation tool for marketing creates pictures from text by starting with noise and removing it step by step. What type of model is this?",
+    "questionVi": "Công cụ tiếp thị tạo ảnh từ mô tả văn bản bằng cách bắt đầu từ nhiễu rồi khử nhiễu từng bước. Đây là loại mô hình nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A recurrent network.",
+        "textVi": "Mạng hồi tiếp (RNN)."
+      },
+      {
+        "id": "B",
+        "text": "An encoder-only model.",
+        "textVi": "Mô hình chỉ có bộ mã hóa."
+      },
+      {
+        "id": "C",
+        "text": "A k-NN classifier.",
+        "textVi": "Bộ phân loại k láng giềng gần nhất."
+      },
+      {
+        "id": "D",
+        "text": "A diffusion model.",
+        "textVi": "Mô hình khuếch tán."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Diffusion models learn to reverse a gradual noising process. The text conditions the denoising steps that produce the image.",
+    "explanation_vi": "Mô hình khuếch tán học cách đảo ngược quá trình thêm nhiễu dần dần. Mô tả văn bản định hướng quá trình khử nhiễu để tạo ảnh.",
+    "sourceQuestion": 6,
+    "sourceTimestamp": "6:31"
+  },
+  {
+    "id": "GENL-P12-007",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Sampling temperature",
+    "objective": "1.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A headline generator uses sampling but produces nearly identical headlines across runs. Which change is most likely to increase variety?",
+    "questionVi": "Khi lấy mẫu, mô hình tạo ra những tiêu đề nhạt nhẽo và gần giống nhau qua nhiều lần chạy. Thay đổi nào có khả năng tăng độ đa dạng nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the temperature moderately.",
+        "textVi": "Tăng nhiệt độ lấy mẫu ở mức vừa phải."
+      },
+      {
+        "id": "B",
+        "text": "Lower top-p to a very small value.",
+        "textVi": "Giảm top-p xuống rất thấp."
+      },
+      {
+        "id": "C",
+        "text": "Disable the repetition penalty.",
+        "textVi": "Tắt cơ chế phạt lặp."
+      },
+      {
+        "id": "D",
+        "text": "Switch to greedy decoding only.",
+        "textVi": "Chỉ dùng giải mã tham lam."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Higher temperature spreads probability over more tokens during sampling. A tiny top-p or greedy decoding restricts choices. Repetition penalties primarily affect repeats within a sequence.",
+    "explanation_vi": "Tăng nhiệt độ làm phân phối xác suất bớt tập trung vào các token đứng đầu. Top-p quá nhỏ hoặc giải mã tham lam lại thu hẹp lựa chọn. Phạt lặp chủ yếu tác động trong từng chuỗi.",
+    "sourceQuestion": 7,
+    "sourceTimestamp": "7:21"
+  },
+  {
+    "id": "GENL-P12-008",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Semantic recommendations",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A newsroom wants to recommend related articles. Which approach uses embeddings MOST directly?",
+    "questionVi": "Tòa soạn muốn gợi ý các bài liên quan. Cách nào sử dụng embedding trực tiếp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Recommend articles written by authors with similar sounding names.",
+        "textVi": "Gợi ý bài của tác giả có tên nghe giống nhau."
+      },
+      {
+        "id": "B",
+        "text": "Recommend articles with the same word count as the current article.",
+        "textVi": "Gợi ý bài có cùng số từ với bài đang đọc."
+      },
+      {
+        "id": "C",
+        "text": "Embed each article and recommend its nearest neighbours by cosine.",
+        "textVi": "Tạo embedding cho mỗi bài và gợi ý các láng giềng gần nhất theo độ tương đồng cosine."
+      },
+      {
+        "id": "D",
+        "text": "Recommend the newest articles regardless of their topic or content.",
+        "textVi": "Gợi ý bài mới nhất bất kể nội dung hay chủ đề."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "With a suitable embedding model, high cosine similarity suggests related content. Author names, length and recency are weaker proxies for topic.",
+    "explanation_vi": "Với mô hình embedding phù hợp, các bài gần nhau trong không gian vector thường có nội dung liên quan. Tên tác giả, độ dài và thời điểm đăng ít phản ánh chủ đề hơn.",
+    "sourceQuestion": 8,
+    "sourceTimestamp": "8:14"
+  },
+  {
+    "id": "GENL-P12-009",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Multilingual embeddings",
+    "objective": "1.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team must search across articles in English, Spanish and Hindi with one query box. What should the embedding model support?",
+    "questionVi": "Nhóm cần tìm bài bằng tiếng Anh, Tây Ban Nha và Hindi qua một ô tìm kiếm xuyên ngôn ngữ. Mô hình embedding cần hỗ trợ gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Multilingual embeddings that map all three languages into one space.",
+        "textVi": "Ánh xạ cả ba ngôn ngữ vào cùng một không gian vector."
+      },
+      {
+        "id": "B",
+        "text": "English only, since queries can be typed in English by every reader.",
+        "textVi": "Chỉ hỗ trợ tiếng Anh vì mọi độc giả đều có thể nhập tiếng Anh."
+      },
+      {
+        "id": "C",
+        "text": "Character counts per language, which compare texts in any language.",
+        "textVi": "Đếm ký tự theo ngôn ngữ để so sánh mọi văn bản."
+      },
+      {
+        "id": "D",
+        "text": "A separate monolingual model per language with no shared vector space.",
+        "textVi": "Mỗi ngôn ngữ dùng một mô hình đơn ngữ riêng với không gian vector độc lập."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "A shared, aligned space puts similar meanings near each other across languages. Distances between vectors in unrelated spaces are unreliable.",
+    "explanation_vi": "Không gian chung đã căn chỉnh giúp truy vấn và bài viết tương đồng về nghĩa nằm gần nhau dù khác ngôn ngữ. Khoảng cách giữa các vector từ hai hệ tọa độ độc lập thiếu ý nghĩa.",
+    "sourceQuestion": 9,
+    "sourceTimestamp": "9:09"
+  },
+  {
+    "id": "GENL-P12-010",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Few-shot prompting",
+    "objective": "1.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A marketing team wants product copy in a specific brand voice. It has ten approved examples. Which approach should it try FIRST?",
+    "questionVi": "Nhóm tiếp thị có mười mẫu nội dung sản phẩm đã duyệt và muốn viết đúng giọng thương hiệu. Nên thử cách nào trước?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Training a diffusion model on the approved examples of the voice.",
+        "textVi": "Huấn luyện mô hình khuếch tán trên các mẫu đã duyệt."
+      },
+      {
+        "id": "B",
+        "text": "Continued pretraining on the entire public web for brand voice.",
+        "textVi": "Tiếp tục tiền huấn luyện trên toàn bộ web công khai để học giọng thương hiệu."
+      },
+      {
+        "id": "C",
+        "text": "Lowering the context window so the model writes in fewer words.",
+        "textVi": "Thu nhỏ cửa sổ ngữ cảnh để mô hình viết ít từ hơn."
+      },
+      {
+        "id": "D",
+        "text": "Few-shot prompting with several approved examples in the prompt.",
+        "textVi": "Đưa vài mẫu đã duyệt vào prompt (few-shot prompting)."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "A few examples demonstrate vocabulary and tone at low cost. Reducing the context window only limits the amount of input the model can use.",
+    "explanation_vi": "Một vài mẫu cho thấy trực tiếp cách chọn từ và giọng điệu mong muốn với chi phí thử nghiệm thấp. Giảm ngữ cảnh chỉ giới hạn lượng thông tin mô hình nhận được.",
+    "sourceQuestion": 10,
+    "sourceTimestamp": "10:11"
+  },
+  {
+    "id": "GENL-P12-011",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Prompt specificity",
+    "objective": "1.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A prompt asks a model to 'write a short summary'. Results vary from one line to two pages. Which prompt principle was missed?",
+    "questionVi": "Với yêu cầu “viết bản tóm tắt ngắn”, đầu ra dao động từ một dòng đến hai trang. Người viết prompt đã bỏ qua nguyên tắc nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Be vague: leave room for the model's own creativity.",
+        "textVi": "Viết mơ hồ để mô hình tự sáng tạo."
+      },
+      {
+        "id": "B",
+        "text": "Be specific: state the length, audience and format.",
+        "textVi": "Nêu cụ thể độ dài, độc giả và định dạng."
+      },
+      {
+        "id": "C",
+        "text": "Be brief: shorter prompts always produce better text.",
+        "textVi": "Viết thật ngắn vì prompt ngắn luôn cho văn bản tốt hơn."
+      },
+      {
+        "id": "D",
+        "text": "Be repetitive: repeat the request ten times in a row.",
+        "textVi": "Lặp lại yêu cầu mười lần liên tiếp."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "“Short” is ambiguous. Asking for three bullets of up to 20 words each for general readers gives a concrete target.",
+    "explanation_vi": "“Ngắn” có nhiều cách hiểu. Yêu cầu ba gạch đầu dòng, mỗi dòng tối đa 20 từ, dành cho độc giả phổ thông giúp xác định rõ kết quả cần đạt.",
+    "sourceQuestion": 11,
+    "sourceTimestamp": "11:11"
+  },
+  {
+    "id": "GENL-P12-012",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Metadata filtering",
+    "objective": "1.6",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A newsroom builds a RAG assistant over its archive. Reporters ask about articles published in a specific year. Which design helps retrieval MOST?",
+    "questionVi": "Phóng viên dùng trợ lý RAG để tìm bài trong kho lưu trữ theo năm xuất bản. Thiết kế nào hỗ trợ truy xuất tốt nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask the LLM to ignore any article that isn't from the right year.",
+        "textVi": "Yêu cầu LLM bỏ qua bài xuất bản sai năm."
+      },
+      {
+        "id": "B",
+        "text": "Remove all dates from the articles before embedding them.",
+        "textVi": "Xóa mọi ngày tháng trước khi tạo embedding."
+      },
+      {
+        "id": "C",
+        "text": "Store publication dates as metadata and filter by date range.",
+        "textVi": "Lưu ngày xuất bản trong metadata và lọc theo khoảng ngày."
+      },
+      {
+        "id": "D",
+        "text": "Embed each article twice so older stories rank higher.",
+        "textVi": "Tạo embedding hai lần cho mỗi bài để ưu tiên tin cũ."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "A date filter restricts candidates during retrieval. Filtering only after retrieval can leave the model without relevant articles from the requested year.",
+    "explanation_vi": "Bộ lọc giới hạn ứng viên theo thời gian ngay khi tìm kiếm. Nếu chỉ nhắc LLM lọc sau đó, bài đúng năm có thể đã bị loại khỏi nhóm kết quả đầu.",
+    "sourceQuestion": 12,
+    "sourceTimestamp": "12:10"
+  },
+  {
+    "id": "GENL-P12-013",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Grounded quotation",
+    "objective": "1.6",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A media company wants a chatbot that answers questions about its subscription plans. The plans rarely change, but answers must be accurate and quoted. Which approach fits BEST?",
+    "questionVi": "Chatbot phải trả lời chính xác và trích nguyên văn các gói đăng ký ít thay đổi của công ty truyền thông. Cách nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "RAG over the plan pages, quoting the retrieved text in answers.",
+        "textVi": "Dùng RAG trên các trang giới thiệu gói và trích đoạn đã truy xuất."
+      },
+      {
+        "id": "B",
+        "text": "A model answering from pretraining, with no access to the plans.",
+        "textVi": "Chỉ dựa vào kiến thức tiền huấn luyện, không truy cập thông tin gói."
+      },
+      {
+        "id": "C",
+        "text": "A diffusion model that produces images of the plan pricing pages.",
+        "textVi": "Dùng mô hình khuếch tán tạo ảnh trang giá."
+      },
+      {
+        "id": "D",
+        "text": "A summarizer that rewrites the plans in different words each time.",
+        "textVi": "Dùng bộ tóm tắt diễn đạt lại thông tin gói mỗi lần."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Retrieval supplies current plan text for direct quotations. Verify each quote against its source passage to catch generation errors.",
+    "explanation_vi": "Truy xuất từ trang đang có hiệu lực cung cấp văn bản để trích dẫn. Nên kiểm tra từng trích dẫn với đoạn nguồn để tránh sai lệch khi sinh câu trả lời.",
+    "sourceQuestion": 13,
+    "sourceTimestamp": "13:11"
+  },
+  {
+    "id": "GENL-P12-014",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Document ingestion",
+    "objective": "1.6",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An archive has scanned magazine pages with photos, captions and tables. What must the text-only RAG ingestion pipeline handle first?",
+    "questionVi": "Kho lưu trữ có các trang tạp chí quét chứa ảnh, chú thích và bảng. Với RAG dùng embedding văn bản, cần làm gì trước khi chia đoạn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Embed the raw scanned images with a text-only embedding model directly.",
+        "textVi": "Đưa trực tiếp ảnh quét vào mô hình embedding chỉ nhận văn bản."
+      },
+      {
+        "id": "B",
+        "text": "Skip extraction, since vector databases read scans directly.",
+        "textVi": "Bỏ qua trích xuất vì cơ sở dữ liệu vector đọc được bản quét trực tiếp."
+      },
+      {
+        "id": "C",
+        "text": "Delete any page that contains a photo, table or a caption.",
+        "textVi": "Xóa mọi trang có ảnh, bảng hoặc chú thích."
+      },
+      {
+        "id": "D",
+        "text": "Extract text, captions and tables from the scans before chunking.",
+        "textVi": "Trích xuất văn bản, chú thích và bảng từ bản quét trước khi chia đoạn."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "OCR recovers text, while layout analysis helps preserve table structure and caption associations. A text-only embedding model needs these extracted passages.",
+    "explanation_vi": "OCR nhận dạng chữ, còn phân tích bố cục giúp giữ quan hệ giữa ô bảng, ảnh và chú thích. Nhờ đó từng đoạn văn bản có đủ ngữ cảnh để lập chỉ mục.",
+    "sourceQuestion": 14,
+    "sourceTimestamp": "14:14"
+  },
+  {
+    "id": "GENL-P12-015",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Vector search infrastructure",
+    "objective": "1.7",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team chooses between a library such as FAISS and a vector database such as Milvus for an archive search product. What does the database add?",
+    "questionVi": "Khi chọn giữa thư viện FAISS và cơ sở dữ liệu vector như Milvus cho sản phẩm tìm kiếm, cơ sở dữ liệu bổ sung gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nothing, because FAISS and Milvus are the same software package.",
+        "textVi": "Không có gì vì FAISS và Milvus là cùng một phần mềm."
+      },
+      {
+        "id": "B",
+        "text": "Better embeddings, because databases retrain the embedding model nightly.",
+        "textVi": "Embedding tốt hơn vì cơ sở dữ liệu huấn luyện lại mô hình mỗi đêm."
+      },
+      {
+        "id": "C",
+        "text": "Persistence, metadata filtering, updates and scaling as a service.",
+        "textVi": "Dịch vụ lưu trữ bền vững, lọc metadata, cập nhật và mở rộng quy mô."
+      },
+      {
+        "id": "D",
+        "text": "Text generation, because databases include a built-in chat model.",
+        "textVi": "Khả năng sinh văn bản nhờ mô hình hội thoại tích hợp sẵn."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "FAISS supplies indexes and similarity search algorithms. Milvus integrates data management, filtered queries and distributed operations into a database service.",
+    "explanation_vi": "FAISS cung cấp cấu trúc chỉ mục và thuật toán tìm kiếm. Milvus tích hợp quản lý dữ liệu, truy vấn có bộ lọc và vận hành phân tán ở cấp dịch vụ.",
+    "sourceQuestion": 15,
+    "sourceTimestamp": "15:20"
+  },
+  {
+    "id": "GENL-P12-016",
+    "domain": "Core Machine Learning and AI Knowledge",
+    "topic": "Mixture of Experts",
+    "objective": "1.8",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team hears that newer LLMs use Mixture of Experts and wonders about serving cost. Which statement is MOST accurate? Assume all weights stay resident across the serving devices.",
+    "questionVi": "Nhóm muốn ước tính chi phí phục vụ LLM dùng Mixture of Experts (MoE). Nhận định nào chính xác nhất khi giữ toàn bộ trọng số trong bộ nhớ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "MoE models need no GPUs, because each expert is a small CPU program.",
+        "textVi": "MoE không cần GPU vì mỗi chuyên gia là một chương trình CPU nhỏ."
+      },
+      {
+        "id": "B",
+        "text": "Compute per token tracks active experts, but all experts must fit in memory.",
+        "textVi": "Chi phí tính toán mỗi token phụ thuộc các chuyên gia được kích hoạt, còn bộ nhớ phải chứa mọi chuyên gia."
+      },
+      {
+        "id": "C",
+        "text": "Only active experts are loaded, so the memory needs match a small dense model.",
+        "textVi": "Chỉ nạp chuyên gia đang hoạt động nên bộ nhớ tương đương mô hình đặc nhỏ."
+      },
+      {
+        "id": "D",
+        "text": "MoE models can't be served at all, because experts can't be batched.",
+        "textVi": "Không thể triển khai MoE vì các chuyên gia không xử lý theo lô được."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Routing activates a subset of experts per token. In a fully resident deployment even inactive experts occupy memory, potentially distributed across devices.",
+    "explanation_vi": "Bộ định tuyến chọn một số chuyên gia cho mỗi token. Với cách triển khai giữ sẵn trọng số, các chuyên gia còn lại vẫn chiếm bộ nhớ, có thể phân bố trên nhiều thiết bị.",
+    "sourceQuestion": 16,
+    "sourceTimestamp": "16:22"
+  },
+  {
+    "id": "GENL-P12-017",
+    "domain": "Data Analysis",
+    "topic": "Bigram frequency",
+    "objective": "2.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An associate explores reader comments and wants the most frequent two-word phrases. Which technique fits?",
+    "questionVi": "Muốn tìm các cụm hai từ xuất hiện nhiều nhất trong bình luận của độc giả, nên dùng kỹ thuật nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compute R-squared between comment lengths.",
+        "textVi": "Tính R² giữa độ dài các bình luận."
+      },
+      {
+        "id": "B",
+        "text": "Plot a histogram of each comment's timestamp.",
+        "textVi": "Vẽ histogram thời điểm gửi bình luận."
+      },
+      {
+        "id": "C",
+        "text": "Count word bigrams after tokenizing each comment.",
+        "textVi": "Tách từ rồi đếm các cặp từ liền kề (bigram)."
+      },
+      {
+        "id": "D",
+        "text": "Train a diffusion model on the comment text.",
+        "textVi": "Huấn luyện mô hình khuếch tán trên bình luận."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "With word tokens, adjacent pairs form bigrams. Count within each comment and aggregate to avoid inventing phrases across comment boundaries.",
+    "explanation_vi": "Với token là từ, mỗi cặp từ liên tiếp tạo một bigram. Đếm trong từng bình luận rồi cộng tần suất để tránh tạo cặp giả ở ranh giới hai bình luận.",
+    "sourceQuestion": 17,
+    "sourceTimestamp": "18:04"
+  },
+  {
+    "id": "GENL-P12-018",
+    "domain": "Data Analysis",
+    "topic": "RAPIDS cuDF",
+    "objective": "2.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An analyst wants to know whether article read time differs by device. The data has 30 million rows and pandas is slow. With a compatible GPU, which acceleration method should the analyst try with the least change?",
+    "questionVi": "Một nhà phân tích so sánh thời gian đọc theo thiết bị trên 30 triệu dòng. pandas chạy chậm. Nếu có GPU tương thích, nên thử cách nào để ít sửa mã nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run the same pandas code with cudf.pandas on a GPU.",
+        "textVi": "Chạy mã pandas hiện có với cudf.pandas trên GPU."
+      },
+      {
+        "id": "B",
+        "text": "Sample 50 rows and compute the averages from those.",
+        "textVi": "Chọn 50 dòng rồi tính trung bình từ mẫu đó."
+      },
+      {
+        "id": "C",
+        "text": "Rewrite the analysis as a Keras neural network model.",
+        "textVi": "Viết lại phân tích thành mạng nơ-ron Keras."
+      },
+      {
+        "id": "D",
+        "text": "Convert the data to images and analyse those pixels.",
+        "textVi": "Đổi bảng thành ảnh và phân tích pixel."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "cudf.pandas accelerates supported operations on the GPU and can fall back to pandas on the CPU. Benchmark the actual workload to measure the gain.",
+    "explanation_vi": "cudf.pandas tăng tốc các phép toán được hỗ trợ trên GPU và có thể chuyển về pandas trên CPU cho thao tác khác. Cần đo thời gian trên dữ liệu thực để biết mức tăng tốc.",
+    "sourceQuestion": 18,
+    "sourceTimestamp": "18:55"
+  },
+  {
+    "id": "GENL-P12-019",
+    "domain": "Data Analysis",
+    "topic": "Probabilistic scoring",
+    "objective": "2.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A headline click-prediction model outputs probabilities. Which of these metrics evaluates probability quality and heavily penalizes confident errors?",
+    "questionVi": "Mô hình dự đoán lượt nhấp vào tiêu đề trả về xác suất. Trong các lựa chọn sau, chỉ số nào nhạy với dự đoán sai nhưng rất tự tin?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of model layers.",
+        "textVi": "Số lớp của mô hình."
+      },
+      {
+        "id": "B",
+        "text": "Log loss (cross-entropy).",
+        "textVi": "Log loss (entropy chéo)."
+      },
+      {
+        "id": "C",
+        "text": "Accuracy at one threshold.",
+        "textVi": "Accuracy tại một ngưỡng."
+      },
+      {
+        "id": "D",
+        "text": "BLEU against references.",
+        "textVi": "BLEU so với văn bản tham chiếu."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Log loss penalizes low probability assigned to the observed outcome. It reflects both discrimination and calibration. A reliability diagram helps examine calibration separately.",
+    "explanation_vi": "Log loss tăng mạnh khi xác suất gán cho kết quả thực rất nhỏ. Chỉ số này phản ánh cả khả năng phân biệt và hiệu chuẩn. Dùng thêm biểu đồ độ tin cậy để xem riêng độ hiệu chuẩn.",
+    "sourceQuestion": 19,
+    "sourceTimestamp": "19:57"
+  },
+  {
+    "id": "GENL-P12-020",
+    "domain": "Data Analysis",
+    "topic": "Translation metrics",
+    "objective": "2.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A translation model for article localization is evaluated against human reference translations. Which metric is the classic automatic choice?",
+    "questionVi": "Nhóm so sánh bản dịch tự động của bài báo với bản dịch tham chiếu do con người viết. Chỉ số tự động kinh điển nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "MAE score.",
+        "textVi": "MAE."
+      },
+      {
+        "id": "B",
+        "text": "ROC AUC.",
+        "textVi": "Diện tích dưới đường ROC."
+      },
+      {
+        "id": "C",
+        "text": "Recall@10.",
+        "textVi": "Recall@10."
+      },
+      {
+        "id": "D",
+        "text": "BLEU score.",
+        "textVi": "BLEU."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "BLEU combines clipped n-gram precision with a brevity penalty. Meaning and fluency deserve additional evaluation.",
+    "explanation_vi": "BLEU kết hợp precision n-gram có giới hạn số lần khớp với hệ số phạt bản dịch quá ngắn. Cần đánh giá thêm nếu muốn kiểm tra nghĩa và độ tự nhiên.",
+    "sourceQuestion": 20,
+    "sourceTimestamp": "20:48"
+  },
+  {
+    "id": "GENL-P12-021",
+    "domain": "Data Analysis",
+    "topic": "Tagging precision",
+    "objective": "2.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team compares two article-tagging models. Model A has higher recall but lower precision than model B. Editors prioritize minimizing the fraction of assigned tags that are wrong. Which model fits?",
+    "questionVi": "Mô hình gắn thẻ A có recall cao hơn nhưng precision thấp hơn B. Biên tập viên ưu tiên giảm tỷ lệ thẻ sai trong số thẻ đã gắn. Chọn mô hình nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Model A, since higher recall means a lower fraction of incorrect tags.",
+        "textVi": "A vì recall cao hơn đồng nghĩa tỷ lệ thẻ sai thấp hơn."
+      },
+      {
+        "id": "B",
+        "text": "Either model, since precision and recall are the same.",
+        "textVi": "Mô hình nào cũng được vì precision và recall giống nhau."
+      },
+      {
+        "id": "C",
+        "text": "Model B, since higher precision means a lower fraction of incorrect tags.",
+        "textVi": "B vì precision cao hơn tương ứng tỷ lệ thẻ sai thấp hơn."
+      },
+      {
+        "id": "D",
+        "text": "Neither model, since tags can't be measured with metrics.",
+        "textVi": "Cả hai đều không phù hợp vì không thể đo chất lượng gắn thẻ."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Precision is the fraction of assigned tags that are correct. The incorrect fraction is 1 − precision. Recall measures the fraction of all relevant tags found.",
+    "explanation_vi": "Precision là tỷ lệ thẻ đúng trong số thẻ đã gắn. Tỷ lệ thẻ sai bằng 1 − precision. Recall đo phần thẻ đúng cần có mà mô hình tìm được.",
+    "sourceQuestion": 21,
+    "sourceTimestamp": "21:34"
+  },
+  {
+    "id": "GENL-P12-022",
+    "domain": "Data Analysis",
+    "topic": "Randomized experiments",
+    "objective": "2.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A senior data scientist asks an associate to check whether a new recommendation widget increased reading time. Which approach is MOST sound?",
+    "questionVi": "Cần kiểm tra xem tiện ích gợi ý mới có làm tăng thời gian đọc hay không. Thiết kế nào đáng tin cậy nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compare reading time this month with last month's holiday period.",
+        "textVi": "So sánh tháng này với kỳ nghỉ tháng trước."
+      },
+      {
+        "id": "B",
+        "text": "Report the highest daily value since the widget was launched.",
+        "textVi": "Báo cáo giá trị ngày cao nhất kể từ lúc ra mắt."
+      },
+      {
+        "id": "C",
+        "text": "Ask five editors whether reading time feels like it has gone up.",
+        "textVi": "Hỏi năm biên tập viên xem họ có cảm thấy thời gian đọc tăng lên."
+      },
+      {
+        "id": "D",
+        "text": "Compare a randomized test and control group over the same period.",
+        "textVi": "Phân ngẫu nhiên độc giả vào nhóm thử nghiệm và đối chứng rồi so sánh cùng kỳ."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Random assignment helps balance pre-existing differences. Concurrent measurement reduces the influence of seasonality and news events.",
+    "explanation_vi": "Phân nhóm ngẫu nhiên giúp cân bằng các khác biệt sẵn có. Đo cùng thời gian giúp giảm ảnh hưởng của mùa vụ và các sự kiện tin tức.",
+    "sourceQuestion": 22,
+    "sourceTimestamp": "22:38"
+  },
+  {
+    "id": "GENL-P12-023",
+    "domain": "Data Analysis",
+    "topic": "Categorical visualization",
+    "objective": "2.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An associate shows how readers are split across five age groups for one newsletter. The audience is non-technical. Which chart fits BEST?",
+    "questionVi": "Cần trình bày tỷ lệ độc giả của một bản tin theo năm nhóm tuổi cho người ít kiến thức kỹ thuật. Nên dùng biểu đồ nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A sorted bar chart of the share in each age group.",
+        "textVi": "Biểu đồ cột thể hiện tỷ lệ, sắp theo nhóm tuổi."
+      },
+      {
+        "id": "B",
+        "text": "A line chart linking the age groups in random order.",
+        "textVi": "Biểu đồ đường nối các nhóm tuổi theo thứ tự ngẫu nhiên."
+      },
+      {
+        "id": "C",
+        "text": "A 3D surface plot of the age groups and their shares.",
+        "textVi": "Biểu đồ bề mặt 3D của nhóm tuổi và tỷ lệ."
+      },
+      {
+        "id": "D",
+        "text": "A scatter plot of age group against reader ID.",
+        "textVi": "Biểu đồ phân tán giữa nhóm tuổi và mã độc giả."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Bars with a common baseline make proportions easy to compare. Ordering the groups by age makes the distribution easy to follow.",
+    "explanation_vi": "Các cột có chung đường gốc giúp so sánh tỷ lệ trực tiếp. Sắp theo tuổi giúp người xem theo dõi phân bố từ trẻ đến lớn tuổi.",
+    "sourceQuestion": 23,
+    "sourceTimestamp": "23:35"
+  },
+  {
+    "id": "GENL-P12-024",
+    "domain": "Data Analysis",
+    "topic": "Correlation and causation",
+    "objective": "2.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A study finds that readers who use the app's dark mode read more articles. A manager wants to force dark mode on everyone. What should the associate point out?",
+    "questionVi": "Người dùng chế độ tối đọc nhiều bài hơn. Quản lý muốn buộc mọi người dùng chế độ này. Cần lưu ý điều gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Correlation can't exist between a display setting and any behaviour.",
+        "textVi": "Cài đặt hiển thị không thể tương quan với hành vi."
+      },
+      {
+        "id": "B",
+        "text": "Heavy readers may choose dark mode, so it may not cause more reading.",
+        "textVi": "Người vốn đọc nhiều có thể chủ động chọn chế độ tối, nên chưa rõ chế độ này có làm họ đọc nhiều hơn hay không."
+      },
+      {
+        "id": "C",
+        "text": "Dark mode must cause more reading, since the correlation is strong.",
+        "textVi": "Tương quan mạnh chứng minh chế độ tối làm tăng số bài đọc."
+      },
+      {
+        "id": "D",
+        "text": "The effect proves reading is unrelated to the app's interface at all.",
+        "textVi": "Kết quả chứng minh việc đọc hoàn toàn độc lập với giao diện."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Self-selection can explain the observed difference. A randomized experiment can help estimate the causal effect of dark mode.",
+    "explanation_vi": "Việc độc giả tự chọn chế độ hiển thị có thể tạo ra chênh lệch quan sát được. Thử nghiệm ngẫu nhiên có thể giúp ước lượng tác động của chế độ tối.",
+    "sourceQuestion": 24,
+    "sourceTimestamp": "24:31"
+  },
+  {
+    "id": "GENL-P12-025",
+    "domain": "Experimentation",
+    "topic": "Near-duplicate detection",
+    "objective": "3.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team builds a corpus of articles for continued pretraining and finds syndicated stories duplicated across many sites with small edits. Which technique removes them?",
+    "questionVi": "Trong tập bài dùng để tiếp tục tiền huấn luyện, nhiều trang đăng lại cùng một tin với vài chỉnh sửa. Cách nào giúp loại các bản gần trùng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Language identification, which detects syndicated stories by tone.",
+        "textVi": "Nhận diện ngôn ngữ để phát hiện tin đăng lại qua giọng văn."
+      },
+      {
+        "id": "B",
+        "text": "Exact hashing only, which catches the stories with any small difference.",
+        "textVi": "Chỉ so khớp chính xác để tìm cả những bản có thay đổi nhỏ."
+      },
+      {
+        "id": "C",
+        "text": "Sequence packing, which merges duplicates into one longer sequence.",
+        "textVi": "Ghép chuỗi để biến các bản trùng thành một chuỗi dài."
+      },
+      {
+        "id": "D",
+        "text": "Fuzzy deduplication, such as MinHash with locality-sensitive hashing.",
+        "textVi": "Khử trùng lặp gần đúng bằng MinHash kết hợp LSH."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "MinHash estimates similarity between sets of shingles. Locality-sensitive hashing finds candidate pairs for verification. Exact matching can miss small edits.",
+    "explanation_vi": "MinHash ước lượng độ tương đồng giữa các tập n-gram. LSH giúp tìm nhanh cặp ứng viên để kiểm tra trước khi loại bản trùng. So khớp nguyên văn dễ bỏ sót bản đã sửa.",
+    "sourceQuestion": 25,
+    "sourceTimestamp": "26:17"
+  },
+  {
+    "id": "GENL-P12-026",
+    "domain": "Experimentation",
+    "topic": "Corpus quality filtering",
+    "objective": "3.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team wants an LLM to rate the quality of web pages so it can keep the best ones for pretraining. Which step is this?",
+    "questionVi": "Nhóm dùng LLM chấm chất lượng trang web để chỉ giữ những trang tốt nhất cho tiền huấn luyện. Đây là bước nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "KV cache allocation for the batch inference run.",
+        "textVi": "Cấp phát KV cache cho suy luận theo lô."
+      },
+      {
+        "id": "B",
+        "text": "Model-based quality filtering of the corpus.",
+        "textVi": "Dùng mô hình lọc chất lượng tập văn bản."
+      },
+      {
+        "id": "C",
+        "text": "Tensor parallelism across several GPUs.",
+        "textVi": "Song song hóa tensor trên nhiều GPU."
+      },
+      {
+        "id": "D",
+        "text": "Learning-rate warmup for the first epoch.",
+        "textVi": "Tăng dần tốc độ học trong epoch đầu."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "A model score determines which documents to retain. Compare a sample against human criteria to check for unintended exclusions.",
+    "explanation_vi": "Điểm do mô hình gán quyết định tài liệu được giữ lại. Nên đối chiếu một mẫu với tiêu chí của người duyệt để phát hiện việc loại nhầm tài liệu tốt.",
+    "sourceQuestion": 26,
+    "sourceTimestamp": "27:24"
+  },
+  {
+    "id": "GENL-P12-027",
+    "domain": "Experimentation",
+    "topic": "Parameter-efficient fine-tuning",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team wants to fine-tune a 7-billion-parameter model to write in a house style on one GPU with 24 GB. Which method fits BEST?",
+    "questionVi": "Nhóm muốn điều chỉnh mô hình 7 tỷ tham số theo văn phong tòa soạn trên một GPU 24 GB. Nên thử phương pháp nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "LoRA or QLoRA adapters on a frozen base.",
+        "textVi": "Dùng adapter LoRA hoặc QLoRA trên mô hình nền đóng băng."
+      },
+      {
+        "id": "B",
+        "text": "Pretraining from scratch on the archive.",
+        "textVi": "Tiền huấn luyện từ đầu trên kho bài."
+      },
+      {
+        "id": "C",
+        "text": "Full FP32 fine-tuning with Adam optimizer states.",
+        "textVi": "Tinh chỉnh toàn bộ bằng FP32 với trạng thái Adam."
+      },
+      {
+        "id": "D",
+        "text": "Tensor parallelism across one GPU only.",
+        "textVi": "Song song hóa tensor chỉ trên một GPU."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "LoRA trains low-rank matrices. QLoRA also quantizes the base weights. Actual memory use depends on sequence length, batch size and activations.",
+    "explanation_vi": "LoRA chỉ huấn luyện các ma trận hạng thấp. QLoRA còn lượng tử hóa trọng số nền. Mức dùng bộ nhớ thực tế phụ thuộc độ dài chuỗi, kích thước batch và các giá trị kích hoạt.",
+    "sourceQuestion": 27,
+    "sourceTimestamp": "28:22"
+  },
+  {
+    "id": "GENL-P12-028",
+    "domain": "Experimentation",
+    "topic": "Early stopping",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Training loss falls smoothly, but validation loss starts rising after epoch 2 of 6. If epoch 2 has the lowest validation loss, what should the associate recommend?",
+    "questionVi": "Loss huấn luyện giảm đều nhưng loss validation bắt đầu tăng sau epoch 2 trong 6 epoch. Nên đề xuất gì nếu epoch 2 có loss validation thấp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the learning rate for all of the remaining epochs.",
+        "textVi": "Tăng tốc độ học cho toàn bộ epoch còn lại."
+      },
+      {
+        "id": "B",
+        "text": "Delete the validation set so the gap disappears.",
+        "textVi": "Xóa tập validation để mất đi chênh lệch."
+      },
+      {
+        "id": "C",
+        "text": "Keep the epoch-2 checkpoint and use early stopping.",
+        "textVi": "Giữ checkpoint ở epoch 2 và áp dụng dừng sớm."
+      },
+      {
+        "id": "D",
+        "text": "Train for twelve epochs to push validation down.",
+        "textVi": "Huấn luyện 12 epoch để ép loss validation giảm."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Diverging losses suggest overfitting. Early stopping restores the best validation checkpoint and leaves the test set for final evaluation.",
+    "explanation_vi": "Hai đường loss đi ngược chiều gợi ý quá khớp. Dừng sớm cho phép khôi phục checkpoint tốt nhất theo validation và dành tập test cho đánh giá cuối.",
+    "sourceQuestion": 28,
+    "sourceTimestamp": "29:24"
+  },
+  {
+    "id": "GENL-P12-029",
+    "domain": "Experimentation",
+    "topic": "Pipeline parallelism",
+    "objective": "3.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team splits a model's layers into stages on different GPUs and streams micro-batches through them. What is this technique?",
+    "questionVi": "Nhóm chia các lớp của mô hình thành các giai đoạn trên nhiều GPU và lần lượt đưa micro-batch qua các giai đoạn. Kỹ thuật này gọi là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Soft prompt tuning.",
+        "textVi": "Tinh chỉnh prompt mềm."
+      },
+      {
+        "id": "B",
+        "text": "Pipeline parallelism.",
+        "textVi": "Song song hóa theo đường ống."
+      },
+      {
+        "id": "C",
+        "text": "Data parallelism.",
+        "textVi": "Song song hóa dữ liệu."
+      },
+      {
+        "id": "D",
+        "text": "Beam search decoding.",
+        "textVi": "Giải mã bằng tìm kiếm chùm."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Each stage runs a group of layers and passes activations to the next. Different stages can process different micro-batches concurrently.",
+    "explanation_vi": "Mỗi giai đoạn thực hiện một nhóm lớp và chuyển kết quả cho giai đoạn kế. Nhiều micro-batch có thể đi qua các giai đoạn khác nhau cùng lúc.",
+    "sourceQuestion": 29,
+    "sourceTimestamp": "30:19"
+  },
+  {
+    "id": "GENL-P12-030",
+    "domain": "Experimentation",
+    "topic": "Annotator welfare",
+    "objective": "3.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Editors will judge AI-written headlines for an alignment dataset. Some headlines cover violent news. What should the data-collection plan include?",
+    "questionVi": "Biên tập viên sẽ chấm tiêu đề do AI viết để tạo dữ liệu căn chỉnh. Một số tiêu đề liên quan đến bạo lực. Kế hoạch thu thập cần có gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Unpaid volunteer work, so that the dataset stays low cost.",
+        "textVi": "Dùng tình nguyện viên không lương để giảm chi phí."
+      },
+      {
+        "id": "B",
+        "text": "Nothing special, because editors handle violent news every day.",
+        "textVi": "Không cần biện pháp riêng vì biên tập viên xử lý tin bạo lực hằng ngày."
+      },
+      {
+        "id": "C",
+        "text": "Content warnings, consent, opt-outs and support for the editors.",
+        "textVi": "Cảnh báo nội dung, lấy ý kiến đồng thuận, cho phép rút lui và hỗ trợ người chấm."
+      },
+      {
+        "id": "D",
+        "text": "Hidden topics, so that editors' ratings are not influenced.",
+        "textVi": "Giấu chủ đề để tránh ảnh hưởng đến điểm số."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Advance warnings support informed consent. Editors should be able to skip distressing items, obtain support and receive fair compensation.",
+    "explanation_vi": "Cảnh báo trước giúp người chấm quyết định có tham gia hay không. Cần cho phép bỏ qua nội dung gây khó chịu, hỗ trợ khi cần và trả công công bằng.",
+    "sourceQuestion": 30,
+    "sourceTimestamp": "31:08"
+  },
+  {
+    "id": "GENL-P12-031",
+    "domain": "Experimentation",
+    "topic": "AI preference labels",
+    "objective": "3.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team skips human labelling and uses a strong model to choose the better of two article summaries for alignment data. What should it still do?",
+    "questionVi": "Nhóm dùng mô hình mạnh chọn bản tốt hơn giữa hai bản tóm tắt để tạo dữ liệu căn chỉnh. Nhóm vẫn cần làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check a sample of the AI labels against human judgements.",
+        "textVi": "Đối chiếu một mẫu nhãn AI với nhận xét của con người."
+      },
+      {
+        "id": "B",
+        "text": "Delete the summaries the model is unsure about at random.",
+        "textVi": "Xóa ngẫu nhiên các bản tóm tắt mà mô hình phân vân."
+      },
+      {
+        "id": "C",
+        "text": "Train on the labels twice, so that any errors cancel out.",
+        "textVi": "Huấn luyện hai lần trên cùng nhãn để lỗi tự triệt tiêu."
+      },
+      {
+        "id": "D",
+        "text": "Nothing, since AI labels always match human preferences.",
+        "textVi": "Không cần làm gì vì AI luôn chọn giống con người."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "An AI judge can favor a particular style or length. Independent human review of a representative sample helps detect systematic disagreements before training.",
+    "explanation_vi": "Mô hình chấm có thể thiên vị một văn phong hoặc độ dài. So sánh trên mẫu đại diện do người chấm độc lập giúp phát hiện sai lệch trước khi dùng nhãn.",
+    "sourceQuestion": 31,
+    "sourceTimestamp": "32:12"
+  },
+  {
+    "id": "GENL-P12-032",
+    "domain": "Experimentation",
+    "topic": "Summarization evaluation",
+    "objective": "3.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A summarization model for news briefs is being compared with the current one. Which evaluation combination is MOST complete?",
+    "questionVi": "Nhóm so sánh mô hình tóm tắt bản tin mới với mô hình hiện tại. Tổ hợp đánh giá nào đầy đủ nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Word count alone, since shorter briefs are always better ones.",
+        "textVi": "Chỉ đếm từ vì bản tin ngắn hơn luôn tốt hơn."
+      },
+      {
+        "id": "B",
+        "text": "Training loss alone, since lower loss means better news briefs.",
+        "textVi": "Chỉ xem loss huấn luyện vì loss thấp hơn đồng nghĩa bản tin tốt hơn."
+      },
+      {
+        "id": "C",
+        "text": "ROUGE alone, since it captures both coverage and factual accuracy.",
+        "textVi": "Chỉ dùng ROUGE vì chỉ số này đo cả độ bao phủ và độ chính xác của sự kiện."
+      },
+      {
+        "id": "D",
+        "text": "ROUGE on references, plus faithfulness checks and editor review.",
+        "textVi": "Dùng ROUGE với bản tham chiếu, kiểm tra tính trung thực với nguồn và nhờ biên tập viên đánh giá."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "ROUGE measures textual overlap. Checking the original article catches factual errors, and editors can judge clarity and relevance.",
+    "explanation_vi": "ROUGE đo mức trùng khớp văn bản. Đối chiếu với bài gốc giúp phát hiện sai sự kiện, còn biên tập viên đánh giá độ rõ ràng và tầm quan trọng của ý được chọn.",
+    "sourceQuestion": 32,
+    "sourceTimestamp": "33:13"
+  },
+  {
+    "id": "GENL-P12-033",
+    "domain": "Experimentation",
+    "topic": "Benchmark reproducibility",
+    "objective": "3.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team uses LM Evaluation Harness to compare models but gets different MMLU scores from a published leaderboard. What is the MOST likely reason?",
+    "questionVi": "Khi dùng LM Evaluation Harness, nhóm thu được điểm MMLU khác bảng xếp hạng đã công bố cho cùng mô hình. Nguyên nhân nào hợp lý nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Different few-shot counts, prompt formats or precision settings.",
+        "textVi": "Khác số ví dụ few-shot, định dạng prompt hoặc độ chính xác số học."
+      },
+      {
+        "id": "B",
+        "text": "The harness only works on CPUs, which lowers every model's score.",
+        "textVi": "Công cụ chỉ chạy trên CPU nên điểm mọi mô hình đều giảm."
+      },
+      {
+        "id": "C",
+        "text": "MMLU changes its questions every day for every user who runs it.",
+        "textVi": "MMLU thay câu hỏi hằng ngày cho từng người chạy."
+      },
+      {
+        "id": "D",
+        "text": "Leaderboards never use real benchmarks, so scores can't match.",
+        "textVi": "Bảng xếp hạng không bao giờ dùng benchmark thật nên điểm không thể trùng."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Even identical weights can yield different results when inputs or numerical settings change. Compare task revisions, example counts, prompt templates and data types.",
+    "explanation_vi": "Cùng trọng số vẫn có thể cho kết quả khác nếu đầu vào hoặc cách tính thay đổi. Cần đối chiếu phiên bản tác vụ, số ví dụ, mẫu prompt và kiểu dữ liệu.",
+    "sourceQuestion": 33,
+    "sourceTimestamp": "34:15"
+  },
+  {
+    "id": "GENL-P12-034",
+    "domain": "Experimentation",
+    "topic": "Reranker ablation",
+    "objective": "3.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An associate tests whether adding a reranker improves an archive-search assistant. Which design is MOST sound?",
+    "questionVi": "Cần kiểm tra tác dụng của bộ xếp hạng lại đối với trợ lý tìm kiếm kho bài. Thiết kế nào đáng tin cậy nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A new prompt and model added at the same time as the reranker.",
+        "textVi": "Đổi cả prompt và mô hình khi thêm bộ xếp hạng lại."
+      },
+      {
+        "id": "B",
+        "text": "Only qualitative impressions from the associate's own tests.",
+        "textVi": "Chỉ dựa vào cảm nhận của người tự thử."
+      },
+      {
+        "id": "C",
+        "text": "Different eval sets for each variant to cover more topics.",
+        "textVi": "Dùng các tập đánh giá khác nhau cho từng phiên bản để bao phủ nhiều chủ đề."
+      },
+      {
+        "id": "D",
+        "text": "Same eval set and settings, with and without the reranker.",
+        "textVi": "Dùng cùng tập đánh giá và cấu hình, lần lượt bật và tắt bộ xếp hạng lại."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Keeping queries, index and scoring fixed isolates the effect of reranking. Changing several components at once confounds the comparison.",
+    "explanation_vi": "So sánh trên cùng truy vấn, chỉ mục và tiêu chí chấm giúp quy chênh lệch kết quả cho bước xếp hạng lại. Đổi nhiều thành phần cùng lúc gây nhiễu.",
+    "sourceQuestion": 34,
+    "sourceTimestamp": "35:19"
+  },
+  {
+    "id": "GENL-P12-035",
+    "domain": "Experimentation",
+    "topic": "Concurrency tuning",
+    "objective": "3.6",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team measures an LLM endpoint at concurrency 1, 8, 32 and 64. Throughput rises, but latency climbs steeply after 32. How should it maximize throughput subject to a latency target?",
+    "questionVi": "Thử endpoint LLM với 1, 8, 32 và 64 yêu cầu đồng thời. Thông lượng tăng nhưng độ trễ tăng mạnh sau 32. Để tối đa hóa thông lượng trong giới hạn độ trễ, nên chọn thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore latency, since users care only about total throughput.",
+        "textVi": "Bỏ qua độ trễ vì người dùng chỉ quan tâm tổng thông lượng."
+      },
+      {
+        "id": "B",
+        "text": "Pick the highest concurrency that still meets the latency target.",
+        "textVi": "Chọn mức đồng thời cao nhất đã thử vẫn đạt mục tiêu độ trễ."
+      },
+      {
+        "id": "C",
+        "text": "Always run at concurrency 1, since latency is lowest there.",
+        "textVi": "Luôn chạy ở mức 1 vì độ trễ thấp nhất."
+      },
+      {
+        "id": "D",
+        "text": "Always run at concurrency 64, since the throughput is highest there.",
+        "textVi": "Luôn chạy ở mức 64 vì thông lượng cao nhất."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "When throughput increases with load, exclude configurations that violate the latency target and select the fastest remaining one. The actual target determines whether 64 qualifies.",
+    "explanation_vi": "Khi thông lượng tăng theo tải, hãy loại các mức vi phạm mục tiêu độ trễ rồi chọn mức có thông lượng cao nhất còn lại. Cần biết ngưỡng cụ thể mới kết luận được mức 32 hay 64.",
+    "sourceQuestion": 35,
+    "sourceTimestamp": "36:13"
+  },
+  {
+    "id": "GENL-P12-036",
+    "domain": "Experimentation",
+    "topic": "On-device inference",
+    "objective": "3.7",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team must choose a model for a mobile news app that summarizes offline on the phone. Which factor is MOST decisive?",
+    "questionVi": "Ứng dụng tin tức cần tóm tắt ngoại tuyến ngay trên điện thoại. Yếu tố nào quyết định nhất khi chọn mô hình?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the model has the highest score on a cloud GPU leaderboard.",
+        "textVi": "Mô hình có đứng đầu bảng xếp hạng GPU đám mây hay không."
+      },
+      {
+        "id": "B",
+        "text": "Whether the model's name is popular among technology journalists.",
+        "textVi": "Tên mô hình có được phóng viên công nghệ ưa chuộng hay không."
+      },
+      {
+        "id": "C",
+        "text": "Whether the model is small enough to run on the device's hardware.",
+        "textVi": "Mô hình có đủ nhỏ để chạy trên phần cứng điện thoại hay không."
+      },
+      {
+        "id": "D",
+        "text": "Whether the model was trained on the most recent web snapshot.",
+        "textVi": "Mô hình có được huấn luyện trên bản chụp web mới nhất hay không."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "The phone needs sufficient memory and supported operations. Measure latency and peak memory on the target hardware to confirm usability.",
+    "explanation_vi": "Điện thoại cần đủ bộ nhớ và hỗ trợ các phép toán của mô hình. Đo độ trễ và mức dùng bộ nhớ trên thiết bị đích cho biết trải nghiệm thực tế.",
+    "sourceQuestion": 36,
+    "sourceTimestamp": "37:20"
+  },
+  {
+    "id": "GENL-P12-037",
+    "domain": "Software Development",
+    "topic": "Podcast search",
+    "objective": "4.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A publisher wants a pipeline that transcribes podcasts, summarizes them and stores the summaries for semantic search. Which components are needed?",
+    "questionVi": "Nhà xuất bản muốn chép lời podcast, tóm tắt rồi lưu bản tóm tắt để tìm kiếm ngữ nghĩa. Cần những thành phần nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Speech recognition, an LLM, an embedding model and a vector store.",
+        "textVi": "Nhận dạng giọng nói, LLM, mô hình embedding và kho vector."
+      },
+      {
+        "id": "B",
+        "text": "A reranker only, since it can transcribe and summarize audio.",
+        "textVi": "Chỉ cần bộ xếp hạng lại vì nó có thể chép lời và tóm tắt âm thanh."
+      },
+      {
+        "id": "C",
+        "text": "A diffusion model, a GPU monitor and a spreadsheet of all the episodes.",
+        "textVi": "Mô hình khuếch tán, trình giám sát GPU và bảng tính các tập."
+      },
+      {
+        "id": "D",
+        "text": "An image classifier, a tokenizer and a load balancer only.",
+        "textVi": "Chỉ cần bộ phân loại ảnh, bộ tách token và bộ cân bằng tải."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Speech recognition produces a transcript for the LLM to summarize. The embedding model encodes the summary for similarity search in the vector store.",
+    "explanation_vi": "Nhận dạng giọng nói chuyển âm thanh thành chữ để LLM tóm tắt. Mô hình embedding mã hóa bản tóm tắt thành vector, sau đó kho vector hỗ trợ tìm kiếm theo độ tương đồng.",
+    "sourceQuestion": 37,
+    "sourceTimestamp": "38:54"
+  },
+  {
+    "id": "GENL-P12-038",
+    "domain": "Software Development",
+    "topic": "Inference memory",
+    "objective": "4.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A newsroom tool must run on a single workstation GPU with 16 GB. For a short context and GPU-resident weights, which model choice fits BEST?",
+    "questionVi": "Công cụ tòa soạn phải suy luận trên một GPU 16 GB, giữ trọng số trên GPU. Với ngữ cảnh ngắn, lựa chọn nào khả thi nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A 30-billion-parameter model in FP32 precision.",
+        "textVi": "Mô hình 30 tỷ tham số ở FP32."
+      },
+      {
+        "id": "B",
+        "text": "A 70-billion-parameter model stored in FP16 precision.",
+        "textVi": "Mô hình 70 tỷ tham số ở FP16."
+      },
+      {
+        "id": "C",
+        "text": "A 405-billion-parameter model in FP16 on that same GPU.",
+        "textVi": "Mô hình 405 tỷ tham số ở FP16 trên chính GPU đó."
+      },
+      {
+        "id": "D",
+        "text": "A model of about 7 to 8 billion parameters in INT4 or INT8.",
+        "textVi": "Mô hình khoảng 7–8 tỷ tham số ở INT4 hoặc INT8."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Eight billion weights take about 4 GB at INT4 or 8 GB at INT8 before quantization overhead. Allow room for the KV cache and workspace. Even 30B FP32 weights alone require about 120 GB.",
+    "explanation_vi": "Với 8 tỷ tham số, riêng trọng số cần khoảng 4 GB ở INT4 hoặc 8 GB ở INT8 trước phụ phí lượng tử hóa. Cần dự trù thêm bộ nhớ cho KV cache và vùng làm việc. Riêng trọng số 30B FP32 đã cần khoảng 120 GB.",
+    "sourceQuestion": 38,
+    "sourceTimestamp": "40:02"
+  },
+  {
+    "id": "GENL-P12-039",
+    "domain": "Software Development",
+    "topic": "NVIDIA NIM",
+    "objective": "4.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A media company wants its developers to test several LLMs through one API before choosing. Which option fits BEST?",
+    "questionVi": "Công ty muốn lập trình viên thử nhiều LLM qua cùng giao diện API trước khi chọn. Giải pháp nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A Grafana dashboard that answers prompts with each of the models.",
+        "textVi": "Dashboard Grafana trả lời prompt bằng từng mô hình."
+      },
+      {
+        "id": "B",
+        "text": "A separate custom API written by hand for every candidate model.",
+        "textVi": "Tự viết một API riêng cho từng mô hình ứng viên."
+      },
+      {
+        "id": "C",
+        "text": "NVIDIA NIM endpoints with the same OpenAI-compatible API for each model.",
+        "textVi": "Các endpoint NVIDIA NIM hỗ trợ cùng API tương thích OpenAI cho từng mô hình."
+      },
+      {
+        "id": "D",
+        "text": "A vector database that runs each LLM as a stored procedure.",
+        "textVi": "Cơ sở dữ liệu vector chạy từng LLM như thủ tục lưu trữ."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "NIM endpoints supporting the same chat operation allow reuse of client code by changing the base URL and model name. Check model-specific parameters and capabilities.",
+    "explanation_vi": "Với các endpoint hỗ trợ cùng thao tác chat, nhóm có thể dùng lại mã máy khách và đổi cấu hình URL cùng tên mô hình. Cần kiểm tra tham số và tính năng riêng của mỗi mô hình.",
+    "sourceQuestion": 39,
+    "sourceTimestamp": "41:14"
+  },
+  {
+    "id": "GENL-P12-040",
+    "domain": "Software Development",
+    "topic": "Output validation",
+    "objective": "4.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team builds a social-media caption generator that must never exceed 280 characters. Which implementation is MOST reliable?",
+    "questionVi": "Ứng dụng tạo chú thích mạng xã hội phải giữ mọi bài đăng trong giới hạn 280 ký tự. Cách nào đáng tin cậy nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Trust the prompt instruction and post the output directly.",
+        "textVi": "Tin vào yêu cầu trong prompt rồi đăng ngay đầu ra."
+      },
+      {
+        "id": "B",
+        "text": "Ask for at most 280 characters and validate length before posting.",
+        "textVi": "Yêu cầu tối đa 280 ký tự và kiểm tra độ dài trước khi đăng."
+      },
+      {
+        "id": "C",
+        "text": "Set top-k to 280 so that outputs have 280 characters.",
+        "textVi": "Đặt top-k bằng 280 để đầu ra có 280 ký tự."
+      },
+      {
+        "id": "D",
+        "text": "Use an embedding model to shorten each caption on its own.",
+        "textVi": "Dùng mô hình embedding tự rút ngắn từng chú thích."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Count characters according to the platform's rules and block or regenerate overlong outputs. Top-k limits candidate tokens at each sampling step.",
+    "explanation_vi": "Ứng dụng cần đếm theo quy tắc của nền tảng và chặn hoặc yêu cầu viết lại khi quá dài. Top-k giới hạn số token ứng viên ở mỗi bước lấy mẫu.",
+    "sourceQuestion": 40,
+    "sourceTimestamp": "42:19"
+  },
+  {
+    "id": "GENL-P12-041",
+    "domain": "Software Development",
+    "topic": "Index freshness",
+    "objective": "4.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A newsroom chatbot must answer questions about stories published in the last hour. Which architecture supports this?",
+    "questionVi": "Chatbot tòa soạn phải trả lời về các bài đăng trong một giờ qua. Kiến trúc nào hỗ trợ yêu cầu này?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Continuous ingestion into the RAG index as stories are published.",
+        "textVi": "Cập nhật liên tục chỉ mục RAG ngay khi có bài mới."
+      },
+      {
+        "id": "B",
+        "text": "Monthly fine-tuning of the LLM on the newest published stories.",
+        "textVi": "Tinh chỉnh LLM hằng tháng bằng tin mới."
+      },
+      {
+        "id": "C",
+        "text": "A static index built once when the chatbot is first launched.",
+        "textVi": "Dùng chỉ mục tĩnh tạo một lần khi phát hành chatbot."
+      },
+      {
+        "id": "D",
+        "text": "A larger model whose pretraining contains next week's stories.",
+        "textVi": "Dùng mô hình lớn hơn đã tiền huấn luyện trên tin tuần sau."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Indexing each story soon after publication enables timely retrieval. Monitor the delay between publication and search availability.",
+    "explanation_vi": "Đưa bài vào chỉ mục ngay sau khi đăng giúp truy xuất tin mới. Cần theo dõi khoảng trễ từ lúc xuất bản đến khi bài có thể tìm thấy.",
+    "sourceQuestion": 41,
+    "sourceTimestamp": "43:21"
+  },
+  {
+    "id": "GENL-P12-042",
+    "domain": "Software Development",
+    "topic": "Tool use",
+    "objective": "4.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team wants an assistant that drafts article outlines and then searches the archive for supporting sources. Which pattern fits?",
+    "questionVi": "Trợ lý cần soạn dàn ý bài viết rồi tìm nguồn trong kho lưu trữ để củng cố các luận điểm. Mẫu thiết kế nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A diffusion model that draws the outline and finds the sources.",
+        "textVi": "Mô hình khuếch tán vẽ dàn ý rồi tìm nguồn."
+      },
+      {
+        "id": "B",
+        "text": "A single zero-shot prompt with no tools and no access to the archive.",
+        "textVi": "Một prompt zero-shot không có công cụ hay quyền truy cập kho bài."
+      },
+      {
+        "id": "C",
+        "text": "A fixed template that lists the same sources for every outline.",
+        "textVi": "Mẫu cố định liệt kê cùng nguồn cho mọi dàn ý."
+      },
+      {
+        "id": "D",
+        "text": "An agent-style loop with an archive-search tool the model can call.",
+        "textVi": "Vòng lặp tác tử cho phép mô hình gọi công cụ tìm kiếm kho bài."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "An agent can turn outline points into queries, call search and attach relevant sources. A fixed source list can miss evidence for individual claims.",
+    "explanation_vi": "Tác tử có thể chuyển từng ý thành truy vấn, gọi công cụ và dùng kết quả để gắn nguồn phù hợp. Danh sách cố định dễ bỏ sót nguồn liên quan đến từng ý.",
+    "sourceQuestion": 42,
+    "sourceTimestamp": "44:18"
+  },
+  {
+    "id": "GENL-P12-043",
+    "domain": "Software Development",
+    "topic": "Traffic spikes",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A breaking-news spike sends ten times the usual traffic to a summarization endpoint. Which design keeps it responsive?",
+    "questionVi": "Tin nóng khiến lưu lượng đến dịch vụ tóm tắt tăng gấp mười. Thiết kế nào giúp dịch vụ tiếp tục phản hồi kịp thời?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turning off health checks so that replicas never restart.",
+        "textVi": "Tắt kiểm tra sức khỏe để các bản sao không khởi động lại."
+      },
+      {
+        "id": "B",
+        "text": "Autoscaling replicas with request queuing and rate limits.",
+        "textVi": "Tự động tăng giảm số bản sao, kết hợp hàng đợi và giới hạn tốc độ yêu cầu."
+      },
+      {
+        "id": "C",
+        "text": "One replica with no queue, rejecting requests at random.",
+        "textVi": "Dùng một bản sao không có hàng đợi và từ chối yêu cầu ngẫu nhiên."
+      },
+      {
+        "id": "D",
+        "text": "Switching to FP32 so that each request is more accurate.",
+        "textVi": "Chuyển sang FP32 để mỗi yêu cầu chính xác hơn."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "More replicas add capacity. A bounded queue and rate limits control load and waiting times while new replicas start.",
+    "explanation_vi": "Tăng số bản sao bổ sung năng lực xử lý. Trong thời gian chờ khởi động, hàng đợi có giới hạn và giới hạn tốc độ giúp kiểm soát tải và thời gian chờ.",
+    "sourceQuestion": 43,
+    "sourceTimestamp": "45:20"
+  },
+  {
+    "id": "GENL-P12-044",
+    "domain": "Software Development",
+    "topic": "AWQ evaluation",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team quantizes its headline model's weights to INT4 with AWQ. What should it verify before switching production traffic?",
+    "questionVi": "Nhóm dùng AWQ lượng tử hóa trọng số mô hình tạo tiêu đề sang INT4. Cần xác minh điều gì trước khi chuyển lưu lượng thực tế?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The GPU's driver version matches the article publish date.",
+        "textVi": "Phiên bản trình điều khiển GPU trùng ngày đăng bài."
+      },
+      {
+        "id": "B",
+        "text": "The tokenizer now uses four bits for each token it makes.",
+        "textVi": "Bộ tách token đã chuyển sang dùng bốn bit cho mỗi token."
+      },
+      {
+        "id": "C",
+        "text": "Quality on the eval set stays within the agreed tolerance.",
+        "textVi": "Chất lượng trên tập đánh giá vẫn nằm trong mức sai lệch cho phép."
+      },
+      {
+        "id": "D",
+        "text": "The model file has exactly the same size as the FP16 one.",
+        "textVi": "Tệp mô hình có kích thước bằng đúng tệp FP16."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Weight quantization can reduce quality. Compare against the original model with the same evaluation set and generation settings to test the agreed threshold.",
+    "explanation_vi": "Lượng tử hóa trọng số có thể làm giảm chất lượng. So sánh với bản gốc trên cùng tập đánh giá và cấu hình sinh để kiểm tra ngưỡng chấp nhận đã thống nhất.",
+    "sourceQuestion": 44,
+    "sourceTimestamp": "46:17"
+  },
+  {
+    "id": "GENL-P12-045",
+    "domain": "Software Development",
+    "topic": "Decode bandwidth",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Why is autoregressive LLM decoding at small batch sizes often limited by GPU memory bandwidth?",
+    "questionVi": "Khi giải mã tự hồi quy với batch nhỏ, vì sao tốc độ sinh token của LLM thường bị giới hạn bởi băng thông bộ nhớ GPU?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each new token retrains the model, which needs more memory.",
+        "textVi": "Mỗi token mới huấn luyện lại mô hình nên cần thêm bộ nhớ."
+      },
+      {
+        "id": "B",
+        "text": "Each new token is written to disk before it is returned.",
+        "textVi": "Mỗi token mới được ghi vào đĩa trước khi trả về."
+      },
+      {
+        "id": "C",
+        "text": "Each new token is embedded and stored in a vector index.",
+        "textVi": "Mỗi token mới được tạo embedding rồi lưu vào chỉ mục vector."
+      },
+      {
+        "id": "D",
+        "text": "Each decoding step reads model weights and the KV cache from memory.",
+        "textVi": "Mỗi bước sinh token phải đọc trọng số và KV cache từ bộ nhớ."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "At small batch sizes each weight read supports relatively little arithmetic. Transferring weights and cached keys and values can dominate decode time.",
+    "explanation_vi": "Với batch nhỏ, mỗi lần đọc trọng số phục vụ ít phép tính. Thời gian chuyển trọng số và KV cache có thể chiếm phần lớn thời gian một bước giải mã.",
+    "sourceQuestion": 45,
+    "sourceTimestamp": "47:17"
+  },
+  {
+    "id": "GENL-P12-046",
+    "domain": "Software Development",
+    "topic": "TensorRT-LLM",
+    "objective": "4.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team serves an LLM on a newer GPU with FP8 support. Which tool builds an optimized FP8 engine for it?",
+    "questionVi": "Nhóm triển khai LLM trên GPU hỗ trợ FP8. Công cụ nào có thể xây dựng engine suy luận FP8 tối ưu cho cấu hình tương thích?",
+    "options": [
+      {
+        "id": "A",
+        "text": "TensorRT-LLM.",
+        "textVi": "TensorRT-LLM."
+      },
+      {
+        "id": "B",
+        "text": "Matplotlib.",
+        "textVi": "Matplotlib."
+      },
+      {
+        "id": "C",
+        "text": "pandas API.",
+        "textVi": "API pandas."
+      },
+      {
+        "id": "D",
+        "text": "NLTK tools.",
+        "textVi": "Bộ công cụ NLTK."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "TensorRT-LLM supports optimized LLM engines on compatible hardware. Matplotlib plots data, pandas handles tables and NLTK processes language.",
+    "explanation_vi": "TensorRT-LLM hỗ trợ xây dựng engine tối ưu cho LLM trên phần cứng tương thích. Matplotlib dùng để vẽ, pandas xử lý bảng và NLTK xử lý ngôn ngữ.",
+    "sourceQuestion": 46,
+    "sourceTimestamp": "48:15"
+  },
+  {
+    "id": "GENL-P12-047",
+    "domain": "Software Development",
+    "topic": "Output drift",
+    "objective": "4.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A content-tagging service's tag distribution suddenly shifts: 'politics' tags drop by half overnight. What should the associate check first?",
+    "questionVi": "Tỷ lệ nhãn “chính trị” của dịch vụ gắn thẻ đột ngột giảm một nửa sau một đêm. Nên kiểm tra gì đầu tiên?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The GPU fan speed during the overnight batch tagging run.",
+        "textVi": "Tốc độ quạt GPU trong lần chạy đêm."
+      },
+      {
+        "id": "B",
+        "text": "Recent changes to the model, prompt or input pipeline.",
+        "textVi": "Các thay đổi gần đây ở mô hình, prompt hoặc quy trình xử lý đầu vào."
+      },
+      {
+        "id": "C",
+        "text": "The number of editors who logged in that evening.",
+        "textVi": "Số biên tập viên đăng nhập tối đó."
+      },
+      {
+        "id": "D",
+        "text": "The colour of the dashboard showing the tag counts.",
+        "textVi": "Màu của bảng theo dõi số nhãn."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Compare deployment versions and sample inputs before and after the shift to distinguish pipeline errors from a real change in the news mix.",
+    "explanation_vi": "So sánh phiên bản triển khai và mẫu đầu vào trước và sau thời điểm thay đổi giúp phân biệt lỗi xử lý với thay đổi thực trong chủ đề tin tức.",
+    "sourceQuestion": 47,
+    "sourceTimestamp": "49:04"
+  },
+  {
+    "id": "GENL-P12-048",
+    "domain": "Software Development",
+    "topic": "Pipeline completeness",
+    "objective": "4.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A team runs an experiment pipeline that writes results to a shared table. Which monitoring catches a run that silently wrote no rows?",
+    "questionVi": "Một quy trình thử nghiệm ghi kết quả vào bảng chung. Cách giám sát nào phát hiện lần chạy kết thúc bình thường nhưng không ghi dòng nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Count the number of Python files in the pipeline's repo.",
+        "textVi": "Đếm số tệp Python trong kho mã."
+      },
+      {
+        "id": "B",
+        "text": "Compare the run's start time with the team's calendar.",
+        "textVi": "Đối chiếu giờ bắt đầu với lịch của nhóm."
+      },
+      {
+        "id": "C",
+        "text": "Alert when a run writes zero or unusually few result rows.",
+        "textVi": "Cảnh báo nếu số dòng kết quả ghi được bằng 0 hoặc thấp bất thường."
+      },
+      {
+        "id": "D",
+        "text": "Check the run's GPU memory use against the previous run's use.",
+        "textVi": "So sánh bộ nhớ GPU với lần chạy trước."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Counting committed rows by run ID directly checks output. Total table counts can mask a failed run while other jobs are writing.",
+    "explanation_vi": "Đếm số dòng đã ghi thành công theo mã lần chạy giúp kiểm tra trực tiếp đầu ra. Chỉ đếm tổng số dòng của bảng chung có thể che mất lỗi khi tác vụ khác vẫn ghi dữ liệu.",
+    "sourceQuestion": 48,
+    "sourceTimestamp": "50:03"
+  },
+  {
+    "id": "GENL-P12-049",
+    "domain": "Software Development",
+    "topic": "Application configuration",
+    "objective": "4.5",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "An associate's script reads API settings, such as the endpoint URL and model name, for a captioning tool. Where should these settings live?",
+    "questionVi": "Script tạo chú thích đọc URL endpoint và tên mô hình để gọi API. Nên đặt các thiết lập này ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In a configuration file or environment variables.",
+        "textVi": "Trong tệp cấu hình hoặc biến môi trường."
+      },
+      {
+        "id": "B",
+        "text": "Hard-coded in each function that calls the model.",
+        "textVi": "Ghi cứng trong từng hàm gọi mô hình."
+      },
+      {
+        "id": "C",
+        "text": "In the vector database next to each article chunk.",
+        "textVi": "Trong cơ sở dữ liệu vector cạnh mỗi đoạn bài."
+      },
+      {
+        "id": "D",
+        "text": "In the model's system prompt so it can change them.",
+        "textVi": "Trong system prompt để mô hình có thể tự thay đổi."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "External configuration lets the application switch endpoints and models across environments without editing each API call.",
+    "explanation_vi": "Tách cấu hình khỏi mã cho phép đổi endpoint hoặc tên mô hình giữa các môi trường mà không phải sửa từng hàm gọi API.",
+    "sourceQuestion": 49,
+    "sourceTimestamp": "51:01"
+  },
+  {
+    "id": "GENL-P12-050",
+    "domain": "Trustworthy AI",
+    "topic": "Transparency",
+    "objective": "5.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A news site labels articles drafted with AI help and explains its editorial review process. Which principle does this support?",
+    "questionVi": "Trang tin gắn nhãn bài có AI hỗ trợ soạn thảo và giải thích quy trình biên tập viên duyệt bài. Việc này thể hiện nguyên tắc nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Scalability.",
+        "textVi": "Khả năng mở rộng."
+      },
+      {
+        "id": "B",
+        "text": "Transparency.",
+        "textVi": "Tính minh bạch."
+      },
+      {
+        "id": "C",
+        "text": "Portability.",
+        "textVi": "Khả năng chuyển đổi giữa các nền tảng."
+      },
+      {
+        "id": "D",
+        "text": "Throughput.",
+        "textVi": "Thông lượng."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Disclosure helps readers understand where AI contributed and how people reviewed the article.",
+    "explanation_vi": "Công khai vai trò của AI và các bước con người kiểm tra giúp độc giả hiểu bài viết được tạo và duyệt như thế nào.",
+    "sourceQuestion": 50,
+    "sourceTimestamp": "52:29"
+  },
+  {
+    "id": "GENL-P12-051",
+    "domain": "Trustworthy AI",
+    "topic": "NIST AI RMF",
+    "objective": "5.1",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A media company names an editor accountable for each AI tool and keeps a log of decisions about its use. Which NIST AI RMF function does this MOST directly reflect?",
+    "questionVi": "Công ty chỉ định biên tập viên chịu trách nhiệm cho từng công cụ AI và ghi lại quyết định sử dụng. Hoạt động này phản ánh trực tiếp nhất chức năng nào của NIST AI RMF?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Map core function.",
+        "textVi": "Map – xác định bối cảnh."
+      },
+      {
+        "id": "B",
+        "text": "The Measure function.",
+        "textVi": "Measure – đo lường."
+      },
+      {
+        "id": "C",
+        "text": "The Govern function.",
+        "textVi": "Govern – quản trị."
+      },
+      {
+        "id": "D",
+        "text": "The Manage function.",
+        "textVi": "Manage – quản lý rủi ro."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Govern establishes roles, accountability and policies. Map identifies context, Measure assesses risks and Manage prioritizes and responds to those risks.",
+    "explanation_vi": "Govern xác định vai trò, trách nhiệm giải trình và chính sách. Map làm rõ bối cảnh, Measure đánh giá rủi ro, còn Manage ưu tiên và xử lý rủi ro.",
+    "sourceQuestion": 51,
+    "sourceTimestamp": "53:12"
+  },
+  {
+    "id": "GENL-P12-052",
+    "domain": "Trustworthy AI",
+    "topic": "Data minimization",
+    "objective": "5.2",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A publisher wants to train a recommendation model on reading histories. Which approach respects privacy BEST?",
+    "questionVi": "Nhà xuất bản muốn dùng lịch sử đọc để huấn luyện mô hình gợi ý. Phương án nào bảo vệ quyền riêng tư tốt nhất trong các lựa chọn sau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use all users' data, since reading articles is public behaviour.",
+        "textVi": "Dùng dữ liệu của mọi người vì hành vi đọc báo là công khai."
+      },
+      {
+        "id": "B",
+        "text": "Use the data and inform users only if a complaint arrives later.",
+        "textVi": "Dùng dữ liệu rồi chỉ thông báo khi có khiếu nại."
+      },
+      {
+        "id": "C",
+        "text": "Use full names and addresses so recommendations feel personal.",
+        "textVi": "Dùng họ tên và địa chỉ đầy đủ để gợi ý có vẻ cá nhân hơn."
+      },
+      {
+        "id": "D",
+        "text": "Use pseudonymized IDs, minimal fields and consented users only.",
+        "textVi": "Dùng mã định danh giả, chỉ giữ trường cần thiết và chỉ dùng dữ liệu của người đã đồng ý."
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Limiting data fields and respecting the agreed purpose reduce exposure. Pseudonymous histories can still be linked to individuals and require access controls.",
+    "explanation_vi": "Giới hạn mục đích và trường dữ liệu giúp giảm mức phơi lộ thông tin. Dữ liệu dùng mã giả vẫn có thể liên kết lại với cá nhân nên cần kiểm soát quyền truy cập.",
+    "sourceQuestion": 52,
+    "sourceTimestamp": "54:02"
+  },
+  {
+    "id": "GENL-P12-053",
+    "domain": "Trustworthy AI",
+    "topic": "Content provenance",
+    "objective": "5.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A magazine wants viewers to learn how its AI-generated images were made even after sharing. Which approach best supports this goal?",
+    "questionVi": "Tạp chí muốn người xem biết ảnh AI được tạo thế nào ngay cả sau khi chia sẻ. Cách nào hỗ trợ mục tiêu này tốt nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A higher JPEG compression that hides the generation artifacts.",
+        "textVi": "Tăng mức nén JPEG để che dấu vết tạo ảnh."
+      },
+      {
+        "id": "B",
+        "text": "Removing all metadata so the images load faster on websites.",
+        "textVi": "Xóa toàn bộ metadata để ảnh tải nhanh hơn."
+      },
+      {
+        "id": "C",
+        "text": "Content provenance metadata such as C2PA, plus visible labels.",
+        "textVi": "Kết hợp metadata nguồn gốc như C2PA với nhãn hiển thị trên ảnh."
+      },
+      {
+        "id": "D",
+        "text": "Adding random noise so that detectors cannot classify them.",
+        "textVi": "Thêm nhiễu ngẫu nhiên để tránh công cụ phát hiện."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "C2PA can document origin and editing history. A visible label helps if a platform removes metadata, although cropping can remove the label too.",
+    "explanation_vi": "C2PA có thể ghi nhận nguồn gốc và lịch sử chỉnh sửa. Nhãn trên ảnh bổ sung thông tin cho người xem khi nền tảng chia sẻ loại metadata. Nhãn vẫn có thể bị cắt khỏi ảnh.",
+    "sourceQuestion": 53,
+    "sourceTimestamp": "55:04"
+  },
+  {
+    "id": "GENL-P12-054",
+    "domain": "Trustworthy AI",
+    "topic": "Topical guardrails",
+    "objective": "5.3",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A newsroom chatbot must avoid giving opinions on elections and redirect users to official sources. Which tool fits BEST?",
+    "questionVi": "Chatbot tòa soạn cần tránh bình luận về bầu cử và hướng người hỏi đến nguồn chính thức. Công cụ nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A larger LLM, which knows to avoid election topics.",
+        "textVi": "LLM lớn hơn tự biết tránh chủ đề bầu cử."
+      },
+      {
+        "id": "B",
+        "text": "NeMo Guardrails topical rails with a redirect response.",
+        "textVi": "Cấu hình quy tắc chủ đề trong NeMo Guardrails với câu trả lời chuyển hướng."
+      },
+      {
+        "id": "C",
+        "text": "A smaller embedding model for the election coverage.",
+        "textVi": "Mô hình embedding nhỏ hơn cho tin bầu cử."
+      },
+      {
+        "id": "D",
+        "text": "A higher temperature so that opinions are less clear.",
+        "textVi": "Tăng nhiệt độ để ý kiến kém rõ ràng hơn."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Topical rails can detect requests for opinions and redirect readers to official sources. Test paraphrases as well as permitted factual questions.",
+    "explanation_vi": "Quy tắc chủ đề giúp nhận diện yêu cầu nêu quan điểm và hướng người dùng tới nguồn chính thức. Nên kiểm thử cả yêu cầu diễn đạt khác đi và câu hỏi tra cứu thông tin được phép.",
+    "sourceQuestion": 54,
+    "sourceTimestamp": "56:07"
+  },
+  {
+    "id": "GENL-P12-055",
+    "domain": "Trustworthy AI",
+    "topic": "Representation bias",
+    "objective": "5.4",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "A headline-recommendation model mostly surfaces stories about large cities because most clicks came from city readers. What is the BEST mitigation?",
+    "questionVi": "Mô hình gợi ý tiêu đề chủ yếu hiển thị tin thành phố lớn vì đa số lượt nhấp đến từ độc giả thành thị. Nên giảm thiên lệch bằng cách nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rebalance training data or add diversity constraints, then audit by region.",
+        "textVi": "Cân bằng lại dữ liệu huấn luyện hoặc thêm ràng buộc đa dạng rồi kiểm tra theo vùng."
+      },
+      {
+        "id": "B",
+        "text": "Remove rural stories from the site, since few readers click on them.",
+        "textVi": "Gỡ tin nông thôn vì ít người nhấp."
+      },
+      {
+        "id": "C",
+        "text": "Do nothing, because click data reflects readers' true preferences.",
+        "textVi": "Giữ nguyên vì lượt nhấp phản ánh đúng sở thích thực."
+      },
+      {
+        "id": "D",
+        "text": "Use clicks only from the largest city, since it has the most data.",
+        "textVi": "Chỉ dùng lượt nhấp từ thành phố lớn nhất vì có nhiều dữ liệu nhất."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Readers can only click stories they see. Rebalancing or diversifying recommendations can reduce feedback loops. Audit both exposure and relevance by region.",
+    "explanation_vi": "Độc giả chỉ có thể nhấp vào tin được hiển thị. Cân bằng dữ liệu hoặc đa dạng hóa gợi ý giúp giảm vòng lặp thiên lệch. Cần theo dõi cả mức hiển thị và chất lượng gợi ý theo vùng.",
+    "sourceQuestion": 55,
+    "sourceTimestamp": "57:04"
+  }
+]

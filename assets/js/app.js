@@ -1071,6 +1071,14 @@
             practice10: {
                 label: 'Practice Exam 10', icon: '📓', file: 'docs/exams/nca-genl-practice-10',
                 data: PRACTICE_10_DATA, durationSeconds: 3600, language: 'EN/VI'
+            },
+            practice11: {
+                label: 'Practice Exam 11', icon: '📓', file: 'docs/exams/nca-genl-practice-11',
+                data: PRACTICE_11_DATA, durationSeconds: 3600, language: 'EN/VI'
+            },
+            practice12: {
+                label: 'Practice Exam 12', icon: '📰', file: 'docs/exams/nca-genl-practice-12',
+                data: PRACTICE_12_DATA, durationSeconds: 3600, language: 'EN/VI'
             }
         };
 
@@ -1873,6 +1881,7 @@
             // Sources use both "and" / "&", mixed case, and PHẦN / MIỀN prefixes.
             const normalize = text => text.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
             const normalized = normalize(domain);
+            if (normalized === 'data analysis') return 'data';
             return QUIZ_DOMAINS.find(item => item.id !== 'other' && normalized.includes(normalize(item.label)))?.id || 'other';
         }
 
@@ -2151,7 +2160,7 @@
                                     ? 'Exam Simulation Mode: Select your answers (you can change choices anytime and flag items for review). Correct answers and detailed explanations are revealed ONLY after you click <strong>Submit Exam</strong>.'
                                     : 'Chế độ Phòng Thi Thật: Chọn hoặc đổi đáp án thoải mái, kết quả đúng/sai và lời giải chi tiết được ẩn hoàn toàn và CHỈ hiển thị sau khi bạn bấm <strong>Nộp Bài & Chấm Điểm</strong>.')
                                 : (allEnglishPractice
-                                    ? 'Ngân hàng gồm các câu hỏi từ đề 01–05 và 08–10. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án được chấm ngay khi chọn. Với câu nhiều đáp án, bấm <strong>Kiểm tra đáp án</strong> sau khi chọn.'
+                                    ? 'Ngân hàng gồm các câu hỏi từ đề 01–05 và 08–12. Đề và lựa chọn bằng tiếng Anh, giải thích bằng tiếng Việt. Câu một đáp án được chấm ngay khi chọn. Với câu nhiều đáp án, bấm <strong>Kiểm tra đáp án</strong> sau khi chọn.'
                                     : 'Chế độ Luyện Tập Phản Xạ: Chọn đáp án A/B/C/D để xem ngay lập tức phân tích chi tiết tại sao đáp án đó đúng và tại sao các phương án nhiễu sai.')}
                         </p>
                         <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
