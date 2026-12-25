@@ -1149,7 +1149,9 @@
             if (PRACTICE_EXAMS[mode]) {
                 return PRACTICE_EXAMS[mode].data.map((item, idx) => ({
                     num: idx + 1,
-                    title: `Question ${idx + 1} (${item.topic} · ${item.difficulty})`,
+                    title: `Question ${idx + 1}`,
+                    topic: item.topic,
+                    difficulty: item.difficulty,
                     domain: item.domain,
                     prompt: item.question,
                     options: item.options.map(opt => ({ letter: opt.id, text: opt.text })),
@@ -1172,7 +1174,8 @@
                         : `<strong>Đáp án đúng: ${item.ans}</strong><br/>• <strong>Tại sao ${item.ans} đúng:</strong> ${item.why_correct_vi}<br/>• <strong>Tại sao các phương án nhiễu sai:</strong> ${item.why_wrong_vi}`;
                     return {
                         num: item.num,
-                        title: isEn ? `Question ${item.num} (${item.topic})` : `Bài ${item.num} (${item.topic})`,
+                        title: isEn ? `Question ${item.num}` : `Bài ${item.num}`,
+                        topic: item.topic,
                         domain: item.domain,
                         prompt: isEn ? item.q_en : item.q_vi,
                         translationVi: isEn ? {
@@ -2235,6 +2238,8 @@
                     ${visibleQuestions.length === 0 ? '<p>Không có câu hỏi phù hợp. Hãy chọn đề hoặc nhóm kiến thức khác.</p>' : ''}
                     ${visibleQuestions.map(({ q, idx: qIdx }) => {
                         const chosen = quizState.answered[qIdx];
+                        const showReview = strictMode ? quizState.submitted : !!chosen;
+                        const details = [q.topic, q.difficulty].filter(Boolean).join(' · ');
                         const selected = chosen || quizState.pendingAnswers[qIdx];
                         const isFlagged = !!quizState.flagged[qIdx];
                         const translated = !!quizState.translated[qIdx] && !!q.translationVi;
@@ -2243,8 +2248,8 @@
                             <div class="quiz-card" id="qcard-${qIdx}">
                                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
                                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                        <span class="brand-badge">${q.title}</span>
-                                        <span class="domain-pill">${q.domain}</span>
+                                        <span class="brand-badge">${q.title}${details ? `<span class="quiz-topic" ${showReview ? '' : 'hidden'}> (${details})</span>` : ''}</span>
+                                        ${revealAnswers ? `<span class="domain-pill">${q.domain}</span>` : ''}
                                     </div>
                                     ${q.translationVi ? `
                                         <button type="button" class="complete-btn quiz-translate-btn" id="qtranslate-${qIdx}" aria-pressed="${translated}" aria-controls="qprompt-${qIdx} qoptions-${qIdx} qexp-${qIdx}" onclick="toggleQuestionTranslation(${qIdx})">
@@ -2282,7 +2287,7 @@
                                     }).join('')}
                                 </div>
                                 ${!strictMode && q.multiple ? `<button class="complete-btn" id="qcheck-${qIdx}" onclick="checkPracticeAnswer(${qIdx})" ${chosen || !selected ? 'disabled' : ''}>${chosen ? 'Đã kiểm tra' : 'Kiểm tra đáp án'}</button>` : ''}
-                                <div class="quiz-explanation ${(revealAnswers && (chosen || quizState.submitted)) ? 'visible' : ''}" id="qexp-${qIdx}">
+                                <div class="quiz-explanation ${showReview ? 'visible' : ''}" id="qexp-${qIdx}">
                                     ${marked.parseInline(displayed.explanation)}
                                 </div>
                             </div>
@@ -2406,6 +2411,8 @@
                 checkBtn.disabled = true;
                 checkBtn.textContent = 'Đã kiểm tra';
             }
+            const topic = card.querySelector('.quiz-topic');
+            if (topic) topic.hidden = false;
             document.getElementById(`qexp-${qIdx}`).classList.add('visible');
             const navBtn = document.getElementById(`qnav-${qIdx}`);
             if (navBtn) navBtn.classList.add(selectedLetter === correctLetter ? 'graded-ok' : 'graded-bad');
